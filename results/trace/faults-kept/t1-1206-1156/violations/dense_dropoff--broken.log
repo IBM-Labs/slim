@@ -1,0 +1,4 @@
+[run 14:26:17] 1209-142617-gate-t1-orch-viol-rocksdb: starting cluster (REST 45393)
+[run 14:26:35] replay: PASS (9 s) []
+[run 14:26:44] result: {"status": "FINISHED", "gate": "PASS", "run_dir": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/runs/1209-142617-gate-t1-orch-viol-rocksdb"}
+[run 14:26:44] GATE PASS

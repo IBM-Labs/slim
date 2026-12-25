@@ -1,0 +1,1 @@
+[{"select": "pickups_in_order", "day": "hour", "zone": "(t.f1 == T5Job.NULL_ZONE ? null : (Object) t.f1)", "count": "t.f2"}]

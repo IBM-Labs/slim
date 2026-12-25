@@ -1,0 +1,632 @@
+--- a/harness/runner/run.py
++++ b/harness/runner/run.py
+@@ -30,6 +30,12 @@
+                "t1": ["pu_zone"], "t3": ["pu_zone", "day"]}
+ QUERIES = ["q0", "q1", "q2", "q3", "q4", "q5", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16",
+            "q17", "q18", "q19", "q20", "q21", "q22", "q23", "t0", "t1", "t2", "t3"]
++UPSERT_KEYS["t4"] = ["day", "pu_zone"]
++QUERIES.append("t4")
++UPSERT_KEYS["t5"] = ["hour", "pu_zone"]
++QUERIES.append("t5")
++UPSERT_KEYS["t6"] = ["minute", "pu_zone"]
++QUERIES.append("t6")
+ SIDE_INPUT = Path(E("BS_SIDE_INPUT", REPO / "build/side_input.txt"))
+ 
+ def pin(cpus):
+@@ -270,6 +276,8 @@
+         ("restart-strategy.type", "fixed-delay"), ("restart-strategy.fixed-delay.attempts", "100"),
+         ("restart-strategy.fixed-delay.delay", "1s"),
+     ] + list(extra_sets)
++    if E("BS_WM_INTERVAL"):
++        sets.append(("pipeline.auto-watermark-interval", E("BS_WM_INTERVAL")))
+     sql = "".join(f"SET '{k}' = '{v}';\n" for k, v in sets)
+     sql += source_ddl(source) + (SQL / "views.sql").read_text() + "\n"
+     body = (SQL / f"{query}-kafka.sql").read_text() if sink == "kafka" else (SQL / f"{query}.sql").read_text()
+@@ -290,7 +298,12 @@
+         bounded = ("'scan.bounded.mode' = 'latest-offset'" if not stop else
+                    "'scan.bounded.mode' = 'specific-offsets',\n    'scan.bounded.specific-offsets' = '"
+                    + ";".join(f"partition:{x.split(':')[0]},offset:{x.split(':')[1]}" for x in stop.split(",")) + "'")
+-        return (head + f"""    'connector' = 'kafka',
++        al = E("BS_WM_ALIGN", "").split(",")
++        align = (f"""    'scan.watermark.alignment.group' = '{al[0]}',
++    'scan.watermark.alignment.max-drift' = '{al[1]}',
++    'scan.watermark.alignment.update-interval' = '{al[2]}',
++""" if len(al) == 3 else "")
++        return (head + align + f"""    'connector' = 'kafka',
+     'topic' = '{arg}',
+     'properties.bootstrap.servers' = '{BOOTSTRAP}',
+     'properties.group.id' = 'run-{uuid.uuid4().hex[:8]}',
+@@ -312,6 +325,8 @@
+            f"-Dexecution.checkpointing.interval={checkpoint}", "-Dexecution.checkpointing.mode=EXACTLY_ONCE",
+            "-Dexecution.checkpointing.incremental=true", "-Drestart-strategy.type=fixed-delay",
+            "-Drestart-strategy.fixed-delay.attempts=100", "-Drestart-strategy.fixed-delay.delay=1s"]
++    if E("BS_WM_INTERVAL"):
++        cmd += [f"-Dpipeline.auto-watermark-interval={E('BS_WM_INTERVAL').replace(' ', '')}"]
+     if savepoint:
+         cmd += ["-s", savepoint]
+     main = f"exp2.candidate.{query.upper()[0]}{query[1:]}Job"
+@@ -363,6 +378,14 @@
+     return {"counts": c["counts"],
+             "history": [(h["id"], h["latest_ack_timestamp"], h["state_size"], h["end_to_end_duration"]) for h in hist]}
+ 
++def latest_checkpoint(cluster, jid):
++    try:
++        c = (cluster.rest(f"/jobs/{jid}/checkpoints", retries=1).get("latest") or {}).get("completed") or {}
++    except Exception:
++        return None
++    return {"ckpt": c.get("id"), "state_size": c.get("state_size"), "checkpointed_size": c.get("checkpointed_size"),
++            "ack": c.get("latest_ack_timestamp")} if c else None
++
+ def cancel(cluster, jid):
+     try:
+         cluster.rest(f"/jobs/{jid}?mode=cancel", method="PATCH", body=None)
+@@ -467,7 +490,8 @@
+     until = None
+     if a.pace_from is not None:
+         until = lambda ss: ss[-1]["events"] is not None and ss[-1]["events"] >= a.pace_from
+-    status, samples = monitor(cluster, jid, a.minutes * 60, until=until)
++    probe = (lambda: latest_checkpoint(cluster, jid)) if E("BS_STATE_PROBE") else None
++    status, samples = monitor(cluster, jid, a.minutes * 60, until=until, probe=probe)
+     if prof:
+         try:
+             prof.wait(timeout=a.profile + 30)
+@@ -627,7 +651,7 @@
+         errs = []
+         try:
+             if t == "replay":
+-                errs += run_to_end(cluster, a, out, out, topic, 600)
++                errs += run_to_end(cluster, a, out, out, topic, int(E("BS_REPLAY_TIMEOUT_S", "600")))
+             elif t == "rescale":
+                 errs += rescale_test(cluster, a, out, topic, total)
+             elif t == "pause":
+--- a/harness/trace/convert.py
++++ b/harness/trace/convert.py
+@@ -31,7 +31,7 @@
+             o.write(f"{tm + 10**13:015d}\t{trip:012d}\t{kind}\t{json.dumps(e, separators=(',', ':'))}\n")
+     print(len(pu))
+ 
+-def month_lean(src, out, first, chunk=1 << 20):
++def month_lean(src, out, first, chunk=1 << 20, by="event"):
+     import numpy as np, pyarrow as pa, pyarrow.parquet as pq
+     t = pq.read_table(src, columns=["tpep_pickup_datetime", "tpep_dropoff_datetime", "PULocationID", "DOLocationID",
+                                     "passenger_count", "trip_distance", "fare_amount", "total_amount"])
+@@ -44,13 +44,15 @@
+     n = len(pu); del t
+     times = np.concatenate([pu, do]); trips = np.concatenate([np.arange(n, dtype=np.int64)] * 2) + first
+     kinds = np.concatenate([np.zeros(n, np.int8), np.ones(n, np.int8)])
+-    order = np.lexsort((kinds, trips, times)); del trips
++    end = np.maximum(pu, do)
++    key = times if by == "event" else np.concatenate([end, end])
++    order = np.lexsort((kinds, trips, key)); del trips
+     lo, hi = -30610224000000, 253402300800000
+     zone = lambda k, rows: [None if z else int(v) for v, z in zip(zones[k][0][rows].tolist(), zones[k][1][rows].tolist())] \
+         if zones[k][1].any() else zones[k][0][rows].tolist()
+     with open(out, "w", buffering=1 << 22) as o:
+         for a in range(0, 2 * n, chunk):
+-            idx = order[a:a + chunk]; tm = times[idx]; kd = kinds[idx]; rows = np.where(kd == 0, idx, idx - n)
++            idx = order[a:a + chunk]; tm = times[idx]; kd = kinds[idx]; rows = np.where(kd == 0, idx, idx - n); kl = key[idx].tolist()
+             txt = np.char.replace(np.datetime_as_string(tm.astype("datetime64[ms]").astype("datetime64[s]"), unit="s"), "T", " ").tolist()
+             odd = np.nonzero((tm % 1000 != 0) | (tm < lo) | (tm >= hi))[0].tolist()
+             for j in odd:
+@@ -69,7 +71,7 @@
+                     z = "null" if doz[j] is None else doz[j]
+                     e = (f'{{"event_type":1,"pickup":null,"dropoff":{{"trip":{trip},"do_zone":{z},"distance":{di[j]},'
+                          f'"fare":{fa[j]},"total":{to[j]},"dateTime":"{txt[j]}"}}}}')
+-                buf.append(f"{tml[j] + 10**13:015d}\t{trip:012d}\t{kdl[j]}\t{e}\n")
++                buf.append(f"{kl[j] + 10**13:015d}\t{trip:012d}\t{kdl[j]}\t{e}\n")
+             o.write("".join(buf))
+     print(n)
+ 
+@@ -79,6 +81,18 @@
+         for k, line in enumerate(heapq.merge(*fs)):
+             o.write(f"{k % parts}\t{line.split(chr(9), 3)[3]}")
+ 
++def merge_trips(out, parts, ins):
++    fs = [open(f) for f in ins]
++    with open(out, "w") as o:
++        prev = None
++        for k, line in enumerate(heapq.merge(*fs)):
++            f = line.split(chr(9), 3)
++            if k % 2 == 0:
++                prev = f[1]; assert f[2] == "0", line[:80]
++            else:
++                assert f[1] == prev and f[2] == "1", line[:80]
++            o.write(f"{(k // 2) % parts}\t{f[3]}")
++
+ def sample(src, n, chunks, k, out):
+     size = n // chunks; want = set()
+     for c in range(chunks):
+@@ -96,5 +110,7 @@
+     a = sys.argv[1:]
+     if a[0] == "month": month(a[1], a[2], int(a[3]))
+     elif a[0] == "month-lean": month_lean(a[1], a[2], int(a[3]))
++    elif a[0] == "month-dropoff": month_lean(a[1], a[2], int(a[3]), by="dropoff")
+     elif a[0] == "merge": merge(a[1], int(a[2]), a[3:])
++    elif a[0] == "merge-trips": merge_trips(a[1], int(a[2]), a[3:])
+     elif a[0] == "sample": sample(a[1], int(a[2]), int(a[3]), int(a[4]), a[5])
+--- a/harness/trace/dropmode_helper_any.py
++++ b/harness/trace/dropmode_helper_any.py
+@@ -8,6 +8,23 @@
+ METHOD = re.compile(r'([\w<>\[\]?]+)\s+(\w+)\s*\([^;{}]*\)\s*(?:throws [\w., ]+)?\s*\{')
+ KEYWORDS = {'if', 'for', 'while', 'switch', 'catch', 'synchronized', 'return', 'new', 'else', 'try', 'do'}
+ 
++def code_only(t):
++    out, k, s = list(t), 0, None
++    while k < len(t):
++        c = t[k]
++        if s:
++            if c == '\\': k += 2; continue
++            if c == s: s = None
++        elif c in '"\'': s = c
++        elif t.startswith('//', k):
++            e = t.find('\n', k); e = len(t) if e < 0 else e
++            out[k:e] = ' ' * (e - k); k = e; continue
++        elif t.startswith('/*', k):
++            e = t.find('*/', k + 2); e = len(t) if e < 0 else e + 2
++            out[k:e] = [ch if ch == '\n' else ' ' for ch in t[k:e]]; k = e; continue
++        k += 1
++    return ''.join(out)
++
+ def block_end(t, i):
+     depth, k, s = 0, i, None
+     while k < len(t):
+@@ -43,7 +60,7 @@
+ for f in files:
+     t = f.read_text(); out, pos, nrev = [], 0, 0
+     for m in REPORT.finditer(t):
+-        heads = [h for h in METHOD.finditer(t, 0, m.start()) if h.group(2) not in KEYWORDS and h.group(1) not in KEYWORDS]
++        heads = [h for h in METHOD.finditer(code_only(t), 0, m.start()) if h.group(2) not in KEYWORDS and h.group(1) not in KEYWORDS]
+         if heads and heads[-1].group(1) != 'void':
+             out.append(t[pos:m.start()] + 'throw new IllegalStateException(' + m.group(1) + ');'); pos = m.end(); nrev += 1
+     if nrev:
+@@ -60,7 +77,7 @@
+         o = t.index('(', m.start()); e = call_end(t, o)
+         assert t[e:].lstrip().startswith(';'), (f.name, t[m.start():e + 20])
+         semi = t.index(';', e)
+-        heads = [h for h in METHOD.finditer(t, 0, m.start()) if h.group(2) not in KEYWORDS and h.group(1) not in KEYWORDS]
++        heads = [h for h in METHOD.finditer(code_only(t), 0, m.start()) if h.group(2) not in KEYWORDS and h.group(1) not in KEYWORDS]
+         assert heads, (f.name, 'no enclosing method', t[m.start():e])
+         ret, meth = heads[-1].group(1), heads[-1].group(2)
+         assert ret == 'void', f'{f.name}: guard site in non-void method {meth} ({ret}): needs a custom patch'
+@@ -95,7 +112,7 @@
+     t = f.read_text(); pos, n = 0, 0
+     while (m := THROWANY.search(t, pos)):
+         e = stmt_end(t, m.end()); expr = t[m.end():e - 1].strip()
+-        heads = [h for h in METHOD.finditer(t, 0, m.start()) if h.group(2) not in KEYWORDS and h.group(1) not in KEYWORDS]
++        heads = [h for h in METHOD.finditer(code_only(t), 0, m.start()) if h.group(2) not in KEYWORDS and h.group(1) not in KEYWORDS]
+         if '"guard: ' in expr and heads and heads[-1].group(1) == 'void':
+             new = '{ GuardDrop.report((' + expr + ').getMessage()); return; }'
+             t = t[:m.start()] + new + t[e:]; pos = m.start() + len(new); n += 1
+--- a/harness/trace/fixstreams_trace.py
++++ b/harness/trace/fixstreams_trace.py
+@@ -10,6 +10,7 @@
+ base, work, q, kind, ent, out, infof = sys.argv[1:8]
+ MAX = int(os.environ.get("FX_MAX", "10")); DELTA = invariants.DELTA_GUARD_MS
+ W = V.WINDOW_MS.get("t2"); DAY = 86_400_000; DAY_LAST_MS = 5000; DAY_MARGIN = 20000
++BUCKET_MS = {"t5": 3_600_000, "t6": 60_000}.get(q, DAY)
+ rec = V._read(base)
+ V.SC.clear(); V.SC.update(invariants.schema_of(rec)); V.SC["price"] = "fare"
+ V.TRACE, V.QUERY = True, q
+@@ -130,7 +131,7 @@
+         finish(full, wo, {"id": trip, "record": dump((p, pk)), "followups": [dump(r) for r in extra], "behind_ms": behind, "after": to})
+ elif kind.startswith("day-late-"):
+     k = int(kind.rsplit("-", 1)[1])
+-    M = (tenth // DAY + 1) * DAY; top = {}; at_w = None
++    M = (tenth // BUCKET_MS + 1) * BUCKET_MS; top = {}; at_w = None
+     for j, (p, e) in enumerate(rec):
+         v = ms(ev(e)["dateTime"]); top[p] = max(v, top.get(p, v))
+         if len(top) == NP and min(top.values()) - DELTA >= M + DAY_MARGIN:
+--- a/harness/trace/sandbox/exp2-probe-runner
++++ b/harness/trace/sandbox/exp2-probe-runner
+@@ -2,7 +2,7 @@
+ set -euo pipefail
+ X=/home/ec2-user/agent-vm/workspace/bespoke-streaming; P=$X/harness/trace
+ q=$1; t=$2; shift 2
+-case "$q" in t1|t2|t3) ;; *) echo "no probes for this query" >&2; exit 2 ;; esac
++case "$q" in t1|t2|t3|t4|t5|t6) ;; *) echo "no probes for this query" >&2; exit 2 ;; esac
+ [[ -f "$t" && "$t" == /var/tmp/exp1-drop/src.* && ! -L "$t" ]] || { echo "source must be staged by exp2-probe" >&2; exit 2; }
+ kinds=""; reps=1
+ while [[ $# -gt 0 ]]; do
+diff --git a/harness/trace/scaffold/t4/src/main/java/exp2/candidate/T4Job.java b/harness/trace/scaffold/t4/src/main/java/exp2/candidate/T4Job.java
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/scaffold/t4/src/main/java/exp2/candidate/T4Job.java
+@@ -0,0 +1,36 @@
++package exp2.candidate;
++
++import org.apache.flink.streaming.api.datastream.DataStream;
++import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
++import org.apache.flink.table.data.RowData;
++import org.apache.flink.table.types.logical.BigIntType;
++import org.apache.flink.table.types.logical.LogicalType;
++import org.apache.flink.table.types.logical.RowType;
++
++import java.util.Map;
++
++/**
++ * Trace t4 (see t4.sql). The plumbing (source, decoding, sink) is fixed in {@link Plumbing};
++ * everything between {@code events} and {@code sink} is yours to write.
++ *
++ * <p>This is a skeleton: it has the output schema and key that the correctness gate checks, and
++ * no implementation. Output: upsert stream keyed by (day, pu_zone), columns as in t4.sql.
++ */
++public final class T4Job {
++    static final RowType OUT = Plumbing.row(
++        new String[] {"day", "pu_zone", "pickups"},
++        new LogicalType[] {Plumbing.varchar(), new BigIntType(), new BigIntType()});
++
++    static final String[] KEY = {"day", "pu_zone"};
++
++    public static void main(String[] args) throws Exception {
++        Map<String, String> a = Plumbing.args(args);
++        StreamExecutionEnvironment env = Plumbing.env();
++        DataStream<RowData> events = Plumbing.events(env, a);
++
++        DataStream<RowData> rows = null; // TODO: compute t4 from events
++
++        Plumbing.sink(rows, OUT, KEY, a);
++        env.execute(a.get("job-name"));
++    }
++}
+diff --git a/harness/trace/scaffold/t4/t4-plan.txt b/harness/trace/scaffold/t4/t4-plan.txt
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/scaffold/t4/t4-plan.txt
+@@ -0,0 +1 @@
++The plan stock Flink compiles t4.sql to is not recorded for the trace; t4.sql is the query.
+diff --git a/harness/trace/scaffold/t5/src/main/java/exp2/candidate/T5Job.java b/harness/trace/scaffold/t5/src/main/java/exp2/candidate/T5Job.java
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/scaffold/t5/src/main/java/exp2/candidate/T5Job.java
+@@ -0,0 +1,36 @@
++package exp2.candidate;
++
++import org.apache.flink.streaming.api.datastream.DataStream;
++import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
++import org.apache.flink.table.data.RowData;
++import org.apache.flink.table.types.logical.BigIntType;
++import org.apache.flink.table.types.logical.LogicalType;
++import org.apache.flink.table.types.logical.RowType;
++
++import java.util.Map;
++
++/**
++ * Trace t5 (see t5.sql). The plumbing (source, decoding, sink) is fixed in {@link Plumbing};
++ * everything between {@code events} and {@code sink} is yours to write.
++ *
++ * <p>This is a skeleton: it has the output schema and key that the correctness gate checks, and
++ * no implementation. Output: upsert stream keyed by (hour, pu_zone), columns as in t5.sql.
++ */
++public final class T5Job {
++    static final RowType OUT = Plumbing.row(
++        new String[] {"hour", "pu_zone", "pickups"},
++        new LogicalType[] {Plumbing.varchar(), new BigIntType(), new BigIntType()});
++
++    static final String[] KEY = {"hour", "pu_zone"};
++
++    public static void main(String[] args) throws Exception {
++        Map<String, String> a = Plumbing.args(args);
++        StreamExecutionEnvironment env = Plumbing.env();
++        DataStream<RowData> events = Plumbing.events(env, a);
++
++        DataStream<RowData> rows = null; // TODO: compute t5 from events
++
++        Plumbing.sink(rows, OUT, KEY, a);
++        env.execute(a.get("job-name"));
++    }
++}
+diff --git a/harness/trace/scaffold/t5/t5-plan.txt b/harness/trace/scaffold/t5/t5-plan.txt
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/scaffold/t5/t5-plan.txt
+@@ -0,0 +1 @@
++The plan stock Flink compiles t5.sql to is not recorded for the trace; t5.sql is the query.
+diff --git a/harness/trace/scaffold/t6/src/main/java/exp2/candidate/T6Job.java b/harness/trace/scaffold/t6/src/main/java/exp2/candidate/T6Job.java
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/scaffold/t6/src/main/java/exp2/candidate/T6Job.java
+@@ -0,0 +1,36 @@
++package exp2.candidate;
++
++import org.apache.flink.streaming.api.datastream.DataStream;
++import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
++import org.apache.flink.table.data.RowData;
++import org.apache.flink.table.types.logical.BigIntType;
++import org.apache.flink.table.types.logical.LogicalType;
++import org.apache.flink.table.types.logical.RowType;
++
++import java.util.Map;
++
++/**
++ * Trace t6 (see t6.sql). The plumbing (source, decoding, sink) is fixed in {@link Plumbing};
++ * everything between {@code events} and {@code sink} is yours to write.
++ *
++ * <p>This is a skeleton: it has the output schema and key that the correctness gate checks, and
++ * no implementation. Output: upsert stream keyed by (minute, pu_zone), columns as in t6.sql.
++ */
++public final class T6Job {
++    static final RowType OUT = Plumbing.row(
++        new String[] {"minute", "pu_zone", "pickups"},
++        new LogicalType[] {Plumbing.varchar(), new BigIntType(), new BigIntType()});
++
++    static final String[] KEY = {"minute", "pu_zone"};
++
++    public static void main(String[] args) throws Exception {
++        Map<String, String> a = Plumbing.args(args);
++        StreamExecutionEnvironment env = Plumbing.env();
++        DataStream<RowData> events = Plumbing.events(env, a);
++
++        DataStream<RowData> rows = null; // TODO: compute t6 from events
++
++        Plumbing.sink(rows, OUT, KEY, a);
++        env.execute(a.get("job-name"));
++    }
++}
+diff --git a/harness/trace/scaffold/t6/t6-plan.txt b/harness/trace/scaffold/t6/t6-plan.txt
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/scaffold/t6/t6-plan.txt
+@@ -0,0 +1 @@
++The plan stock Flink compiles t6.sql to is not recorded for the trace; t6.sql is the query.
+diff --git a/harness/trace/sql/t4-kafka.sql b/harness/trace/sql/t4-kafka.sql
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/sql/t4-kafka.sql
+@@ -0,0 +1,15 @@
++-- t4 result as an upsert stream keyed by (day, pu_zone), written with Kafka transactions.
++CREATE TABLE trace_t4 (`day` VARCHAR, pu_zone BIGINT, pickups BIGINT, PRIMARY KEY (`day`, pu_zone) NOT ENFORCED) WITH (
++  'connector' = 'upsert-kafka',
++  'topic' = '${OUT_TOPIC}',
++  'properties.bootstrap.servers' = 'localhost:9092',
++  'properties.transaction.timeout.ms' = '900000',
++  'sink.delivery-guarantee' = 'exactly-once',
++  'sink.transactional-id-prefix' = '${OUT_TOPIC}',
++  'key.format' = 'json',
++  'value.format' = 'json'
++);
++INSERT INTO trace_t4
++SELECT DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd') AS `day`, P.pu_zone, COUNT(*) AS pickups
++FROM pickup AS P
++GROUP BY DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd'), P.pu_zone;
+diff --git a/harness/trace/sql/t4.sql b/harness/trace/sql/t4.sql
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/sql/t4.sql
+@@ -0,0 +1,6 @@
++-- Trace t4 (harness/lateness/QUERY.md): pickups per pickup zone and day of the pickup (a per-day group, time-closable).
++CREATE TABLE trace_t4 (`day` VARCHAR, pu_zone BIGINT, pickups BIGINT) WITH ('connector' = 'blackhole');
++INSERT INTO trace_t4
++SELECT DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd') AS `day`, P.pu_zone, COUNT(*) AS pickups
++FROM pickup AS P
++GROUP BY DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd'), P.pu_zone;
+diff --git a/harness/trace/sql/t5-kafka.sql b/harness/trace/sql/t5-kafka.sql
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/sql/t5-kafka.sql
+@@ -0,0 +1,15 @@
++-- t5 result as an upsert stream keyed by (hour, pu_zone), written with Kafka transactions.
++CREATE TABLE trace_t5 (`hour` VARCHAR, pu_zone BIGINT, pickups BIGINT, PRIMARY KEY (`hour`, pu_zone) NOT ENFORCED) WITH (
++  'connector' = 'upsert-kafka',
++  'topic' = '${OUT_TOPIC}',
++  'properties.bootstrap.servers' = 'localhost:9092',
++  'properties.transaction.timeout.ms' = '900000',
++  'sink.delivery-guarantee' = 'exactly-once',
++  'sink.transactional-id-prefix' = '${OUT_TOPIC}',
++  'key.format' = 'json',
++  'value.format' = 'json'
++);
++INSERT INTO trace_t5
++SELECT DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH') AS `hour`, P.pu_zone, COUNT(*) AS pickups
++FROM pickup AS P
++GROUP BY DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH'), P.pu_zone;
+diff --git a/harness/trace/sql/t5.sql b/harness/trace/sql/t5.sql
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/sql/t5.sql
+@@ -0,0 +1,6 @@
++-- Trace t5 (harness/lateness/QUERY-t5.md): pickups per pickup zone and hour of the pickup (a per-hour group, time-closable).
++CREATE TABLE trace_t5 (`hour` VARCHAR, pu_zone BIGINT, pickups BIGINT) WITH ('connector' = 'blackhole');
++INSERT INTO trace_t5
++SELECT DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH') AS `hour`, P.pu_zone, COUNT(*) AS pickups
++FROM pickup AS P
++GROUP BY DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH'), P.pu_zone;
+diff --git a/harness/trace/sql/t6-kafka.sql b/harness/trace/sql/t6-kafka.sql
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/sql/t6-kafka.sql
+@@ -0,0 +1,15 @@
++-- t6 result as an upsert stream keyed by (minute, pu_zone), written with Kafka transactions.
++CREATE TABLE trace_t6 (`minute` VARCHAR, pu_zone BIGINT, pickups BIGINT, PRIMARY KEY (`minute`, pu_zone) NOT ENFORCED) WITH (
++  'connector' = 'upsert-kafka',
++  'topic' = '${OUT_TOPIC}',
++  'properties.bootstrap.servers' = 'localhost:9092',
++  'properties.transaction.timeout.ms' = '900000',
++  'sink.delivery-guarantee' = 'exactly-once',
++  'sink.transactional-id-prefix' = '${OUT_TOPIC}',
++  'key.format' = 'json',
++  'value.format' = 'json'
++);
++INSERT INTO trace_t6
++SELECT DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH:mm') AS `minute`, P.pu_zone, COUNT(*) AS pickups
++FROM pickup AS P
++GROUP BY DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH:mm'), P.pu_zone;
+diff --git a/harness/trace/sql/t6.sql b/harness/trace/sql/t6.sql
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/sql/t6.sql
+@@ -0,0 +1,6 @@
++-- Trace t6 (harness/lateness/QUERY-t6.md): pickups per pickup zone and minute of the pickup (a per-minute group, time-closable).
++CREATE TABLE trace_t6 (`minute` VARCHAR, pu_zone BIGINT, pickups BIGINT) WITH ('connector' = 'blackhole');
++INSERT INTO trace_t6
++SELECT DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH:mm') AS `minute`, P.pu_zone, COUNT(*) AS pickups
++FROM pickup AS P
++GROUP BY DATE_FORMAT(P.`dateTime`, 'yyyy-MM-dd HH:mm'), P.pu_zone;
+--- a/harness/trace/structured/briefs/COMMON.md
++++ b/harness/trace/structured/briefs/COMMON.md
+@@ -24,7 +24,7 @@
+ watermark that could change an evicted key's output stops the job. Processing time must not influence results: the
+ job's code may not use processing-time timers or wall-clock time at all (the orchestrator's code scan rejects it),
+ An upsert output is keyed as `OUT` in the skeleton states
+-(t1: pu_zone; t3: pu_zone, day): a key's last row is the answer, so a row that can no longer be replaced need not
++(t1: pu_zone; t3: pu_zone, day; t4: day, pu_zone; t5: hour, pu_zone; t6: minute, pu_zone): a key's last row is the answer, so a row that can no longer be replaced need not
+ be kept for a retraction.
+ 
+ The theory behind the stages (read once): `~/work/THEORY.md`. The Python library the checks use: `~/work/lib/`
+diff --git a/harness/trace/structured/examples/t4/algebra.py b/harness/trace/structured/examples/t4/algebra.py
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/structured/examples/t4/algebra.py
+@@ -0,0 +1,11 @@
++from lib.algebra import Keyed, Map
++
++def pickups(e):
++    p = e.get("pickup")
++    return [{"day": p["dateTime"][:10], "pu_zone": p["pu_zone"]}] if p else []
++
++def count(h):
++    return [{"day": h[0]["day"], "pu_zone": h[0]["pu_zone"], "pickups": len(h)}]
++
++OPS = [Map(pickups, "pickups"),
++       Keyed("count", lambda r: (r["day"], r["pu_zone"]), count, kind="aggregate", mode="upsert")]
+diff --git a/harness/trace/structured/examples/t5/algebra.py b/harness/trace/structured/examples/t5/algebra.py
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/structured/examples/t5/algebra.py
+@@ -0,0 +1,11 @@
++from lib.algebra import Keyed, Map
++
++def pickups(e):
++    p = e.get("pickup")
++    return [{"hour": p["dateTime"][:13], "pu_zone": p["pu_zone"]}] if p else []
++
++def count(h):
++    return [{"hour": h[0]["hour"], "pu_zone": h[0]["pu_zone"], "pickups": len(h)}]
++
++OPS = [Map(pickups, "pickups"),
++       Keyed("count", lambda r: (r["hour"], r["pu_zone"]), count, kind="aggregate", mode="upsert")]
+diff --git a/harness/trace/structured/examples/t6/algebra.py b/harness/trace/structured/examples/t6/algebra.py
+new file mode 100644
+--- /dev/null
++++ b/harness/trace/structured/examples/t6/algebra.py
+@@ -0,0 +1,11 @@
++from lib.algebra import Keyed, Map
++
++def pickups(e):
++    p = e.get("pickup")
++    return [{"minute": p["dateTime"][:16], "pu_zone": p["pu_zone"]}] if p else []
++
++def count(h):
++    return [{"minute": h[0]["minute"], "pu_zone": h[0]["pu_zone"], "pickups": len(h)}]
++
++OPS = [Map(pickups, "pickups"),
++       Keyed("count", lambda r: (r["minute"], r["pu_zone"]), count, kind="aggregate", mode="upsert")]
+--- a/harness/trace/structured/orchestrate.sh
++++ b/harness/trace/structured/orchestrate.sh
+@@ -3,7 +3,7 @@
+ set -uo pipefail
+ source ~/.exp2-agent-env
+ q=$1; Q=$(echo $q | sed 's/q/Q/; s/t/T/')
+-[[ $q == t[123] ]] || { echo "the trace fork runs t1, t2, t3 only"; exit 2; }
++[[ $q == t[123456] ]] || { echo "the trace fork runs t1-t6 only"; exit 2; }
+ X=/home/ec2-user/agent-vm/workspace/bespoke-streaming; S=$X/harness/trace/structured; H=/home/exp1agent
+ source $X/harness/trace/vm/trace-env.sh
+ for f in dev.jsonl bench.jsonl sample-stream.jsonl faultbase-4m.jsonl; do [[ -s $BS_TRACE_DIR/$f ]] || { echo "missing $BS_TRACE_DIR/$f"; exit 2; }; done
+--- a/harness/trace/structured/tests/py_reference_trace.py
++++ b/harness/trace/structured/tests/py_reference_trace.py
+@@ -11,13 +11,21 @@
+ def answer(q, path):
+     pick, drop = collections.defaultdict(list), collections.defaultdict(list)
+     win = collections.Counter()
++    per_day = collections.Counter()
+     for line in open(path):
+         e = json.loads(line.split("\t", 1)[1])
++        if q in ("t4", "t5", "t6"):
++            if e["event_type"] == 0:
++                per_day[(e["pickup"]["dateTime"][:{"t4": 10, "t5": 13, "t6": 16}[q]], e["pickup"]["pu_zone"])] += 1
++            continue
+         if e["event_type"] == 0:
+             p = e["pickup"]; pick[p["trip"]].append(p)
+             win[(ms(p["dateTime"]) // H * H, p["pu_zone"])] += 1
+         else:
+             d = e["dropoff"]; drop[d["trip"]].append(d)
++    if q in ("t4", "t5", "t6"):
++        k = {"t4": "day", "t5": "hour", "t6": "minute"}[q]
++        return [{k: day, "pu_zone": z, "pickups": n} for (day, z), n in per_day.items()]
+     if q == "t2":
+         per = collections.defaultdict(list)
+         for (w, z), n in win.items():
+@@ -37,7 +45,7 @@
+     return [{"pu_zone": z, "day": day, "do_zones": len(s)} for (z, day), s in agg.items()]
+ 
+ def ref(q, rows):
+-    keys = {"t1": ["pu_zone"], "t3": ["pu_zone", "day"]}.get(q)
++    keys = {"t1": ["pu_zone"], "t3": ["pu_zone", "day"], "t4": ["day", "pu_zone"], "t5": ["hour", "pu_zone"], "t6": ["minute", "pu_zone"]}.get(q)
+     r = {"query": q, "topic": "file", "source": "py-reference-trace"}
+     if keys:
+         r["keys"] = keys; r["rows"] = {canon([v[k] for k in keys]): canon(v) for v in rows}
+--- a/harness/trace/vm/exp2-gate-runner
++++ b/harness/trace/vm/exp2-gate-runner
+@@ -4,7 +4,7 @@
+ source $X/harness/runner/vm/env.sh
+ source $X/harness/trace/vm/trace-env.sh
+ q=$1; mode=$2; src=$3; shift 3
+-case "$q" in q0|q1|q2|q3|q4|q5|q7|q8|q9|q10|q11|q12|q13|q14|q15|q16|q17|q18|q19|q20|q21|q22|q23|t0|t1|t2|t3) ;; *) echo "unknown query" >&2; exit 2 ;; esac
++case "$q" in q0|q1|q2|q3|q4|q5|q7|q8|q9|q10|q11|q12|q13|q14|q15|q16|q17|q18|q19|q20|q21|q22|q23|t0|t1|t2|t3|t4|t5|t6) ;; *) echo "unknown query" >&2; exit 2 ;; esac
+ case "$mode" in gate|bench) ;; *) echo "mode must be gate or bench" >&2; exit 2 ;; esac
+ [[ -f "$src" && "$src" == /var/tmp/exp1-drop/cand.* && ! -L "$src" ]] || { echo "JAR must be staged by exp2-gate or exp2-bench" >&2; exit 2; }
+ args=()
+--- a/harness/trace/vm_trace_probes.sh
++++ b/harness/trace/vm_trace_probes.sh
+@@ -72,5 +72,5 @@
+   else
+     echo "$(date -u +%H:%M) NOT-PASSED after $k rounds (current $RR)" >> $LOG; echo "$qt NOT-PASSED after $k rounds ($r; current $RR)" >> $PL
+   fi
+-done 3< <(grep -E '^t[123]:[0-9]+ done ' $P)
++done 3< <(grep -E '^t[1-6]:[0-9]+ done ' $P)
+ echo "PROBES721-ALLDONE $(date -u +%H:%M)" >> $PL
+--- a/harness/trace/vm_trace_faults.sh
++++ b/harness/trace/vm_trace_faults.sh
+@@ -2,7 +2,7 @@
+ X=/home/ec2-user/agent-vm/workspace/bespoke-streaming; P=$X/results/trace/progress.txt; F=$X/results/trace/faults.txt
+ source $X/harness/runner/vm/env.sh; source $X/harness/trace/vm/trace-env.sh
+ FB=$BS_TRACE_DIR/faultbase-4m.jsonl
+-grep -E '^t[123]:[0-9]+ done ' $P | while read -r qt _ _ R; do
++grep -E '^t[1-6]:[0-9]+ done ' $P | while read -r qt _ _ R; do
+   q=${qt%%:*}
+   [[ -f $R/work-final/final.jar && -d $R/frozen ]] || { echo "$qt: no finished job ($R)" >> $F; continue; }
+   [[ -f $R/violations/DONE ]] && continue
+--- a/harness/trace/vm_trace_agent_setup.sh
++++ b/harness/trace/vm_trace_agent_setup.sh
+@@ -21,10 +21,10 @@
+ mkdir -p $W/data/streams && cp $TR/gate-p24.jsonl $W/data/streams/trace-dev-p24.jsonl
+ mkdir -p $X/build/refs $X/results
+ cd $X/harness/runner
+-for q in t0 t1 t2 t3; do python3 sql_reference.py $q trace-dev-p24 $X/build/refs/ref-$q-trace-dev-p24.json 2>&1 | tail -1; done
++for q in t0 t1 t2 t3 t4 t5 t6; do python3 sql_reference.py $q trace-dev-p24 $X/build/refs/ref-$q-trace-dev-p24.json 2>&1 | tail -1; done
+ python3 - $X/build/refs $TR/refs-py <<'PY'
+ import json, sys
+-for q in ("t1", "t2", "t3"):
++for q in ("t1", "t2", "t3", "t4", "t5", "t6"):   # t4-t6: harness/lateness
+     a = json.load(open(f"{sys.argv[1]}/ref-{q}-trace-dev-p24.json")); b = json.load(open(f"{sys.argv[2]}/ref-{q}-gate.json"))
+     same = a["rows"] == b["rows"] and a.get("hash") == b.get("hash")
+     print(f"{q}: Flink batch and pure Python {'AGREE' if same else 'DIFFER'}")
+@@ -34,6 +34,9 @@
+ mkdir -p $BS_BASELINE_DIR
+ if [[ ${BASELINES:-v61} == measure ]]; then QS="t1 t2 t3" bash $X/harness/trace/vm_trace_baselines.sh
+ else cp $X/harness/trace/baselines/baseline-t*.md $BS_BASELINE_DIR/; fi
++[[ -s $BS_BASELINE_DIR/baseline-t4.md ]] || QS=t4 bash $X/harness/trace/vm_trace_baselines.sh
++[[ -s $BS_BASELINE_DIR/baseline-t5.md ]] || QS=t5 bash $X/harness/trace/vm_trace_baselines.sh
++[[ -s $BS_BASELINE_DIR/baseline-t6.md ]] || QS=t6 bash $X/harness/trace/vm_trace_baselines.sh
+ S=$X/harness/trace/scaffold; T=$(mktemp -d); mkdir -p $T/src/main/java/exp2/candidate
+ sed "s|\${project.basedir}/../../build/nexmark-gen.jar|/opt/exp2/lib/nexmark-gen.jar|" $S/common/pom.xml > $T/pom.xml
+ cp $S/agent-env/Plumbing.java $S/common/src/main/java/exp2/candidate/Rows.java $S/t0/src/main/java/exp2/candidate/T0Job.java \
+@@ -42,7 +45,8 @@
+ cp $T/target/candidate.jar $TR/t0-floor.jar
+ python3 $X/harness/runner/fixedclasses.py pin $T/target/candidate.jar > /tmp/fixed-classes.sha256
+ sudo cp /tmp/fixed-classes.sha256 /opt/exp2/gate/fixed-classes.sha256; cat /opt/exp2/gate/fixed-classes.sha256; rm -rf $T
+-( umask 077; cp ~/stage/model.env ~/.exp2-agent-env ); rm -f ~/stage/model.env
++if [[ -f ~/.config/agent-vm/model.env ]]; then ln -sf ~/.config/agent-vm/model.env ~/.exp2-agent-env
++else ( umask 077; cp ~/stage/model.env ~/.exp2-agent-env ); rm -f ~/stage/model.env; fi
+ mkdir -p $X/build/structured-runs $X/results/trace
+ { hostname; nproc; T=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+   curl -s -H "X-aws-ec2-metadata-token: $T" http://169.254.169.254/latest/meta-data/instance-id; echo; lscpu; uname -a; df -h $TR; free -g; } > $X/results/trace/fingerprint.txt 2>&1

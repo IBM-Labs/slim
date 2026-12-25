@@ -1,0 +1,57 @@
+{
+ "classes": [
+  {
+   "name": "window_count",
+   "rate": 0.0001,
+   "lifetime": 1400000,
+   "lifetime_from": "window_end",
+   "bytes": 64,
+   "note": "one count per (campaign, open window): 100 campaigns per 10 s window (1 M events); a window retires when the watermark passes its end (4 s = 400 K events later), as Flink's windows"
+  }
+ ],
+ "witnesses": {
+  "count": {
+   "classes": [
+    {
+     "name": "one",
+     "prefix": [
+      {
+       "campaign_id": "049ca891-fc80-410c-af6e-d7223d35fcc8",
+       "ws": 1767225600000,
+       "_p": 0
+      }
+     ]
+    },
+    {
+     "name": "two",
+     "prefix": [
+      {
+       "campaign_id": "049ca891-fc80-410c-af6e-d7223d35fcc8",
+       "ws": 1767225600000,
+       "_p": 0
+      },
+      {
+       "campaign_id": "049ca891-fc80-410c-af6e-d7223d35fcc8",
+       "ws": 1767225600000,
+       "_p": 0
+      }
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "one",
+     "b": "two",
+     "continuation": [
+      {
+       "campaign_id": "049ca891-fc80-410c-af6e-d7223d35fcc8",
+       "ws": 1767225600000,
+       "_p": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "layout": "test fixture: a long[] of counts per open window, indexed by campaign (100 campaigns), on the heap of the window operator"
+}

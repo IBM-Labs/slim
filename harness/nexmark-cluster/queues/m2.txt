@@ -1,0 +1,77 @@
+# phase B queue m2 (harness/nexmark-cluster/queues/make_phaseb.py)
+# q23
+stock q23
+agent q23
+agent-a0 q23
+stock-tuned q23
+stock-ttl q23
+agent-a0 q23
+agent q23
+stock q23
+# q5
+stock q5
+agent q5
+agent-a0 q5
+stock-tuned q5
+stock-heap q5
+agent-a0 q5
+agent q5
+stock q5
+agent q5
+agent q5
+# q7
+stock q7
+agent q7
+agent-a0 q7
+stock-tuned q7
+stock-rewrite q7
+agent-a0 q7
+agent q7
+stock q7
+agent q7
+agent q7
+# q8
+stock q8
+agent q8
+agent-a0 q8
+stock-tuned q8
+stock-heap q8
+agent-a0 q8
+agent q8
+stock q8
+agent q8
+agent q8
+# q11
+stock q11
+agent q11
+agent-a0 q11
+stock-tuned q11
+stock-heap q11
+agent-a0 q11
+agent q11
+stock q11
+agent q11
+agent q11
+# q12
+stock q12
+agent q12
+agent-a0 q12
+stock-tuned q12
+stock-heap q12
+agent-a0 q12
+agent q12
+stock q12
+agent q12
+agent q12
+# state growth q7
+# q23 tuned-variant reruns (07:00: the variants did not parse, fix in harness/tuned/make_variants.py), with stock on both sides
+stock q23
+stock-tuned q23
+stock-ttl q23
+stock q23
+# state growth for q4 q9 q18 q19 q20 (moved from m3 at 10:20: m2 ends early; m3 stops before q4 = its growth lines)
+# state growth q4
+# state growth q9
+# state growth q18
+# state growth q19
+# state growth q20

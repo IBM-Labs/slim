@@ -1,0 +1,12 @@
+Ablation ladders (gate lg: all 29 rungs GATE PASS incl. the day topic; measurement ld1, 4 x m7i.4xlarge,
+calibration q0 81.8 CPU s (+3.0%), q20 2123.7 (+3.4%); one block per query: stock r0 r1 [r2a] r2 r3 | reversed; median exact CPU s).
+Gain over stock in its block:
+  q20: r0 2.4x  r1 2.6x            r2 15.2x  r3 33.7x
+  q3:  r0 2.2x  r1 4.2x  r2a 5.0x  r2  8.5x  r3 11.4x
+  q4:  r0 4.7x  r1 4.9x  r2a 7.2x  r2  7.7x  r3 46.9x
+  q18: r0 1.1x  r1 1.2x  r2a 2.7x  r2  4.9x  r3 13.6x
+  q16: r0 0.5x  r1 0.5x  r2a 1.7x  r2  1.8x  r3 48.2x
+  q19: r0 0.2x  r1 0.2x  r2a 1.6x  r2  1.6x  r3  2.6x
+Per step, geomean over the six queries: stock -> r1 (DataStream translation + object reuse) 1.41x; r1 -> r2 (summaries and
+pre-aggregation, still in Flink-managed state) 3.50x; r2 -> r3 (operator-owned state) 3.59x.
+r3 geomean 17.7x over these six queries. Every rung passed the acceptance test.

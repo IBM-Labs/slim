@@ -1,0 +1,1 @@
+{"ok": false, "aborted": "aborted at 2026-11-18T07:45:09+00:00: taskmanagers=7 (low 30s), restarting/failing jobs=0 (0s)", "state_at_warmup_end": {"state_size": 24873145602, "checkpointed_size": 24873145602, "end_to_end_duration": 10524}, "state_at_end": null}

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+q=$(cat ~/work/QUERY); src=${PROBE_SRC:-$HOME/work/src}
+[[ -d "$src/main/java" ]] || { echo "no job source at $src (expected src/main/java/...)" >&2; exit 2; }
+t=$(mktemp /var/tmp/exp1-drop/src.XXXXXX.tgz); tar czf "$t" -C "$(dirname "$src")" "$(basename "$src")"; chmod 644 "$t"
+exec sudo -n -u ec2-user /usr/local/bin/exp2-probe-runner "$q" "$t" "$@"

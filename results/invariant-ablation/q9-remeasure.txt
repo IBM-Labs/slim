@@ -1,0 +1,10 @@
+q9 invariant-ablation block re-measured. Median exact CPU s; gain = block stock / arm.
+iq9 (calibration q0 82.2 +3.5%, q20 2112.7 +2.9%): stock 2814.8, 2793.4 (2804.1; state 29,619 MB)
+  inv-none 247.3, 234.6 -> 11.6x (state 14,796 MB)   inv-U 70.6, 72.7 -> 39.1x (5,067 MB)
+  inv-D 71.1 (39.4x, 593 MB); second run aborted (a TaskManager lost its heartbeat; CANCELED, no metric)
+  slim1 30.2, 30.5 -> 92.4x (35 MB)   slim2 29.0, 29.8 -> 95.4x (17 MB)
+iq9b (rerun of inv-D; calibration q0 79.0 -0.5%, q20 2001.1 -2.6%): stock 2511.0, 2678.2 (2594.6)
+  inv-D 2166.8 (1.2x; recovery 15.1 s; state at warm-up end 2.2 MB) and 62.1 (41.8x; 572 MB)
+inv-D over its six runs (rc3, iq9, iq9b): three fast (80.4, 71.1, 62.1 CPU s: 37-42x), two slow (2003.9, 2166.8: 1.2-1.5x),
+one aborted; every slow or aborted run starts from a warm-up savepoint holding 0.5-2.2 MB of state instead of 570-740 MB
+and restores for 15-24 s. The other q9 arms are stable across rc3 and iq9 (none 11.3 / 11.6x, slim1 89 / 92x, slim2 103 / 95x).

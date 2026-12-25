@@ -1,0 +1,226 @@
+diff -ruN nexmark-v2ref/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/NexmarkGenerator.java nexmark-v2ref-perturb/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/NexmarkGenerator.java
+--- nexmark-v2ref/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/NexmarkGenerator.java	2026-11-17 12:04:02.513814502 +0000
++++ nexmark-v2ref-perturb/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/NexmarkGenerator.java	2026-11-18 16:11:53.860703899 +0000
+@@ -189,6 +189,12 @@
+       event = new Event(BidGenerator.nextBid(newEventId, random, adjustedEventTimestamp, config));
+     }
+ 
++    // Perturbed Nexmark (bespoke-streaming): ids mixed, 20% of events dated up to 3 s early, 0.5% of bids to a long-tail
++    // auction, 10% to evergreen auctions and bidders; deterministic from the event id (see Perturb). The NextEvent keeps
++    // the unshifted schedule time (sources pace by it); its watermark stays a lower bound of the events' dateTime.
++    event = Perturb.apply(event, newEventId, config);
++    watermark = Perturb.watermark(watermark);
++
+     eventsCountSoFar++;
+     return new NextEvent(wallclockTimestamp, adjustedEventTimestamp, event, watermark);
+   }
+diff -ruN nexmark-v2ref/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/Perturb.java nexmark-v2ref-perturb/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/Perturb.java
+--- nexmark-v2ref/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/Perturb.java	1970-01-01 00:00:00.000000000 +0000
++++ nexmark-v2ref-perturb/nexmark-flink/src/main/java/com/github/nexmark/flink/generator/Perturb.java	2026-11-18 16:11:53.855030240 +0000
+@@ -0,0 +1,206 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.github.nexmark.flink.generator;
++
++import com.github.nexmark.flink.generator.model.AuctionGenerator;
++import com.github.nexmark.flink.model.Auction;
++import com.github.nexmark.flink.model.Bid;
++import com.github.nexmark.flink.model.Event;
++import com.github.nexmark.flink.model.Person;
++
++/**
++ * Perturbed Nexmark (bespoke-streaming, SLIM paper Section 5.5). Applied by {@link NexmarkGenerator} to every
++ * generated event. Every decision is a pure function of the event's id (and, for the two bid redirections, of the
++ * position of the event in its generator split), never of the generator's random state, so every split, every system
++ * and every recorded sample sees the same perturbation of the same event.
++ *
++ * <ol>
++ *   <li>Ids: person ids, auction ids and every reference to them (auction.seller, bid.auction, bid.bidder) go through
++ *       one mixing bijection of Z/2^40 ({@link #mixId}): still unique, no longer dense or ordered.</li>
++ *   <li>Early dating: 20% of events are dated 1..3000 ms early (uniform), within the queries' 4 s watermark delay.
++ *       An auction keeps its length: dateTime and expires move together.</li>
++ *   <li>Long tail: 0.5% of bids go to a uniformly random earlier auction of the same split that is older than the
++ *       window the generator draws bids from (its last numInFlightAuctions + 1 auctions, which contains the hot one).
++ *   </li>
++ *   <li>Evergreen keys: 10% of bids go to one of ten fixed auctions, by one of ten fixed bidders (base-0 ids 1..10 of
++ *       each, the first ones the stream creates), hot for the whole stream.</li>
++ * </ol>
++ */
++public final class Perturb {
++  private Perturb() {}
++
++  /** Ids are mixed in their low 40 bits (higher bits, never reached by Nexmark's ids, are kept). */
++  public static final int ID_BITS = 40;
++  private static final long ID_MASK = (1L << ID_BITS) - 1;
++  private static final long ID_KEY = 0x5A5EEDC0DEL;   // xor key, 40 bits
++  private static final long M1 = 0x9E3779B97F4A7C15L;   // odd multipliers: bijective mod 2^40
++  private static final long M2 = 0xBF58476D1CE4E5B9L;
++  private static final long M3 = 0x94D049BB133111EBL;
++
++  public static final double EARLY_FRACTION = 0.20;
++  public static final long MAX_EARLY_MS = 3000;
++  public static final double LONG_TAIL_FRACTION = 0.005;
++  public static final double EVERGREEN_FRACTION = 0.10;
++  public static final int EVERGREEN_KEYS = 10;
++  /** Evergreen keys are base-0 ids 1..10 (base-0 id 0 is never generated: streams start at event id 2). */
++  public static final long EVERGREEN_FIRST_BASE0 = 1;
++  /**
++   * A bid is redirected to an evergreen key only once its split has generated this many events, so the evergreen
++   * persons and auctions (created by the first 500 events of the stream) are older in event time in every split.
++   */
++  public static final long EVERGREEN_MIN_SPLIT_OFFSET = 600;
++
++  /** Decision kinds for bids (see {@link #bidRedirect}). */
++  public static final int KEEP = 0, LONG_TAIL = 1, EVERGREEN = 2;
++
++  // ---------------------------------------------------------------- ids
++
++  /** The mixing bijection, applied to every person and auction id and every reference to one. */
++  public static long mixId(long id) {
++    long x = (id & ID_MASK) ^ ID_KEY;
++    x = (x * M1) & ID_MASK;
++    x ^= x >>> 21;
++    x = (x * M2) & ID_MASK;
++    x ^= x >>> 19;
++    x = (x * M3) & ID_MASK;
++    x ^= x >>> 20;
++    return (id & ~ID_MASK) | x;
++  }
++
++  /** The inverse of {@link #mixId} (for analysis and tests). */
++  public static long unmixId(long mixed) {
++    long x = mixed & ID_MASK;
++    x = unxorshift(x, 20);
++    x = (x * inverse(M3)) & ID_MASK;
++    x = unxorshift(x, 19);
++    x = (x * inverse(M2)) & ID_MASK;
++    x = unxorshift(x, 21);
++    x = (x * inverse(M1)) & ID_MASK;
++    return (mixed & ~ID_MASK) | (x ^ ID_KEY);
++  }
++
++  private static long unxorshift(long y, int s) {
++    long x = y;
++    for (int k = s; k < ID_BITS; k += s) {
++      x = y ^ (x >>> s);
++    }
++    return x & ID_MASK;
++  }
++
++  private static long inverse(long odd) {   // Newton's iteration: odd^-1 mod 2^64, so also mod 2^40
++    long x = odd;
++    for (int i = 0; i < 5; i++) {
++      x *= 2 - odd * x;
++    }
++    return x;
++  }
++
++  // ---------------------------------------------------------------- per-event decisions
++
++  /** SplitMix64's finalizer of (eventId, stream): independent 64-bit hashes per decision. */
++  static long hash(long eventId, long stream) {
++    long z = eventId * 0x9E3779B97F4A7C15L + stream * 0xD1B54A32D192ED03L + 0x632BE59BD9B4E019L;
++    z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
++    z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
++    return z ^ (z >>> 31);
++  }
++
++  private static double unit(long h) {
++    return (h >>> 11) * 0x1.0p-53;
++  }
++
++  /** How many ms early this event is dated: 0 for 80% of events, else uniform in 1..3000. */
++  public static long earlyShiftMs(long eventId) {
++    if (unit(hash(eventId, 1)) >= EARLY_FRACTION) {
++      return 0;
++    }
++    return 1 + Long.remainderUnsigned(hash(eventId, 2), MAX_EARLY_MS);
++  }
++
++  /** KEEP, LONG_TAIL or EVERGREEN for the bid with this event id, in the split described by {@code config}. */
++  public static int bidRedirect(long eventId, GeneratorConfig config) {
++    double u = unit(hash(eventId, 3));
++    if (u < LONG_TAIL_FRACTION) {
++      return longTailRange(eventId, config) != null ? LONG_TAIL : KEEP;
++    }
++    if (u < LONG_TAIL_FRACTION + EVERGREEN_FRACTION) {
++      return eventId - config.getStartEventId() >= EVERGREEN_MIN_SPLIT_OFFSET ? EVERGREEN : KEEP;
++    }
++    return KEEP;
++  }
++
++  /**
++   * Base-0 auction ids a long-tail bid may go to: auctions of the bid's own split, older than the generator's in-flight
++   * window, i.e. [first auction of the split, last auction - numInFlightAuctions - 1]; null while that is empty.
++   */
++  static long[] longTailRange(long eventId, GeneratorConfig config) {
++    long lo = AuctionGenerator.lastBase0AuctionId(config, config.getStartEventId()) + 1;
++    long hi = AuctionGenerator.lastBase0AuctionId(config, eventId) - config.getNumInFlightAuctions() - 1;
++    return hi >= lo ? new long[] {lo, hi} : null;
++  }
++
++  // ---------------------------------------------------------------- the event
++
++  /** Perturbs a freshly generated event in place and returns it. */
++  public static Event apply(Event event, long eventId, GeneratorConfig config) {
++    long shift = earlyShiftMs(eventId);
++    if (event.newPerson != null) {
++      Person p = event.newPerson;
++      p.id = mixId(p.id);
++      if (shift > 0) {
++        p.dateTime = p.dateTime.minusMillis(shift);
++      }
++    } else if (event.newAuction != null) {
++      Auction a = event.newAuction;
++      a.id = mixId(a.id);
++      a.seller = mixId(a.seller);
++      if (shift > 0) {
++        a.dateTime = a.dateTime.minusMillis(shift);
++        a.expires = a.expires.minusMillis(shift);
++      }
++    } else if (event.bid != null) {
++      Bid b = event.bid;
++      switch (bidRedirect(eventId, config)) {
++        case LONG_TAIL: {
++          long[] r = longTailRange(eventId, config);
++          b.auction = r[0] + Long.remainderUnsigned(hash(eventId, 4), r[1] - r[0] + 1) + GeneratorConfig.FIRST_AUCTION_ID;
++          break;
++        }
++        case EVERGREEN:
++          b.auction = EVERGREEN_FIRST_BASE0 + Long.remainderUnsigned(hash(eventId, 4), EVERGREEN_KEYS)
++              + GeneratorConfig.FIRST_AUCTION_ID;
++          b.bidder = EVERGREEN_FIRST_BASE0 + Long.remainderUnsigned(hash(eventId, 5), EVERGREEN_KEYS)
++              + GeneratorConfig.FIRST_PERSON_ID;
++          break;
++        default:
++          break;
++      }
++      b.auction = mixId(b.auction);
++      b.bidder = mixId(b.bidder);
++      if (shift > 0) {
++        b.dateTime = b.dateTime.minusMillis(shift);
++      }
++    }
++    return event;
++  }
++
++  /** Unused by Nexmark's sources; kept a valid lower bound of future event times under early dating. */
++  public static long watermark(long watermark) {
++    return watermark - MAX_EARLY_MS;
++  }
++}

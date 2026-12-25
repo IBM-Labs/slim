@@ -1,0 +1,98 @@
+{
+ "t1:1": {
+  "stock": 6321.05,
+  "job": 129.7,
+  "gain": 48.735929067077876,
+  "runs": {
+   "stock": [
+    6195.0,
+    6447.1
+   ],
+   "job": [
+    124.0,
+    135.4
+   ]
+  },
+  "source": "results/runs/tx1/fetched/3.147.6.217/trace/measure.txt"
+ },
+ "t2:1": {
+  "stock": 118.5,
+  "job": 95.3,
+  "gain": 1.2434417628541448,
+  "runs": {
+   "stock": [
+    118.8,
+    118.2
+   ],
+   "job": [
+    92.1,
+    98.5
+   ]
+  },
+  "source": "results/runs/tx1/fetched/3.140.195.168/trace/measure.txt"
+ },
+ "t2:2": {
+  "stock": 117.4,
+  "job": 83.0,
+  "gain": 1.4144578313253013,
+  "runs": {
+   "stock": [
+    119.6,
+    115.2
+   ],
+   "job": [
+    83.5,
+    82.5
+   ]
+  },
+  "source": "results/runs/tx1/fetched/3.140.195.168/trace/measure.txt"
+ },
+ "t3:1": {
+  "stock": 7411.1,
+  "job": 151.8,
+  "gain": 48.82147562582345,
+  "runs": {
+   "stock": [
+    7439.0,
+    7383.2
+   ],
+   "job": [
+    150.8,
+    152.8
+   ]
+  },
+  "source": "results/runs/tx1/fetched/3.22.51.122/trace/measure.txt"
+ },
+ "t1:2": {
+  "stock": 6034.799999999999,
+  "job": 108.05,
+  "gain": 55.85192040721888,
+  "runs": {
+   "stock": [
+    6120.9,
+    5948.7
+   ],
+   "job": [
+    107.3,
+    108.8
+   ]
+  },
+  "source": "results/runs/tx2/fetched/3.144.46.105/trace/measure.txt"
+ },
+ "t3:2": {
+  "stock": 6850.85,
+  "job": 133.55,
+  "gain": 51.29801572444777,
+  "runs": {
+   "stock": [
+    6710.3,
+    6991.4
+   ],
+   "job": [
+    134.5,
+    132.6
+   ]
+  },
+  "source": "results/runs/tx3/fetched-trace/measure.txt"
+ }
+}

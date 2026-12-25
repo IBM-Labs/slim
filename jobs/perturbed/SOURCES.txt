@@ -1,0 +1,10 @@
+q19-1 speed round 1
+q19-2 filed
+q20-1 speed round 1, then safety round 1
+q20-2 speed round 1, then safety round 1
+q4-1 filed
+q4-2 safety round 4
+q5-1 filed
+q5-2 filed
+q7-1 filed
+q7-2 safety round 1

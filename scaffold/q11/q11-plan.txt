@@ -1,0 +1,37 @@
+== Abstract Syntax Tree ==
+LogicalSink(table=[default_catalog.default_database.nexmark_q11], fields=[bidder, bid_count, starttime, endtime])
++- LogicalProject(bidder=[$0], bid_count=[$2], starttime=[SESSION_START($1)], endtime=[SESSION_END($1)])
+   +- LogicalAggregate(group=[{0, 1}], bid_count=[COUNT()])
+      +- LogicalProject(bidder=[$1], $f1=[$SESSION($5, 10000:INTERVAL SECOND)])
+         +- LogicalProject(auction=[$3.auction], bidder=[$3.bidder], price=[$3.price], channel=[$3.channel], url=[$3.url], dateTime=[$4], extra=[$3.extra])
+            +- LogicalFilter(condition=[=($0, 2)])
+               +- LogicalWatermarkAssigner(rowtime=[dateTime], watermark=[-($4, 4000:INTERVAL SECOND)])
+                  +- LogicalProject(event_type=[$0], person=[$1], auction=[$2], bid=[$3], dateTime=[CASE(=($0, 0), $1.dateTime, =($0, 1), $2.dateTime, $3.dateTime)])
+                     +- LogicalTableScan(table=[[default_catalog, default_database, kafka]])
+
+== Optimized Physical Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q11], fields=[bidder, bid_count, starttime, endtime])
++- Calc(select=[$f0 AS bidder, bid_count, w$start AS starttime, w$end AS endtime])
+   +- GroupWindowAggregate(groupBy=[$f0], window=[SessionGroupWindow('w$, dateTime, 10000)], properties=[w$start, w$end, w$rowtime, w$proctime], select=[$f0, COUNT(*) AS bid_count, start('w$) AS w$start, end('w$) AS w$end, rowtime('w$) AS w$rowtime, proctime('w$) AS w$proctime])
+      +- Exchange(distribution=[hash[$f0]])
+         +- Calc(select=[bid.bidder AS $f0, dateTime], where=[=(event_type, 2)])
+            +- WatermarkAssigner(rowtime=[dateTime], watermark=[-(dateTime, 4000:INTERVAL SECOND)])
+               +- Calc(select=[event_type, bid, CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime) AS dateTime])
+                  +- TableSourceScan(table=[[default_catalog, default_database, kafka]], fields=[event_type, person, auction, bid])
+
+== Optimized Execution Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q11], fields=[bidder, bid_count, starttime, endtime])
++- Calc(select=[$f0 AS bidder, bid_count, w$start AS starttime, w$end AS endtime])
+   +- GroupWindowAggregate(groupBy=[$f0], window=[SessionGroupWindow('w$, dateTime, 10000)], properties=[w$start, w$end, w$rowtime, w$proctime], select=[$f0, COUNT(*) AS bid_count, start('w$) AS w$start, end('w$) AS w$end, rowtime('w$) AS w$rowtime, proctime('w$) AS w$proctime])
+      +- Exchange(distribution=[hash[$f0]])
+         +- Calc(select=[bid.bidder AS $f0, dateTime], where=[(event_type = 2)])
+            +- WatermarkAssigner(rowtime=[dateTime], watermark=[(dateTime - 4000:INTERVAL SECOND)])
+               +- Calc(select=[event_type, bid, CASE((event_type = 0), person.dateTime, (event_type = 1), auction.dateTime, bid.dateTime) AS dateTime])
+                  +- TableSourceScan(table=[[default_catalog, default_database, kafka]], fields=[event_type, person, auction, bid])
+ |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+Flink SQL> 
+Shutting down the session...
+done.

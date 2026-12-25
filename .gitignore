@@ -1,0 +1,11 @@
+build/
+target/
+*.pdf
+*.jar
+!setup/assets/*.jar
+__pycache__/
+*.pyc
+results/invab/
+.DS_Store
+.venv/
+build/machines/

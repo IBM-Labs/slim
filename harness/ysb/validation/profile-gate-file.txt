@@ -1,0 +1,29 @@
+== ../../data/ysb/gate-p24.jsonl: 5,000,000 events in 24 partitions; event-time span 50.0 s
+
+== Event and ad types
+  event_type: view 1,668,049 (33.36%), click 1,666,801 (33.34%), purchase 1,665,150 (33.30%)
+  ad_type: mobile 1,000,788 (20.02%), modal 1,000,537 (20.01%), banner 999,907 (20.00%), sponsored-search 999,747 (19.99%), mail 999,021 (19.98%)
+
+== Uniqueness
+  user_id: 100 distinct; repeats per value min 49,567, median 50,002, max 50,614 (values seen once: 0)
+  page_id: 100 distinct; repeats per value min 49,534, median 50,003, max 50,567 (values seen once: 0)
+  ad_id: 1,000 distinct; repeats per value min 4,809, median 5,000, max 5,227 (values seen once: 0)
+
+== Campaigns table (../../data/ysb/campaigns.csv)
+  1,000 ads in 100 campaigns; ads per campaign min 10, max 10
+  events whose ad is not in the table: 0 (0.00%); ads of the topic in the table: 1,000 of 1,000
+
+== Skew (share of records held by the most frequent keys)
+  user_id            top1 1.01%, top10 10.09%, top100 100.00%; distinct 100
+  page_id            top1 1.01%, top10 10.08%, top100 100.00%; distinct 100
+  ad_id              top1 0.10%, top10 1.04%, top100 10.24%; distinct 1,000
+  views per campaign top1 1.02%, top10 10.14%, top100 100.00%; distinct 100
+
+== Event time and order
+  events per second of event time: 100,002; events per millisecond min 100, max 100
+  records behind an earlier record of their partition: 0 (0.00%); max 0 ms
+  records dated before an earlier record of the topic (in the order read): 0 (0.00%); max 0 ms
+
+== Value ranges
+  ip_address: 1 distinct: 1.2.3.4 (5,000,000)
+  event_time written as a JSON string in 5,000,000 (100.00%) of the records; first 1767225600000, last 1767225649999

@@ -1,0 +1,289 @@
+{
+ "mode": "commit",
+ "kind": "probe",
+ "arm": "agent-slim2s",
+ "query": "q9",
+ "rate": 99000,
+ "interval_ms": 1500,
+ "duration_s": 600,
+ "warmup_s": 60,
+ "generator": {
+  "tps": 99000,
+  "max_emit_speed": false,
+  "wallclock_event_time": true
+ },
+ "run": "commit-probe-agent-slim2s-q9-r99000-i1500-1205-011610",
+ "topic": "commit-probe-agent-slim2s-q9-r99000-i1500-1205-011610",
+ "transactional_id_prefix": "commit-probe-agent-slim2s-q9-r99000-i1500-1205-011610",
+ "partitions": 8,
+ "lat_spec": {
+  "mode": "max",
+  "fields": "dateTime,bid_dateTime",
+  "job": "commit-probe-agent-slim2s-q9-r99000-i1500-1205-011610",
+  "run": "commit-probe-agent-slim2s-q9-r99000-i1500-1205-011610",
+  "slice_ms": 10000
+ },
+ "consumer_schema": "ROW<`id` BIGINT, `itemName` STRING, `description` STRING, `initialBid` BIGINT, `reserve` BIGINT, `dateTime` TIMESTAMP(3), `expires` TIMESTAMP(3), `seller` BIGINT, `category` BIGINT, `extra` STRING, `auction` BIGINT, `bidder` BIGINT, `price` BIGINT, `bid_dateTime` TIMESTAMP(3), `bid_extra` STRING>",
+ "job_id": "7ccf4727a2cfd0e975e4ec57e56f5f51",
+ "submitted_ms": 1796433377349,
+ "job_checkpoint_config": {
+  "mode": "exactly_once",
+  "interval": 1500,
+  "timeout": 600000,
+  "min_pause": 0,
+  "max_concurrent": 1,
+  "externalization": {
+   "enabled": true,
+   "delete_on_cancellation": false
+  },
+  "state_backend": "ForStStateBackend",
+  "checkpoint_storage": "FileSystemCheckpointStorage",
+  "unaligned_checkpoints": false,
+  "tolerable_failed_checkpoints": 0,
+  "aligned_checkpoint_timeout": 0,
+  "checkpoints_after_tasks_finish": false,
+  "state_changelog_enabled": false,
+  "changelog_periodic_materialization_interval": 600000,
+  "changelog_storage": "memory"
+ },
+ "topic_deleted": true,
+ "failed": null,
+ "early_stop": null,
+ "first_records_ms": 1796433390466,
+ "ended_ms": 1796434010590,
+ "parallelism": 8,
+ "samples": 62,
+ "job_interval_ms": 1500,
+ "consumer_exit": 0,
+ "checkpoints": {
+  "completed": 418,
+  "failed": 0,
+  "duration_ms": {
+   "p50": 873.0,
+   "max": 1065,
+   "mean": 742.3
+  },
+  "checkpointed_bytes": {
+   "p50": 7910835.5,
+   "max": 49512682,
+   "sum": 7074985526
+  },
+  "state_bytes": {
+   "p50": 55336758.0,
+   "max": 72533999,
+   "last": 51758085
+  }
+ },
+ "throughput": {
+  "from_ms": 1796433390466,
+  "to_ms": 1796433989440,
+  "seconds": 598.97,
+  "events": 59297870,
+  "events_per_s": 98999.1,
+  "cpu_s": 475.2,
+  "cores": 0.793,
+  "cpu_us_per_event": 8.0138
+ },
+ "throughput_measured": {
+  "from_ms": 1796433450824,
+  "to_ms": 1796433989440,
+  "seconds": 538.62,
+  "events": 53322947,
+  "events_per_s": 98999.9,
+  "cpu_s": 399.4,
+  "cores": 0.742,
+  "cpu_us_per_event": 7.491
+ },
+ "checkpoints_measured": {
+  "completed": 360,
+  "failed": 0,
+  "duration_ms": {
+   "p50": 874.0,
+   "max": 1065,
+   "mean": 786.5
+  },
+  "checkpointed_bytes": {
+   "p50": 7930112.5,
+   "max": 49512682,
+   "sum": 6127804001
+  },
+  "state_bytes": {
+   "p50": 55751165.0,
+   "max": 72533999,
+   "last": 59968774
+  }
+ },
+ "source_backpressured_measured": 0.0,
+ "source_lag_slope_measured_window": 0.0,
+ "interval_verdict": {
+  "interval_ms": 1500,
+  "settle_s": 60,
+  "lag": {
+   "rate": 99000,
+   "duration_s": 600,
+   "samples": 62,
+   "slope": 0.0,
+   "slope_second_half": 0.0,
+   "lag_start_s": 0.0,
+   "lag_end_s": 0.01,
+   "lag_max_s": 0.01,
+   "growth_s": 0.01,
+   "achieved_rate": 98999.6,
+   "sustainable": true,
+   "reasons": []
+  },
+  "checkpoints": {
+   "judged": 360,
+   "completed": 360,
+   "failed": 0,
+   "longer_than_interval": 0,
+   "triggers_waited": 0,
+   "duration_ms": {
+    "p50": 874,
+    "max": 1065
+   }
+  },
+  "sustainable": true,
+  "reasons": [],
+  "invalid": []
+ },
+ "kafka_host": {
+  "busy_mean": 0.0254,
+  "busy_max_5s": 0.044,
+  "broker_cores": 0.06,
+  "consumer_cores": 0.05
+ },
+ "consumer": {
+  "topic": "commit-probe-agent-slim2s-q9-r99000-i1500-1205-011610",
+  "partitions": 8,
+  "started_ms": 1796433377700,
+  "stop_seen_ms": 1796434010638,
+  "ended_ms": 1796434010665,
+  "drained": true,
+  "timed_out": false,
+  "records": 3621473,
+  "values": 3621473,
+  "tombstones": 0,
+  "parse_errors": 0,
+  "polls": 6962,
+  "first_visible_ms": 1796433382219,
+  "last_visible_ms": 1796434009603,
+  "receive_minus_visible_ms": {
+   "n": 3621473,
+   "p50": 1,
+   "p99": 288,
+   "p999": 421,
+   "max": 1290
+  },
+  "lso_sampler": {
+   "poll_ms": 10,
+   "polls": 62742,
+   "max_gap_ms": 26,
+   "errors": 0,
+   "advances": 3661
+  },
+  "positions": {
+   "0": 456550,
+   "1": 454380,
+   "2": 457589,
+   "3": 455029,
+   "4": 456234,
+   "5": 456651,
+   "6": 456010,
+   "7": 455846
+  },
+  "targets": {
+   "0": 456550,
+   "1": 454380,
+   "2": 457589,
+   "3": 455029,
+   "4": 456234,
+   "5": 456651,
+   "6": 456010,
+   "7": 455846
+  },
+  "cpu_s": 40.63
+ },
+ "latency": {
+  "window_ms": [
+   1796433460000,
+   1796433990466
+  ],
+  "rows": 3014327,
+  "negative": 0,
+  "mean_ms": 1771.3,
+  "max_ms": 2995,
+  "p50_ms": 1768.0,
+  "p90_ms": 2448.0,
+  "p99_ms": 2768.0,
+  "p999_ms": 2800.0,
+  "per_minute": [
+   {
+    "from_ms": 1796433460000,
+    "rows": 340776,
+    "p50_ms": 1384.0,
+    "p99_ms": 2352.0
+   },
+   {
+    "from_ms": 1796433520000,
+    "rows": 340517,
+    "p50_ms": 1720.0,
+    "p99_ms": 2768.0
+   },
+   {
+    "from_ms": 1796433580000,
+    "rows": 340640,
+    "p50_ms": 1752.0,
+    "p99_ms": 2768.0
+   },
+   {
+    "from_ms": 1796433640000,
+    "rows": 340470,
+    "p50_ms": 1816.0,
+    "p99_ms": 2768.0
+   },
+   {
+    "from_ms": 1796433700000,
+    "rows": 340576,
+    "p50_ms": 1832.0,
+    "p99_ms": 2768.0
+   },
+   {
+    "from_ms": 1796433760000,
+    "rows": 340592,
+    "p50_ms": 1864.0,
+    "p99_ms": 2768.0
+   },
+   {
+    "from_ms": 1796433820000,
+    "rows": 340435,
+    "p50_ms": 1816.0,
+    "p99_ms": 2768.0
+   },
+   {
+    "from_ms": 1796433880000,
+    "rows": 340658,
+    "p50_ms": 1864.0,
+    "p99_ms": 2768.0
+   }
+  ],
+  "partitions": 8,
+  "counters": {
+   "rows": 3621473,
+   "counted": 3621473,
+   "measured": 3621473,
+   "retractions": 0,
+   "no_time": 0,
+   "first_seen": 0,
+   "no_advance": 0
+  },
+  "definition": {
+   "mode": "max",
+   "fields": "dateTime,bid_dateTime"
+  },
+  "visible_time": "min(first LSO poll with LSO > offset, receive time), read_committed",
+  "no_time_share": 0.0
+ },
+ "invalid": [],
+ "valid": true
+}

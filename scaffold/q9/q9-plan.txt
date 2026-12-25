@@ -1,0 +1,15 @@
+== Optimized Physical Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q9], fields=[id, itemName, description, initialBid, reserve, dateTime, expires, seller, category, extra, auction, bidder, price, dateTime0, extra0])
++- Rank(strategy=[AppendFastStrategy], rankType=[ROW_NUMBER], rankRange=[rankStart=1, rankEnd=1], partitionBy=[id], orderBy=[price DESC, dateTime0 ASC], select=[id, itemName, description, initialBid, reserve, dateTime, expires, se
+   +- Exchange(distribution=[hash[id]])
+      +- Calc(select=[id, itemName, description, initialBid, reserve, dateTime, expires, seller, category, extra, auction, bidder, price, dateTime0, extra0])
+         +- Join(joinType=[InnerJoin], where=[AND(=(id, auction), >=(dateTime0, dateTime), <=(dateTime0, expires))], select=[id, itemName, description, initialBid, reserve, dateTime, expires, seller, category, extra, auction, bidd
+            :- Exchange(distribution=[hash[id]])
+            :  +- Calc(select=[auction.id AS id, auction.itemName AS itemName, auction.description AS description, auction.initialBid AS initialBid, auction.reserve AS reserve, CAST(Reinterpret(CASE(=(event_type, 0), person.dateTi
+            :     +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+            :        +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTERVAL SECOND)], watermarkEmi
+            +- Exchange(distribution=[hash[auction]])
+               +- Calc(select=[bid.auction AS auction, bid.bidder AS bidder, bid.price AS price, bid.channel AS channel, bid.url AS url, CAST(Reinterpret(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, 
+                  +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+                     +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTERVAL SECOND)], watermarkEmi
+== Optimized Execution Plan ==

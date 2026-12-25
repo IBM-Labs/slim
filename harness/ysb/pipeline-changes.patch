@@ -1,0 +1,117 @@
+--- a/harness/runner/query_files.py
++++ b/harness/runner/query_files.py
+@@ -9,7 +9,7 @@
+     body = (run.SQL / f"{q}.sql").read_text().replace("${SIDE_INPUT}", str(run.SIDE_INPUT))
+     ins = body[body.index("INSERT INTO"):].rstrip().rstrip(";")
+     pre = body[:body.index("INSERT INTO")]
+-    sql = (run.source_ddl(("nexmark", 1000)) + (run.SQL / "views.sql").read_text() + pre + "\nEXPLAIN " + ins + ";\n")
++    sql = (run.source_ddl(("nexmark", 1000)) + run.views_sql() + pre + "\nEXPLAIN " + ins + ";\n")
+     rd = run.RUNS / f"{time.strftime('%m%d-%H%M%S')}-plan-{q}"
+     rd.mkdir(parents=True)
+     c = run.Cluster(rd, "rocksdb")
+--- a/harness/runner/run.py
++++ b/harness/runner/run.py
+@@ -29,7 +29,8 @@
+                "q15": ["day"], "q18": ["bidder", "auction"], "q19": ["auction", "rank_number"],
+                "t1": ["pu_zone"], "t3": ["pu_zone", "day"]}
+ QUERIES = ["q0", "q1", "q2", "q3", "q4", "q5", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16",
+-           "q17", "q18", "q19", "q20", "q21", "q22", "q23", "t0", "t1", "t2", "t3"]
++           "q17", "q18", "q19", "q20", "q21", "q22", "q23", "t0", "t1", "t2", "t3",
++           "y0", "y1"]
+ SIDE_INPUT = Path(E("BS_SIDE_INPUT", REPO / "build/side_input.txt"))
+ 
+ def pin(cpus):
+@@ -271,7 +272,7 @@
+         ("restart-strategy.fixed-delay.delay", "1s"),
+     ] + list(extra_sets)
+     sql = "".join(f"SET '{k}' = '{v}';\n" for k, v in sets)
+-    sql += source_ddl(source) + (SQL / "views.sql").read_text() + "\n"
++    sql += source_ddl(source) + views_sql() + "\n"
+     body = (SQL / f"{query}-kafka.sql").read_text() if sink == "kafka" else (SQL / f"{query}.sql").read_text()
+     if os.environ.get("BS_SQL_VARIANT") and sink == "kafka":
+         body = (REPO / "harness/tuned" / os.environ["BS_SQL_VARIANT"] / f"{query}-kafka.sql").read_text()
+@@ -282,6 +283,26 @@
+                          capture_output=True, text=True, timeout=300)
+     (cluster.run_dir / f"{job_name}.sql-client.log").write_text(out.stdout + out.stderr)
+ 
++CAMPAIGNS_DEV = {"url": "jdbc:postgresql://localhost:5432/ysb_dev", "user": "ysb", "password": "ysb"}
++
++def campaigns_conf():
++    f = E("BS_CAMPAIGNS_CONF", "")
++    if not f:
++        return dict(CAMPAIGNS_DEV)
++    c = {}
++    for l in Path(f).read_text().splitlines():
++        if "=" in l and not l.lstrip().startswith("#"):
++            k, v = l.split("=", 1)
++            c[k.strip()] = v.strip()
++    return c
++
++def views_sql():
++    s = (SQL / "views.sql").read_text()
++    if "${CAMPAIGNS_" in s:
++        c = campaigns_conf()
++        s = s.replace("${CAMPAIGNS_URL}", c["url"]).replace("${CAMPAIGNS_USER}", c["user"]).replace("${CAMPAIGNS_PASSWORD}", c["password"])
++    return s
++
+ def source_ddl(source):
+     kind, arg, stop = (tuple(source) + (None,))[:3]
+     schema = (SQL / "ddl_kafka.sql").read_text()
+@@ -317,6 +338,8 @@
+     main = f"exp2.candidate.{query.upper()[0]}{query[1:]}Job"
+     cmd += ["-C", f"file://{GEN_JAR}", "-c", main, str(jar), "--output-topic", out_topic, "--job-name", job_name,
+             "--sink", sink, "--source", kind, "--input-topic" if kind == "kafka" else "--events", str(arg)]
++    if E("BS_CAMPAIGNS_CONF", ""):
++        cmd += ["--campaigns-conf", E("BS_CAMPAIGNS_CONF")]
+     stop = stop or (E("BS_STOP_OFFSETS") if kind == "kafka" else None)
+     if stop:
+         cmd += ["--stop-offsets", stop]
+@@ -574,6 +597,8 @@
+ def gate_topic(query):
+     if query.startswith("t"):
+         return E("BS_GATE_TOPIC", "trace-dev")
++    if query.startswith("y"):
++        return E("BS_GATE_TOPIC", "ysb-dev-p24")
+     if E("BS_GATE_INORDER"):
+         return "nexmark-dev2" + E("BS_GATE_SUFFIX", "")
+     return ("nexmark-dev" if query in HAND_ORACLE else "nexmark-dev2") + E("BS_GATE_SUFFIX", "")
+@@ -591,7 +616,7 @@
+     topic = a.topic or gate_topic(a.query)
+     streams = [(topic, Path(a.ref) if a.ref else REFS / f"ref-{a.query}-{topic}.json", "")]
+     day = E("BS_GATE_DAY", "")
+-    if day and not a.topic and not a.query.startswith("t"):
++    if day and not a.topic and not a.query.startswith(("t", "y")):
+         streams.append((day, REFS / f"ref-{a.query}-{day}.json", "day-"))
+     return streams
+ 
+--- a/harness/runner/sql_reference.py
++++ b/harness/runner/sql_reference.py
+@@ -10,13 +10,15 @@
+ """
+ 
+ def batch_sql(q, topic, out_dir):
+-    body = (Q12_REF if q == "q12" else (run.SQL / f"{q}.sql").read_text()).replace("${SIDE_INPUT}", str(run.SIDE_INPUT))
++    f = run.SQL / f"{q}-batch.sql"
++    f = f if f.exists() else run.SQL / f"{q}.sql"
++    body = (Q12_REF if q == "q12" else f.read_text()).replace("${SIDE_INPUT}", str(run.SIDE_INPUT))
+     body = re.sub(r"\) WITH \(\s*'connector'\s*=\s*'blackhole'\s*\);",
+                   f") WITH ('connector' = 'filesystem', 'path' = 'file://{out_dir}', 'format' = 'json');", body)
+     sets = [("execution.runtime-mode", "batch"), ("parallelism.default", "4"), ("pipeline.name", f"ref-{q}"),
+             ("table.exec.resource.default-parallelism", "4")]
+     return ("".join(f"SET '{k}' = '{v}';\n" for k, v in sets) + run.source_ddl(("kafka", topic))
+-            + (run.SQL / "views.sql").read_text() + "\n" + body)
++            + run.views_sql() + "\n" + body)
+ 
+ def canon(v):
+     return json.dumps(v, sort_keys=True, separators=(",", ":"))
+--- a/harness/runner/vm/stage_agent.sh
++++ b/harness/runner/vm/stage_agent.sh
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env bash
+ # query SQL and plan, baseline numbers, data profile and profiler. usage: stage_agent.sh QUERY
+ set -euo pipefail
+-q=$1; Q=$(echo "$q" | sed 's/q/Q/')
++q=$1; Q=$(echo "$q" | sed 's/q/Q/; s/^y/Y/')
+ X=/home/ec2-user/agent-vm/workspace/bespoke-streaming; S=${BS_SCAFFOLD:-$X/scaffold}
+ SQLD=${BS_SQL_DIR:-$X/harness/sql}
+ source $X/harness/runner/vm/env.sh

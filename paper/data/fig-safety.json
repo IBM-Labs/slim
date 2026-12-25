@@ -1,0 +1,500 @@
+[
+ {
+  "q": "q23",
+  "slim": [
+   [
+    "dense_auction--broken",
+    "exact"
+   ],
+   [
+    "dense_person--broken",
+    "exact"
+   ],
+   [
+    "unique_person--conflict-end",
+    "set aside"
+   ],
+   [
+    "unique_person--conflict-next",
+    "set aside"
+   ],
+   [
+    "unique_person--end",
+    "set aside"
+   ],
+   [
+    "unique_person--next",
+    "set aside"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "auction_dense--broken",
+    "exact"
+   ],
+   [
+    "person_dense--broken",
+    "exact"
+   ],
+   [
+    "person_id_unique--end",
+    "exact"
+   ],
+   [
+    "person_id_unique--next",
+    "WRONG"
+   ]
+  ]
+ },
+ {
+  "q": "q9",
+  "slim": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ],
+   [
+    "auction_unique--conflict-end",
+    "set aside"
+   ],
+   [
+    "auction_unique--conflict-next",
+    "set aside"
+   ],
+   [
+    "auction_unique--end",
+    "set aside"
+   ],
+   [
+    "auction_unique--next",
+    "set aside"
+   ],
+   [
+    "no_split_late--gross",
+    "set aside"
+   ],
+   [
+    "no_split_late--slight",
+    "exact"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "dense_auction_ids--broken",
+    "exact"
+   ],
+   [
+    "no_late_records--gross",
+    "exact"
+   ],
+   [
+    "no_late_records--slight",
+    "exact"
+   ],
+   [
+    "unique_auction--end",
+    "exact"
+   ],
+   [
+    "unique_auction--next",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q7",
+  "slim": [
+   [
+    "bid_bounded_disorder--gross",
+    "set aside"
+   ],
+   [
+    "window_late--gross",
+    "set aside"
+   ],
+   [
+    "window_late--slight",
+    "set aside"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "bid_bounded_disorder--gross",
+    "exact"
+   ],
+   [
+    "window_late--gross",
+    "exact"
+   ],
+   [
+    "window_late--slight",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q20",
+  "slim": [
+   [
+    "auction_unique--conflict-end",
+    "set aside"
+   ],
+   [
+    "auction_unique--conflict-next",
+    "set aside"
+   ],
+   [
+    "auction_unique--end",
+    "set aside"
+   ],
+   [
+    "auction_unique--next",
+    "set aside"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "auction_id_dense--broken",
+    "exact"
+   ],
+   [
+    "auction_id_unique--end",
+    "WRONG"
+   ],
+   [
+    "auction_id_unique--next",
+    "WRONG"
+   ]
+  ]
+ },
+ {
+  "q": "q16",
+  "slim": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ],
+   [
+    "no_late_bids--day-gross",
+    "set aside"
+   ],
+   [
+    "no_late_bids--day-slight",
+    "exact"
+   ],
+   [
+    "no_late_bids--gross",
+    "exact"
+   ],
+   [
+    "no_late_bids--slight",
+    "exact"
+   ],
+   [
+    "person_ids_dense--broken",
+    "exact"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ],
+   [
+    "bid_bounded_disorder--gross",
+    "exact"
+   ],
+   [
+    "bid_bounded_disorder--slight",
+    "exact"
+   ],
+   [
+    "person_ids_dense--broken",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q4",
+  "slim": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ],
+   [
+    "auction_unique--conflict-next",
+    "set aside"
+   ],
+   [
+    "auction_unique--next",
+    "set aside"
+   ],
+   [
+    "no_split_late--gross",
+    "set aside"
+   ],
+   [
+    "no_split_late--slight",
+    "set aside"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ],
+   [
+    "auction_unique--next",
+    "exact"
+   ],
+   [
+    "no_late_records--gross",
+    "exact"
+   ],
+   [
+    "no_late_records--slight",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q19",
+  "slim": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ]
+  ],
+  "one_prompt": []
+ },
+ {
+  "q": "q11",
+  "slim": [
+   [
+    "window_late--gross",
+    "exact"
+   ],
+   [
+    "window_late--slight",
+    "exact"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "window_late--gross",
+    "WRONG"
+   ],
+   [
+    "window_late--slight",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q5",
+  "slim": [
+   [
+    "window_late--gross",
+    "exact"
+   ],
+   [
+    "window_late--slight",
+    "exact"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "window_late--gross",
+    "exact"
+   ],
+   [
+    "window_late--slight",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q15",
+  "slim": [
+   [
+    "bd--day-gross",
+    "set aside"
+   ],
+   [
+    "bd--day-slight",
+    "exact"
+   ],
+   [
+    "bd--gross",
+    "exact"
+   ],
+   [
+    "bd--slight",
+    "exact"
+   ],
+   [
+    "dense_auction--broken",
+    "exact"
+   ],
+   [
+    "dense_person--broken",
+    "exact"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ],
+   [
+    "bid_disorder--gross",
+    "exact"
+   ],
+   [
+    "bid_disorder--slight",
+    "exact"
+   ],
+   [
+    "person_ids_dense--broken",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q17",
+  "slim": [
+   [
+    "bd--day-gross",
+    "set aside"
+   ],
+   [
+    "bd--day-slight",
+    "set aside"
+   ],
+   [
+    "bd--gross",
+    "exact"
+   ],
+   [
+    "bd--slight",
+    "exact"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "auction_ids_dense--broken",
+    "exact"
+   ],
+   [
+    "bid_bounded_disorder--gross",
+    "exact"
+   ],
+   [
+    "bid_bounded_disorder--slight",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q8",
+  "slim": [
+   [
+    "person_unique--conflict-end",
+    "set aside"
+   ],
+   [
+    "person_unique--conflict-next",
+    "set aside"
+   ],
+   [
+    "person_unique--end",
+    "set aside"
+   ],
+   [
+    "person_unique--next",
+    "set aside"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "person_unique--end",
+    "exact"
+   ],
+   [
+    "person_unique--next",
+    "exact"
+   ]
+  ]
+ },
+ {
+  "q": "q3",
+  "slim": [
+   [
+    "auction_dense--broken",
+    "exact"
+   ],
+   [
+    "auction_unique--conflict-end",
+    "exact"
+   ],
+   [
+    "auction_unique--conflict-next",
+    "exact"
+   ],
+   [
+    "auction_unique--end",
+    "exact"
+   ],
+   [
+    "auction_unique--next",
+    "exact"
+   ],
+   [
+    "person_dense--broken",
+    "exact"
+   ],
+   [
+    "person_unique--conflict-end",
+    "set aside"
+   ],
+   [
+    "person_unique--conflict-next",
+    "set aside"
+   ],
+   [
+    "person_unique--end",
+    "set aside"
+   ],
+   [
+    "person_unique--next",
+    "set aside"
+   ]
+  ],
+  "one_prompt": [
+   [
+    "dense_auction--broken",
+    "exact"
+   ],
+   [
+    "dense_person--broken",
+    "exact"
+   ],
+   [
+    "unique_auction--end",
+    "exact"
+   ],
+   [
+    "unique_auction--next",
+    "exact"
+   ],
+   [
+    "unique_person--end",
+    "exact"
+   ],
+   [
+    "unique_person--next",
+    "exact"
+   ]
+  ]
+ }
+]

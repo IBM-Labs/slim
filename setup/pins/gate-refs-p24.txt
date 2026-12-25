@@ -1,0 +1,31 @@
+# sha256 and size of the gate's exact answers on the driver (build/refs/ref-Q-TOPIC.json, 24-partition topics), 2026-11-19;
+# a restored driver's make_refs.sh output should match (docs/RESTORE-TEST.md). q12, q18, q19 are written in a
+# non-deterministic order: compare them as JSON (keys and lists sorted) when the sha256 differs. sha256  bytes  file
+6dd8388dfcad697d74c8457f55a139b3d8a8ac7c76b904cd3ff11cdadbad78e3  137  ref-q0-nexmark-dev2-p24.json
+73bec97ce05d66e8473e41eadff0e080a1e698f649b333bbce51559123fd0ed8  137  ref-q1-nexmark-dev2-p24.json
+8105952c34d59d5e50859a7b125f09fc20981c4f9d4090be76f378f9c085c02d  135  ref-q2-nexmark-dev2-p24.json
+ba158077d067af1a2667f2f2fefb1f674c34cb6911b104a8251cb5f332c5c29c  135  ref-q3-nexmark-dev2-p24.json
+58f56ca86c650b7cbd77ab8d01abc6c7f2f3e0ce84f1dd39fbf8f61d6862bf47  174  ref-q4-nexmark-dev2-p24.json
+0dd301eb78f29e03f30395408630afb411ff45da6d8430d860903d4a1fd1a4cd  173  ref-q4-nexmark-dev-p24.json
+2e86fae90a24a9c34f1bdc35b678e73dc12082af8181e565d77a9d5413ec41dc  132  ref-q5-nexmark-dev2-p24.json
+c6b7a6fd2b68c85a6094abd3586573a8e1bc79d447e48598c5d4806f28bb72d6  131  ref-q7-nexmark-dev2-p24.json
+028f651f51c4daa9c5ac1c999308190fee63037513f04871e05dadaa016037eb  135  ref-q8-nexmark-dev2-p24.json
+f76d3b928ddfb7548d067735941ec3497cfa080cddedcba26fa44f83bf62715b  54489853  ref-q9-nexmark-dev2-p24.json
+ca1dcd8518d63501ef476c597b77548e554e24a00cac6b87320d8b9d678e7c4c  54490115  ref-q9-nexmark-dev-p24.json
+08582c803d4726db4c8111c155ec10fc282cfd13d54331cc985d41284f731336  138  ref-q10-nexmark-dev2-p24.json
+33d87875029676b1529b41efa958261591008acd65ad7409219c55c4449f1e18  132  ref-q11-nexmark-dev2-p24.json
+a00c3a6f5e1516ce17ce152fd5aaf47b728d3e1a57b71ec047f56b2d8ea16c14  5156734  ref-q12-nexmark-dev2-p24.json
+201eb8849c4d638eb05c3c5e7267e574705f1d2756c75da490c7f16d04b45b2e  138  ref-q14-nexmark-dev2-p24.json
+b80f323caf0c026e7cc58beb17c19d7c8bb1467569d6e0cfa3d074640619d44e  454  ref-q15-nexmark-dev2-p24.json
+1d4e511ab7a1938de1f52499fb58e0b75214d30cb5b6c75799d086de2379a276  4021158  ref-q16-nexmark-dev2-p24.json
+64b8827623bdd22b39b846479f4ac3ee831a3e0accbc6bb0120cd3c72b3fabd6  4021157  ref-q16-nexmark-dev-p24.json
+15084a747560531989a1efd4e5b120656e5a3a3463f42d101d8e88adbe0b3c1f  24260009  ref-q17-nexmark-dev2-p24.json
+eb682b29ab3600bc66e07b87c9455d2a069dd84d7ff6b6aa9d4201511606e91b  24260008  ref-q17-nexmark-dev-p24.json
+d840debac847915f4be98b75cc38dd101ee8895154dfbb28e182e92caf746a4f  449947264  ref-q18-nexmark-dev2-p24.json
+599800cb8673f707da62da8473dffc761ea20eca7ce28ddb536adf523ace0fa1  707617931  ref-q19-nexmark-dev2-p24.json
+6dd5e9f174af8ae66e75a89ab2eb8ddcf09a653085a98691a2dd27f02ea63eca  119  ref-q20-nexmark-dev2-p24.json
+09528fe02ba91f1facd8f20cb5a1cfcebfb9af37660e05fb26e3514f11aa2da9  118  ref-q20-nexmark-dev-p24.json
+7acbf6455a318375f22f775b4c21a63c4ff5ef6b6cc5981e2fecd1cea5917788  138  ref-q21-nexmark-dev2-p24.json
+0683961f7dfd871e9249b1a7f8e0751e54823e31cbc9b92f18d1ac90816a43f9  138  ref-q22-nexmark-dev2-p24.json
+931df1fecdbe3efe4e05814368dee0d34c4b33c2eaab6b358067435561f6f99f  120  ref-q23-nexmark-dev2-p24.json
+227cb15efc46a506344f55e4ba80f39e16a5de45ef78b5c6d7a2f9cca8c4300a  117  ref-q23-nexmark-dev-p24.json

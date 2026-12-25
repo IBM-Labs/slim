@@ -1,0 +1,66 @@
+{
+ "15 stateful queries: plain DataStream": {
+  "gain_gmean_min_max": [
+   1.5901704935213774,
+   0.28765055601762,
+   6.714394807178312
+  ],
+  "state_kept_pct_gmean": 88.74372569484885
+ },
+ "15 stateful queries: best tuning": {
+  "gain_gmean_min_max": [
+   1.9335108940410624,
+   1.0177682602153029,
+   6.183613030602172
+  ],
+  "state_kept_pct_gmean": 28.846638393243023
+ },
+ "15 stateful queries: StreamFusion": {
+  "gain_gmean_min_max": [
+   1.2421239652019054,
+   0.45841413882688714,
+   7.078357708305381
+  ],
+  "state_kept_pct_gmean": 53.2026372295153
+ },
+ "15 stateful queries: SLIM": {
+  "gain_gmean_min_max": [
+   25.336641922118737,
+   3.172413793103448,
+   282.21052631578954
+  ],
+  "state_kept_pct_gmean": 3.0648291365516664
+ },
+ "7 stateless queries: plain DataStream": {
+  "gain_gmean_min_max": [
+   2.020693209498106,
+   1.5879396984924623,
+   3.24
+  ],
+  "state_kept_pct_gmean": null
+ },
+ "7 stateless queries: best tuning": {
+  "gain_gmean_min_max": [
+   1.919267007583393,
+   1.416393442622951,
+   2.36271676300578
+  ],
+  "state_kept_pct_gmean": null
+ },
+ "7 stateless queries: StreamFusion": {
+  "gain_gmean_min_max": [
+   1.1667171387668587,
+   0.7784781629896443,
+   1.4807872539831304
+  ],
+  "state_kept_pct_gmean": null
+ },
+ "7 stateless queries: SLIM": {
+  "gain_gmean_min_max": [
+   7.757749352462327,
+   4.8916408668730655,
+   11.761904761904763
+  ],
+  "state_kept_pct_gmean": null
+ }
+}

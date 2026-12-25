@@ -1,0 +1,20 @@
+== Optimized Physical Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q4], fields=[category, EXPR$1])
++- GlobalGroupAggregate(groupBy=[category], select=[category, AVG_RETRACT((sum$0, count$1)) AS EXPR$1])
+   +- Exchange(distribution=[hash[category]])
+      +- LocalGroupAggregate(groupBy=[category], select=[category, AVG_RETRACT(final) AS (sum$0, count$1), COUNT_RETRACT(*) AS count1$2])
+         +- Calc(select=[category, final])
+            +- GlobalGroupAggregate(groupBy=[id, category], select=[id, category, MAX(max$0) AS final])
+               +- Exchange(distribution=[hash[id, category]])
+                  +- LocalGroupAggregate(groupBy=[id, category], select=[id, category, MAX(price) AS max$0])
+                     +- Calc(select=[id, category, price])
+                        +- Join(joinType=[InnerJoin], where=[AND(=(id, auction), >=(dateTime0, dateTime), <=(dateTime0, expires))], select=[id, dateTime, expires, category, auction, price, dateTime0], leftInputSpec=[NoUniqueKey], 
+                           :- Exchange(distribution=[hash[id]])
+                           :  +- Calc(select=[auction.id AS id, CAST(Reinterpret(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime)) AS TIMESTAMP(3)) AS dateTime, auction.expires AS expires, 
+                           :     +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+                           :        +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTERVAL SECOND)
+                           +- Exchange(distribution=[hash[auction]])
+                              +- Calc(select=[bid.auction AS auction, bid.price AS price, CAST(Reinterpret(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime)) AS TIMESTAMP(3)) AS dateTime], w
+                                 +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+                                    +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTERVAL SECOND)
+== Optimized Execution Plan ==

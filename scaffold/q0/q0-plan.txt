@@ -1,0 +1,31 @@
+== Abstract Syntax Tree ==
+LogicalSink(table=[default_catalog.default_database.nexmark_q0], fields=[auction, bidder, price, dateTime, extra])
++- LogicalProject(auction=[$0], bidder=[$1], price=[$2], dateTime=[$5], extra=[$6])
+   +- LogicalProject(auction=[$3.auction], bidder=[$3.bidder], price=[$3.price], channel=[$3.channel], url=[$3.url], dateTime=[$4], extra=[$3.extra])
+      +- LogicalFilter(condition=[=($0, 2)])
+         +- LogicalWatermarkAssigner(rowtime=[dateTime], watermark=[-($4, 4000:INTERVAL SECOND)])
+            +- LogicalProject(event_type=[$0], person=[$1], auction=[$2], bid=[$3], dateTime=[CASE(=($0, 0), $1.dateTime, =($0, 1), $2.dateTime, $3.dateTime)])
+               +- LogicalTableScan(table=[[default_catalog, default_database, kafka]])
+
+== Optimized Physical Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q0], fields=[auction, bidder, price, dateTime, extra])
++- Calc(select=[bid.auction AS auction, bid.bidder AS bidder, bid.price AS price, dateTime, bid.extra AS extra], where=[=(event_type, 2)])
+   +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+      +- WatermarkAssigner(rowtime=[dateTime], watermark=[-(dateTime, 4000:INTERVAL SECOND)])
+         +- Calc(select=[event_type, bid, CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime) AS dateTime])
+            +- TableSourceScan(table=[[default_catalog, default_database, kafka]], fields=[event_type, person, auction, bid])
+
+== Optimized Execution Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q0], fields=[auction, bidder, price, dateTime, extra])
++- Calc(select=[bid.auction AS auction, bid.bidder AS bidder, bid.price AS price, dateTime, bid.extra AS extra], where=[(event_type = 2)])
+   +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+      +- WatermarkAssigner(rowtime=[dateTime], watermark=[(dateTime - 4000:INTERVAL SECOND)])
+         +- Calc(select=[event_type, bid, CASE((event_type = 0), person.dateTime, (event_type = 1), auction.dateTime, bid.dateTime) AS dateTime])
+            +- TableSourceScan(table=[[default_catalog, default_database, kafka]], fields=[event_type, person, auction, bid])
+ |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+Flink SQL> 
+Shutting down the session...
+done.

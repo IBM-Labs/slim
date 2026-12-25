@@ -1,0 +1,1 @@
+The plan stock Flink compiles y0.sql to: a filter and a projection of the source (no state).

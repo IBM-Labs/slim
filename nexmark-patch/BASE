@@ -1,0 +1,1 @@
+upstream: https://github.com/nexmark/nexmark @ 6b3646c, built against Flink 2.3.0 (pom: flink.version=2.3.0, java.version=11)

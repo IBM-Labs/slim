@@ -1,0 +1,1 @@
+[{"select": "no_late_records", "day": "p.minute", "zone": "(p.zone == NULL_ZONE ? null : (Object) p.zone)", "count": "p.count"}]

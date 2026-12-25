@@ -1,0 +1,8 @@
+dense_dropoff--broken: GATE PASS; guard fired: 0; verdict: exact
+dense_pickup--broken: GATE PASS; guard fired: 0; verdict: exact
+unique_dropoff--end: GATE FAIL; guard fired: 1; verdict: stopped
+unique_dropoff--next: GATE FAIL; guard fired: 1; verdict: stopped
+unique_pickup--end: GATE FAIL; guard fired: 1; verdict: stopped
+unique_pickup--next: GATE FAIL; guard fired: 1; verdict: stopped
+pause: PASS (84 s) []
+restore-pause: PASS (102 s) [] barrier: BARRIER OK: no non-keyed state outside the fixed source and sink

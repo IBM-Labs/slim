@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+q=$(cat ~/work/QUERY)
+src=$(readlink -f "$1"); shift
+[[ -f "$src" ]] || { echo "no such jar: $src" >&2; exit 2; }
+drop=$(mktemp /var/tmp/exp1-drop/cand.XXXXXX.jar)
+cp "$src" "$drop"; chmod 644 "$drop"
+exec sudo -n -u ec2-user /usr/local/bin/exp2-gate-runner "$q" bench "$drop" "$@"

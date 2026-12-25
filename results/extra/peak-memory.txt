@@ -1,0 +1,11 @@
+peak memory over each run (started..ended, warm-up included), 8 TaskManagers on 4 VMs, sampled every second (pm1)
+run                                CPU s  state MB sum RSS GB max TM RSS GB sum heap GB max TM heap GB
+agent-slim1-q23-1205-141412        382.3     13276       80.3         10.78        21.2           3.15
+agent-slim2-q23-1205-141745        424.8     14962       83.1         10.79        24.2           3.47
+agent-slim1s-q20-1205-134001        60.0      1065       68.0          8.72        11.8           2.24
+agent-slim1s-q9-1205-132254         48.0        34       80.4         10.21        19.1           3.09
+agent-slim2s-q20-1205-134047        78.4      1035       69.0          8.83        12.1           2.29
+agent-slim2s-q9-1205-132404         44.5        18       80.9         10.31        19.2           3.14
+stock-q20-1205-132621             2155.0     19379       67.5          8.48        13.3           2.17
+stock-q23-1205-134240             4576.1     47169       64.7          8.58        14.4           2.21
+stock-q9-1205-130422              2771.1     29631       72.1          9.13        13.9           2.20

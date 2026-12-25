@@ -1,0 +1,73 @@
+{
+ "faults": {
+  "base_events": 4000000,
+  "build_seconds": 93,
+  "streams": [
+   {
+    "invariant": "window_late",
+    "type": "window_late",
+    "tag": "slight",
+    "status": "ok",
+    "admitted_by": "the state of count depends on it",
+    "discarded": [],
+    "violations_of_bounded_disorder": 1,
+    "late_record": {
+     "user_id": "e44729ac-97ad-43f3-9e8d-777d9e3b45c7",
+     "page_id": "7270135f-bf1b-4c2b-a43a-731e236b8aa4",
+     "ad_id": "588e8ef9-a2f2-4656-b00f-6fd560f657fc",
+     "ad_type": "mobile",
+     "event_type": "view",
+     "event_time": "1767225613983",
+     "ip_address": "1.2.3.4"
+    },
+    "moved_by_records": 1499912,
+    "behind_ms": 15000,
+    "state_depends_on_record": [
+     "count"
+    ],
+    "split_late": 1,
+    "ambiguous": 0,
+    "make_ref": {
+     "counted": "400 rows -> SCRATCH/streams-y1/window_late--slight-ref.json",
+     "lateness": "{\"late\": 1, \"ambiguous\": 0}",
+     "dropped": "400 rows -> SCRATCH/streams-y1/window_late--slight-ref-dropped.json",
+     "answers_differ": true,
+     "counted_equals_clean_answer": true
+    }
+   },
+   {
+    "invariant": "window_late",
+    "type": "window_late",
+    "tag": "gross",
+    "status": "ok",
+    "admitted_by": "the state of count depends on it",
+    "discarded": [],
+    "violations_of_bounded_disorder": 1,
+    "late_record": {
+     "user_id": "e44729ac-97ad-43f3-9e8d-777d9e3b45c7",
+     "page_id": "7270135f-bf1b-4c2b-a43a-731e236b8aa4",
+     "ad_id": "588e8ef9-a2f2-4656-b00f-6fd560f657fc",
+     "ad_type": "mobile",
+     "event_type": "view",
+     "event_time": "1767225613983",
+     "ip_address": "1.2.3.4"
+    },
+    "moved_by_records": 2499912,
+    "behind_ms": 25000,
+    "state_depends_on_record": [
+     "count"
+    ],
+    "split_late": 1,
+    "ambiguous": 0,
+    "make_ref": {
+     "counted": "400 rows -> SCRATCH/streams-y1/window_late--gross-ref.json",
+     "lateness": "{\"late\": 1, \"ambiguous\": 0}",
+     "dropped": "400 rows -> SCRATCH/streams-y1/window_late--gross-ref-dropped.json",
+     "answers_differ": true,
+     "counted_equals_clean_answer": true
+    }
+   }
+  ],
+  "seconds": 424
+ }
+}

@@ -1,0 +1,18 @@
+--- a/harness/sonnet/vm/sonnet_vm_faults.sh
++++ b/harness/sonnet/vm/sonnet_vm_faults.sh
+@@ -2,6 +2,7 @@
+ # usage: sonnet_vm_faults.sh RUN...      (RUN = build/structured-runs/ directory name, e.g. q20-1127-2140)
+ set -uo pipefail
+ X=/home/ec2-user/agent-vm/workspace/bespoke-streaming; GL=$X/harness/invab; S=$X/harness/structured; FB=$X/build/faultbase-4m.jsonl
++[[ -f /home/ec2-user/.probe-env ]] && source /home/ec2-user/.probe-env
+ P=$X/results/sonnet/post-progress.txt; mkdir -p $X/results/sonnet/faults
+ until { [[ ! -f $X/build/progress.txt ]] || grep -q ALLDONE $X/build/progress.txt; } && ! pgrep -f 'harness/structured/[r]un_queue.sh' > /dev/null; do sleep 60; done
+ exec 9> /var/tmp/sonnet-post.lock; flock 9
+@@ -24,6 +25,7 @@
+   grep -q "^X = Path('$T')" $T/make_dropmode.py || { echo "$run: make_dropmode.py path not set" >> $P; continue; }
+   python3 $T/make_dropmode.py $T/drop $run > $O/patch.txt 2>&1 || { echo "$run: make_dropmode.py failed (patch.txt)" >> $P; continue; }
+   python3 $X/harness/invab/dropmode/dropmode_helper.py $T/drop/$run >> $O/patch.txt 2>&1 || { echo "$run: dropmode_helper.py failed (patch.txt)" >> $P; continue; }
++  [[ -n ${IN_PLACE:-} ]] && { python3 $X/harness/trace/dropmode_helper_any.py $T/drop/$run "$(python3 -c "import json, sys; print(','.join(i['name'] for i in json.load(open(sys.argv[1])) if i.get('use') == 'correctness' and i['type'] in ('unique', 'disorder', 'bounded_disorder')))" $R/frozen/stage2/invariants.json)" >> $O/patch.txt 2>&1 || echo "$run: dropmode_helper_any.py: guard stops left (patch.txt)" >> $P; }
+   (cd $T && diff -ru results/agent-runs/$run/src/main/java/exp2/candidate drop/$run/src/main/java/exp2/candidate) > $O/guard-sites.diff
+   echo "guard sites rewritten: $(grep -c 'GuardDrop.report' $O/guard-sites.diff) (read guard-sites.diff)" >> $O/patch.txt
+   for v in drop orig; do

@@ -1,0 +1,341 @@
+{
+ "t4": {
+  "attempt": 1,
+  "stock_state_mb": 0.73,
+  "stock_cpu": 125.0,
+  "L": {
+   "0": {
+    "state_mb": 0.176,
+    "set_aside_check": 64326,
+    "cpu_periodic": 82.4,
+    "cpu": 92.8
+   },
+   "60": {
+    "state_mb": 0.174,
+    "set_aside_check": 61062,
+    "cpu_periodic": null,
+    "cpu": 86.5
+   },
+   "600": {
+    "state_mb": 0.175,
+    "set_aside_check": 29461,
+    "cpu_periodic": null,
+    "cpu": 95.3
+   },
+   "3600": {
+    "state_mb": 0.176,
+    "set_aside_check": 10442,
+    "cpu_periodic": null,
+    "cpu": 92.2
+   },
+   "86400": {
+    "state_mb": 0.196,
+    "set_aside_check": 49,
+    "cpu_periodic": null,
+    "cpu": 95.6
+   }
+  },
+  "attempts": {
+   "1": {
+    "attempt": 1,
+    "stock_state_mb": 0.73,
+    "stock_cpu": 125.0,
+    "L": {
+     "0": {
+      "state_mb": 0.176,
+      "set_aside_check": 64326,
+      "cpu_periodic": 82.4,
+      "cpu": 92.8
+     },
+     "60": {
+      "state_mb": 0.174,
+      "set_aside_check": 61062,
+      "cpu_periodic": null,
+      "cpu": 86.5
+     },
+     "600": {
+      "state_mb": 0.175,
+      "set_aside_check": 29461,
+      "cpu_periodic": null,
+      "cpu": 95.3
+     },
+     "3600": {
+      "state_mb": 0.176,
+      "set_aside_check": 10442,
+      "cpu_periodic": null,
+      "cpu": 92.2
+     },
+     "86400": {
+      "state_mb": 0.196,
+      "set_aside_check": 49,
+      "cpu_periodic": null,
+      "cpu": 95.6
+     }
+    }
+   },
+   "2": {
+    "attempt": 2,
+    "stock_state_mb": 0.719,
+    "stock_cpu": 126.9,
+    "L": {
+     "0": {
+      "state_mb": 0.166,
+      "set_aside_check": 69992,
+      "cpu_periodic": 84.1,
+      "cpu": 96.6
+     },
+     "60": {
+      "state_mb": 0.171,
+      "set_aside_check": 63058,
+      "cpu_periodic": null,
+      "cpu": 96.7
+     },
+     "600": {
+      "state_mb": 0.173,
+      "set_aside_check": 28998,
+      "cpu_periodic": null,
+      "cpu": 105.8
+     },
+     "3600": {
+      "state_mb": 0.173,
+      "set_aside_check": 10382,
+      "cpu_periodic": null,
+      "cpu": 96.1
+     },
+     "86400": {
+      "state_mb": 0.198,
+      "set_aside_check": 49,
+      "cpu_periodic": null,
+      "cpu": 91.8
+     }
+    }
+   }
+  }
+ },
+ "t5": {
+  "attempt": 1,
+  "stock_state_mb": 7.512,
+  "stock_cpu": 127.9,
+  "L": {
+   "0": {
+    "state_mb": 3.502,
+    "set_aside_check": 1,
+    "cpu_periodic": 88.5,
+    "cpu": 97.7
+   },
+   "60": {
+    "state_mb": 3.821,
+    "set_aside_check": 1,
+    "cpu_periodic": null,
+    "cpu": 89.3
+   },
+   "600": {
+    "state_mb": 3.832,
+    "set_aside_check": 1,
+    "cpu_periodic": null,
+    "cpu": 96.2
+   },
+   "3600": {
+    "state_mb": 3.922,
+    "set_aside_check": 1,
+    "cpu_periodic": null,
+    "cpu": 97.9
+   },
+   "86400": {
+    "state_mb": 3.694,
+    "set_aside_check": 1,
+    "cpu_periodic": null,
+    "cpu": 92.2
+   }
+  },
+  "attempts": {
+   "1": {
+    "attempt": 1,
+    "stock_state_mb": 7.512,
+    "stock_cpu": 127.9,
+    "L": {
+     "0": {
+      "state_mb": 3.502,
+      "set_aside_check": 1,
+      "cpu_periodic": 88.5,
+      "cpu": 97.7
+     },
+     "60": {
+      "state_mb": 3.821,
+      "set_aside_check": 1,
+      "cpu_periodic": null,
+      "cpu": 89.3
+     },
+     "600": {
+      "state_mb": 3.832,
+      "set_aside_check": 1,
+      "cpu_periodic": null,
+      "cpu": 96.2
+     },
+     "3600": {
+      "state_mb": 3.922,
+      "set_aside_check": 1,
+      "cpu_periodic": null,
+      "cpu": 97.9
+     },
+     "86400": {
+      "state_mb": 3.694,
+      "set_aside_check": 1,
+      "cpu_periodic": null,
+      "cpu": 92.2
+     }
+    }
+   },
+   "2": {
+    "attempt": 2,
+    "stock_state_mb": 7.49,
+    "stock_cpu": 138.0,
+    "L": {
+     "0": {
+      "state_mb": 3.476,
+      "set_aside_check": 1514505,
+      "cpu_periodic": 89.2,
+      "cpu": 122.9
+     },
+     "60": {
+      "state_mb": 3.32,
+      "set_aside_check": 1290011,
+      "cpu_periodic": null,
+      "cpu": 112.1
+     },
+     "600": {
+      "state_mb": 3.349,
+      "set_aside_check": 491618,
+      "cpu_periodic": null,
+      "cpu": 109.0
+     },
+     "3600": {
+      "state_mb": 3.38,
+      "set_aside_check": 21822,
+      "cpu_periodic": null,
+      "cpu": 97.5
+     },
+     "86400": {
+      "state_mb": 3.654,
+      "set_aside_check": 54,
+      "cpu_periodic": null,
+      "cpu": 97.2
+     }
+    }
+   }
+  }
+ },
+ "t6": {
+  "attempt": 1,
+  "stock_state_mb": 154.236,
+  "stock_cpu": 223.9,
+  "L": {
+   "0": {
+    "state_mb": 0.582,
+    "set_aside_check": 7163923,
+    "cpu_periodic": 141.7,
+    "cpu": 202.2
+   },
+   "60": {
+    "state_mb": 0.353,
+    "set_aside_check": 7973329,
+    "cpu_periodic": null,
+    "cpu": 208.2
+   },
+   "600": {
+    "state_mb": 0.831,
+    "set_aside_check": 3124374,
+    "cpu_periodic": null,
+    "cpu": 176.0
+   },
+   "3600": {
+    "state_mb": 0.831,
+    "set_aside_check": 39659,
+    "cpu_periodic": null,
+    "cpu": 99.0
+   },
+   "86400": {
+    "state_mb": 5.244,
+    "set_aside_check": 53,
+    "cpu_periodic": null,
+    "cpu": 93.5
+   }
+  },
+  "attempts": {
+   "1": {
+    "attempt": 1,
+    "stock_state_mb": 154.236,
+    "stock_cpu": 223.9,
+    "L": {
+     "0": {
+      "state_mb": 0.582,
+      "set_aside_check": 7163923,
+      "cpu_periodic": 141.7,
+      "cpu": 202.2
+     },
+     "60": {
+      "state_mb": 0.353,
+      "set_aside_check": 7973329,
+      "cpu_periodic": null,
+      "cpu": 208.2
+     },
+     "600": {
+      "state_mb": 0.831,
+      "set_aside_check": 3124374,
+      "cpu_periodic": null,
+      "cpu": 176.0
+     },
+     "3600": {
+      "state_mb": 0.831,
+      "set_aside_check": 39659,
+      "cpu_periodic": null,
+      "cpu": 99.0
+     },
+     "86400": {
+      "state_mb": 5.244,
+      "set_aside_check": 53,
+      "cpu_periodic": null,
+      "cpu": 93.5
+     }
+    }
+   },
+   "2": {
+    "attempt": 2,
+    "stock_state_mb": 161.517,
+    "stock_cpu": 216.1,
+    "L": {
+     "0": {
+      "state_mb": 1.786,
+      "set_aside_check": 7095687,
+      "cpu_periodic": 127.5,
+      "cpu": 166.2
+     },
+     "60": {
+      "state_mb": 1.365,
+      "set_aside_check": 6275644,
+      "cpu_periodic": null,
+      "cpu": 170.6
+     },
+     "600": {
+      "state_mb": 1.804,
+      "set_aside_check": 3222996,
+      "cpu_periodic": null,
+      "cpu": 146.2
+     },
+     "3600": {
+      "state_mb": 1.522,
+      "set_aside_check": 40002,
+      "cpu_periodic": null,
+      "cpu": 95.5
+     },
+     "86400": {
+      "state_mb": 2.434,
+      "set_aside_check": 53,
+      "cpu_periodic": null,
+      "cpu": 113.6
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2525 @@
+[
+ {
+  "q": "q3",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 103.94999999999999,
+   "state": 82172884.0,
+   "n": 2,
+   "state_end": 82227197.5,
+   "runs": [
+    105.3,
+    102.6
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 8.9,
+   "state": 16372624.0,
+   "n": 2,
+   "state_end": 16604108.5,
+   "runs": [
+    9.3,
+    8.5
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 9.75,
+   "state": 20677823.5,
+   "n": 2,
+   "state_end": 21077347.5,
+   "runs": [
+    10.2,
+    9.3
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 17.3,
+   "state": 67081386.0,
+   "n": 4,
+   "state_end": 70113780.0,
+   "runs": [
+    17.3,
+    18.1,
+    16.2,
+    17.3
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 45.55,
+   "state": 1386347849.0,
+   "n": 2,
+   "state_end": 1389746725.0,
+   "runs": [
+    44.5,
+    46.6
+   ],
+   "cluster": "m3"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 43.4,
+    "state": 82641745,
+    "n": 1,
+    "state_end": 82706956,
+    "runs": [
+     43.4
+    ],
+    "cluster": "m3"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 43.4,
+    "state": 82641745,
+    "n": 1,
+    "state_end": 82706956,
+    "runs": [
+     43.4
+    ],
+    "cluster": "m3"
+   },
+   "heap": {
+    "cpu": 60.6,
+    "state": 212723209,
+    "n": 1,
+    "state_end": 224712980,
+    "runs": [
+     60.6
+    ],
+    "cluster": "m3"
+   },
+   "ttl": {
+    "cpu": 103.0,
+    "state": 94854190,
+    "n": 1,
+    "state_end": 94913171,
+    "runs": [
+     103.0
+    ],
+    "cluster": "m3"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [
+    "U"
+   ],
+   "2": [
+    "U"
+   ]
+  }
+ },
+ {
+  "q": "q4",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 1201.85,
+   "state": 2183454206.5,
+   "n": 2,
+   "state_end": 2899694443.5,
+   "runs": [
+    1200.9,
+    1202.8
+   ],
+   "cluster": "m1"
+  },
+  "slim1": {
+   "cpu": 27.1,
+   "state": 21584271.5,
+   "n": 2,
+   "state_end": 21981430.5,
+   "runs": [
+    26.0,
+    28.2
+   ],
+   "cluster": "runF-rc4"
+  },
+  "slim2": {
+   "cpu": 29.299999999999997,
+   "state": 20782006.5,
+   "n": 2,
+   "state_end": 21446210.5,
+   "runs": [
+    28.9,
+    29.7
+   ],
+   "cluster": "runF-rc4"
+  },
+  "one": {
+   "cpu": 30.200000000000003,
+   "state": 234332202.0,
+   "n": 2,
+   "state_end": 235234058.5,
+   "runs": [
+    33.1,
+    27.3
+   ],
+   "cluster": "m1"
+  },
+  "plain": {
+   "cpu": 254.6,
+   "state": 414213580.5,
+   "n": 2,
+   "state_end": 414388429.5,
+   "runs": [
+    253.7,
+    255.5
+   ],
+   "cluster": "m1"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 1058.4,
+    "state": 2176895569,
+    "n": 1,
+    "state_end": 2862946990,
+    "runs": [
+     1058.4
+    ],
+    "cluster": "m1"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 1058.4,
+    "state": 2176895569,
+    "n": 1,
+    "state_end": 2862946990,
+    "runs": [
+     1058.4
+    ],
+    "cluster": "m1"
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": 906.4,
+    "state": 743668870,
+    "n": 1,
+    "state_end": 706084598,
+    "runs": [
+     906.4
+    ],
+    "cluster": "m1"
+   },
+   "rewrite": {
+    "cpu": 1168.2,
+    "state": 269862866,
+    "n": 1,
+    "state_end": 405514897,
+    "runs": [
+     1168.2
+    ],
+    "cluster": "m1"
+   }
+  },
+  "inv": {
+   "1": [
+    "D",
+    "U"
+   ],
+   "2": [
+    "D",
+    "U"
+   ]
+  }
+ },
+ {
+  "q": "q5",
+  "plan": "W",
+  "done": true,
+  "stock": {
+   "cpu": 502.0,
+   "state": 189614794.0,
+   "n": 2,
+   "state_end": 154575027.5,
+   "runs": [
+    509.1,
+    494.9
+   ],
+   "cluster": "m2"
+  },
+  "slim1": {
+   "cpu": 13.95,
+   "state": 1860431.0,
+   "n": 2,
+   "state_end": 1952836.5,
+   "runs": [
+    14.5,
+    13.4
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 11.2,
+   "state": 1854479.0,
+   "n": 2,
+   "state_end": 1938793.5,
+   "runs": [
+    12.4,
+    10.0
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 8.1,
+   "state": 1210372.5,
+   "n": 4,
+   "state_end": 1332438.5,
+   "runs": [
+    7.6,
+    8.0,
+    8.2,
+    8.4
+   ],
+   "cluster": "m2"
+  },
+  "plain": {
+   "cpu": 568.5,
+   "state": 66571435.5,
+   "n": 2,
+   "state_end": 91207436.0,
+   "runs": [
+    569.5,
+    567.5
+   ],
+   "cluster": "m2"
+  },
+  "best": [
+   "heap",
+   {
+    "cpu": 84.3,
+    "state": 7744062,
+    "n": 1,
+    "state_end": 7510002,
+    "runs": [
+     84.3
+    ],
+    "cluster": "m2"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 448.6,
+    "state": 253040907,
+    "n": 1,
+    "state_end": 219671917,
+    "runs": [
+     448.6
+    ],
+    "cluster": "m2"
+   },
+   "heap": {
+    "cpu": 84.3,
+    "state": 7744062,
+    "n": 1,
+    "state_end": 7510002,
+    "runs": [
+     84.3
+    ],
+    "cluster": "m2"
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q7",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 2144.8,
+   "state": 14362377152.5,
+   "n": 2,
+   "state_end": 18719385405.5,
+   "runs": [
+    2151.4,
+    2138.2
+   ],
+   "cluster": "m2"
+  },
+  "slim1": {
+   "cpu": 7.6,
+   "state": 133732.0,
+   "n": 2,
+   "state_end": 134974.0,
+   "runs": [
+    7.6,
+    7.6
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 8.55,
+   "state": 360832.0,
+   "n": 2,
+   "state_end": 361265.5,
+   "runs": [
+    8.3,
+    8.8
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 6.2,
+   "state": 441016.0,
+   "n": 4,
+   "state_end": 440023.0,
+   "runs": [
+    5.5,
+    5.9,
+    6.5,
+    6.6
+   ],
+   "cluster": "m2"
+  },
+  "plain": {
+   "cpu": 451.04999999999995,
+   "state": 3646321715.5,
+   "n": 2,
+   "state_end": 3709076023.0,
+   "runs": [
+    439.7,
+    462.4
+   ],
+   "cluster": "m2"
+  },
+  "best": [
+   "rewrite",
+   {
+    "cpu": 677.3,
+    "state": 1041915684,
+    "n": 1,
+    "state_end": 345690217,
+    "runs": [
+     677.3
+    ],
+    "cluster": "m2"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 2047.6,
+    "state": 14368144393,
+    "n": 1,
+    "state_end": 18400799528,
+    "runs": [
+     2047.6
+    ],
+    "cluster": "m2"
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": 677.3,
+    "state": 1041915684,
+    "n": 1,
+    "state_end": 345690217,
+    "runs": [
+     677.3
+    ],
+    "cluster": "m2"
+   }
+  },
+  "inv": {
+   "1": [
+    "D"
+   ],
+   "2": [
+    "D"
+   ]
+  }
+ },
+ {
+  "q": "q8",
+  "plan": "W",
+  "done": true,
+  "stock": {
+   "cpu": 164.2,
+   "state": 296469946.5,
+   "n": 2,
+   "state_end": 299489782.0,
+   "runs": [
+    163.7,
+    164.7
+   ],
+   "cluster": "m2"
+  },
+  "slim1": {
+   "cpu": 10.8,
+   "state": 6737040.5,
+   "n": 2,
+   "state_end": 7423492.5,
+   "runs": [
+    12.0,
+    9.6
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 9.8,
+   "state": 6816152.0,
+   "n": 2,
+   "state_end": 7588510.0,
+   "runs": [
+    10.6,
+    9.0
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 6.6,
+   "state": 1017228.0,
+   "n": 4,
+   "state_end": 1053897.5,
+   "runs": [
+    6.2,
+    7.6,
+    5.8,
+    7.0
+   ],
+   "cluster": "m2"
+  },
+  "plain": {
+   "cpu": 49.1,
+   "state": 107539316.5,
+   "n": 2,
+   "state_end": 107778324.5,
+   "runs": [
+    49.2,
+    49.0
+   ],
+   "cluster": "m2"
+  },
+  "best": [
+   "heap",
+   {
+    "cpu": 50.1,
+    "state": 4728580,
+    "n": 1,
+    "state_end": 2167568,
+    "runs": [
+     50.1
+    ],
+    "cluster": "m2"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 108.8,
+    "state": 294921392,
+    "n": 1,
+    "state_end": 298507438,
+    "runs": [
+     108.8
+    ],
+    "cluster": "m2"
+   },
+   "heap": {
+    "cpu": 50.1,
+    "state": 4728580,
+    "n": 1,
+    "state_end": 2167568,
+    "runs": [
+     50.1
+    ],
+    "cluster": "m2"
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [
+    "U"
+   ],
+   "2": [
+    "U"
+   ]
+  }
+ },
+ {
+  "q": "q9",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 2637.75,
+   "state": 29551665104.0,
+   "n": 2,
+   "state_end": 38223531522.5,
+   "runs": [
+    2672.7,
+    2602.8
+   ],
+   "cluster": "m1"
+  },
+  "slim1": {
+   "cpu": 44.3,
+   "state": 37844123.0,
+   "n": 2,
+   "state_end": 41969966.5,
+   "runs": [
+    46.0,
+    42.6
+   ],
+   "cluster": "runF-rc4"
+  },
+  "slim2": {
+   "cpu": 43.95,
+   "state": 21035150.5,
+   "n": 2,
+   "state_end": 25381874.5,
+   "runs": [
+    43.9,
+    44.0
+   ],
+   "cluster": "runF-rc4"
+  },
+  "one": {
+   "cpu": 60.2,
+   "state": 4954267826.5,
+   "n": 2,
+   "state_end": null,
+   "runs": [
+    61.1,
+    59.3
+   ],
+   "cluster": "m1"
+  },
+  "plain": {
+   "cpu": 392.85,
+   "state": 6392072218.0,
+   "n": 2,
+   "state_end": 6395274717.5,
+   "runs": [
+    392.8,
+    392.9
+   ],
+   "cluster": "m1"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 2591.7,
+    "state": 29627863091,
+    "n": 1,
+    "state_end": 37665691438,
+    "runs": [
+     2591.7
+    ],
+    "cluster": "m1"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 2591.7,
+    "state": 29627863091,
+    "n": 1,
+    "state_end": 37665691438,
+    "runs": [
+     2591.7
+    ],
+    "cluster": "m1"
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": 1684.6,
+    "state": 5075458274,
+    "n": 1,
+    "state_end": 5327317771,
+    "runs": [
+     1684.6
+    ],
+    "cluster": "m1"
+   },
+   "rewrite": {
+    "cpu": 1640.3,
+    "state": 7385665561,
+    "n": 1,
+    "state_end": 8811311283,
+    "runs": [
+     1640.3
+    ],
+    "cluster": "m1"
+   }
+  },
+  "inv": {
+   "1": [
+    "D",
+    "U"
+   ],
+   "2": [
+    "D",
+    "U"
+   ]
+  }
+ },
+ {
+  "q": "q11",
+  "plan": "W",
+  "done": true,
+  "stock": {
+   "cpu": 626.4,
+   "state": 62653082.5,
+   "n": 2,
+   "state_end": 64194578.5,
+   "runs": [
+    635.3,
+    617.5
+   ],
+   "cluster": "m2"
+  },
+  "slim1": {
+   "cpu": 10.25,
+   "state": 6661446.5,
+   "n": 2,
+   "state_end": 7057609.0,
+   "runs": [
+    11.2,
+    9.3
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 11.75,
+   "state": 6675388.0,
+   "n": 2,
+   "state_end": 7019731.0,
+   "runs": [
+    11.9,
+    11.6
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 8.15,
+   "state": 17000.0,
+   "n": 4,
+   "state_end": 209114.0,
+   "runs": [
+    9.3,
+    8.0,
+    8.3,
+    7.9
+   ],
+   "cluster": "m2"
+  },
+  "plain": {
+   "cpu": 218.65,
+   "state": 153517544.0,
+   "n": 2,
+   "state_end": 52867943.5,
+   "runs": [
+    217.4,
+    219.9
+   ],
+   "cluster": "m2"
+  },
+  "best": [
+   "heap",
+   {
+    "cpu": 101.3,
+    "state": 5521542,
+    "n": 1,
+    "state_end": 5792038,
+    "runs": [
+     101.3
+    ],
+    "cluster": "m2"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 583.8,
+    "state": 71358624,
+    "n": 1,
+    "state_end": 73666202,
+    "runs": [
+     583.8
+    ],
+    "cluster": "m2"
+   },
+   "heap": {
+    "cpu": 101.3,
+    "state": 5521542,
+    "n": 1,
+    "state_end": 5792038,
+    "runs": [
+     101.3
+    ],
+    "cluster": "m2"
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q12",
+  "plan": "W",
+  "done": true,
+  "stock": {
+   "cpu": 162.35000000000002,
+   "state": 52990585.0,
+   "n": 2,
+   "state_end": 54488468.0,
+   "runs": [
+    163.9,
+    160.8
+   ],
+   "cluster": "m2"
+  },
+  "slim1": {
+   "cpu": 8.45,
+   "state": 144854.0,
+   "n": 2,
+   "state_end": 157756.5,
+   "runs": [
+    8.7,
+    8.2
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 10.05,
+   "state": 166011.0,
+   "n": 2,
+   "state_end": 209083.5,
+   "runs": [
+    10.9,
+    9.2
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 6.95,
+   "state": 48368.0,
+   "n": 4,
+   "state_end": 118936.0,
+   "runs": [
+    7.0,
+    6.9,
+    7.0,
+    6.5
+   ],
+   "cluster": "m2"
+  },
+  "plain": {
+   "cpu": 264.4,
+   "state": 76571921.5,
+   "n": 2,
+   "state_end": 76813074.5,
+   "runs": [
+    208.0,
+    320.8
+   ],
+   "cluster": "m2"
+  },
+  "best": [
+   "heap",
+   {
+    "cpu": 63.9,
+    "state": 42704,
+    "n": 1,
+    "state_end": 342584,
+    "runs": [
+     63.9
+    ],
+    "cluster": "m2"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 93.8,
+    "state": 46567504,
+    "n": 1,
+    "state_end": 46912825,
+    "runs": [
+     93.8
+    ],
+    "cluster": "m2"
+   },
+   "heap": {
+    "cpu": 63.9,
+    "state": 42704,
+    "n": 1,
+    "state_end": 342584,
+    "runs": [
+     63.9
+    ],
+    "cluster": "m2"
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q15",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 324.9,
+   "state": 68004037.0,
+   "n": 2,
+   "state_end": 101591687.5,
+   "runs": [
+    323.0,
+    326.8
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 12.84,
+   "state": 3199421.88160146,
+   "n": 2,
+   "state_end": 3215691.443792883,
+   "runs": [
+    13.75,
+    11.93
+   ],
+   "cluster": "runF-rc5+fv1-ratio",
+   "note": "filed version (passes probe harness v2 3/3); CPU = slim1 kept 13.350000000000001 x fv1 filed/kept 0.962 (fv1 runs filed [11.8, 10.8])"
+  },
+  "slim2": {
+   "cpu": 10.55,
+   "state": 3349208.5,
+   "n": 2,
+   "state_end": 3380012.0,
+   "runs": [
+    10.1,
+    11.0
+   ],
+   "cluster": "runF-rc5"
+  },
+  "one": {
+   "cpu": 8.75,
+   "state": 12239793.0,
+   "n": 4,
+   "state_end": 12245821.5,
+   "runs": [
+    9.6,
+    9.0,
+    8.5,
+    7.6
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 332.20000000000005,
+   "state": 72047454.5,
+   "n": 2,
+   "state_end": 96773183.5,
+   "runs": [
+    323.3,
+    341.1
+   ],
+   "cluster": "m3"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 161.1,
+    "state": 101041627,
+    "n": 1,
+    "state_end": 101154869,
+    "runs": [
+     161.1
+    ],
+    "cluster": "m3"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 161.1,
+    "state": 101041627,
+    "n": 1,
+    "state_end": 101154869,
+    "runs": [
+     161.1
+    ],
+    "cluster": "m3"
+   },
+   "heap": {
+    "cpu": 193.3,
+    "state": 204279113,
+    "n": 1,
+    "state_end": 204894207,
+    "runs": [
+     193.3
+    ],
+    "cluster": "m3"
+   },
+   "ttl": {
+    "cpu": 330.1,
+    "state": 74510676,
+    "n": 1,
+    "state_end": 95135642,
+    "runs": [
+     330.1
+    ],
+    "cluster": "m3"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [
+    "D"
+   ],
+   "2": [
+    "D"
+   ]
+  }
+ },
+ {
+  "q": "q16",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 2018.9,
+   "state": 1562726310.0,
+   "n": 2,
+   "state_end": 2072769636.0,
+   "runs": [
+    2064.8,
+    1973.0
+   ],
+   "cluster": "m1"
+  },
+  "slim1": {
+   "cpu": 43.95,
+   "state": 414459495.5,
+   "n": 2,
+   "state_end": 418292991.0,
+   "runs": [
+    47.3,
+    40.6
+   ],
+   "cluster": "runF-rc4"
+  },
+  "slim2": {
+   "cpu": 45.32,
+   "state": 577726650.3544639,
+   "n": 2,
+   "state_end": 579945289.5973195,
+   "runs": [
+    46.6,
+    44.04
+   ],
+   "cluster": "runF-rc4+fv1-ratio",
+   "note": "filed version (passes probe harness v2 3/3); CPU = slim2 kept 46.0 x fv1 filed/kept 0.985 (fv1 runs filed [43.0, 43.2])"
+  },
+  "one": {
+   "cpu": 119.85,
+   "state": 1390713866.5,
+   "n": 2,
+   "state_end": 1393786748.5,
+   "runs": [
+    120.4,
+    119.3
+   ],
+   "cluster": "m1"
+  },
+  "plain": {
+   "cpu": 3874.7,
+   "state": 2095469557.0,
+   "n": 2,
+   "state_end": 2490411924.5,
+   "runs": [
+    3889.9,
+    3859.5
+   ],
+   "cluster": "m1"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 1706.7,
+    "state": 1587596515,
+    "n": 1,
+    "state_end": 1969293755,
+    "runs": [
+     1706.7
+    ],
+    "cluster": "m1"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 1706.7,
+    "state": 1587596515,
+    "n": 1,
+    "state_end": 1969293755,
+    "runs": [
+     1706.7
+    ],
+    "cluster": "m1"
+   },
+   "ttl": {
+    "cpu": 1700.7,
+    "state": 427872475,
+    "n": 1,
+    "state_end": 395551970,
+    "runs": [
+     1700.7
+    ],
+    "cluster": "m1"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": 2026.9232378163565,
+    "state": 4473101338.0,
+    "n": 2,
+    "state_end": 5187099201.5,
+    "runs": [
+     2148.5,
+     2171.5
+    ],
+    "cluster": "ref2",
+    "ref2": [
+     2151.45,
+     2160.0
+    ]
+   }
+  },
+  "inv": {
+   "1": [
+    "D"
+   ],
+   "2": [
+    "D"
+   ]
+  }
+ },
+ {
+  "q": "q17",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 185.7,
+   "state": 397470940.5,
+   "n": 2,
+   "state_end": 398055680.5,
+   "runs": [
+    191.3,
+    180.1
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 11.37,
+   "state": 128571697.17660546,
+   "n": 2,
+   "state_end": 129105377.20026825,
+   "runs": [
+    11.18,
+    11.56
+   ],
+   "cluster": "runF-rc4+fv1-ratio",
+   "note": "filed version (passes probe harness v2 3/3); CPU = slim1 kept 17.5 x fv1 filed/kept 0.650 (fv1 runs filed [10.9, 12.1])"
+  },
+  "slim2": {
+   "cpu": 12.649999999999999,
+   "state": 153877036.0,
+   "n": 2,
+   "state_end": 158199172.0,
+   "runs": [
+    14.6,
+    10.7
+   ],
+   "cluster": "runF-rc4"
+  },
+  "one": {
+   "cpu": 33.25,
+   "state": 400365682.0,
+   "n": 2,
+   "state_end": 406682254.5,
+   "runs": [
+    36.4,
+    30.1
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 368.75,
+   "state": 614348720.0,
+   "n": 2,
+   "state_end": 469549210.0,
+   "runs": [
+    365.9,
+    371.6
+   ],
+   "cluster": "m3"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 107.8,
+    "state": 395325108,
+    "n": 1,
+    "state_end": 395968666,
+    "runs": [
+     107.8
+    ],
+    "cluster": "m3"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 107.8,
+    "state": 395325108,
+    "n": 1,
+    "state_end": 395968666,
+    "runs": [
+     107.8
+    ],
+    "cluster": "m3"
+   },
+   "heap": {
+    "cpu": 134.5,
+    "state": 1160603928,
+    "n": 1,
+    "state_end": 1174425504,
+    "runs": [
+     134.5
+    ],
+    "cluster": "m3"
+   },
+   "ttl": {
+    "cpu": 182.8,
+    "state": 456746948,
+    "n": 1,
+    "state_end": 457305658,
+    "runs": [
+     182.8
+    ],
+    "cluster": "m3"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [
+    "D"
+   ],
+   "2": [
+    "D"
+   ]
+  }
+ },
+ {
+  "q": "q18",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 748.6500000000001,
+   "state": 6858722045.5,
+   "n": 2,
+   "state_end": 7921943988.0,
+   "runs": [
+    803.2,
+    694.1
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 58.95,
+   "state": 404278723.0,
+   "n": 2,
+   "state_end": 406668701.0,
+   "runs": [
+    59.1,
+    58.8
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 195.25,
+   "state": 4144103077.5,
+   "n": 2,
+   "state_end": null,
+   "runs": [
+    194.2,
+    196.3
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 38.349999999999994,
+   "state": 704883352.0,
+   "n": 2,
+   "state_end": 706453736.0,
+   "runs": [
+    37.4,
+    39.3
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 634.35,
+   "state": 6703804692.5,
+   "n": 2,
+   "state_end": 8165921617.0,
+   "runs": [
+    618.1,
+    650.6
+   ],
+   "cluster": "m3"
+  },
+  "best": [
+   "heap",
+   {
+    "cpu": 604.4410872990861,
+    "state": 10732112608.0,
+    "n": 2,
+    "state_end": 10741907302.0,
+    "runs": [
+     640.8,
+     640.1
+    ],
+    "cluster": "ref2",
+    "ref2": [
+     793.25,
+     640.45
+    ]
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 635.8,
+    "state": 6864695846,
+    "n": 1,
+    "state_end": 8155645130,
+    "runs": [
+     635.8
+    ],
+    "cluster": "m3"
+   },
+   "ttl": {
+    "cpu": 645.2,
+    "state": 5020622636,
+    "n": 1,
+    "state_end": 5090723654,
+    "runs": [
+     645.2
+    ],
+    "cluster": "m3"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": 604.4410872990861,
+    "state": 10732112608.0,
+    "n": 2,
+    "state_end": 10741907302.0,
+    "runs": [
+     640.8,
+     640.1
+    ],
+    "cluster": "ref2",
+    "ref2": [
+     793.25,
+     640.45
+    ]
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q19",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 933.8,
+   "state": 10020067662.5,
+   "n": 2,
+   "state_end": 12505958588.0,
+   "runs": [
+    998.9,
+    868.7
+   ],
+   "cluster": "m1"
+  },
+  "slim1": {
+   "cpu": 294.35,
+   "state": 4811548096.0,
+   "n": 2,
+   "state_end": null,
+   "runs": [
+    292.2,
+    296.5
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 128.1,
+   "state": 6326398806.0,
+   "n": 2,
+   "state_end": 6340308367,
+   "runs": [
+    126.1,
+    130.1
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 229.89999999999998,
+   "state": 7848058360.5,
+   "n": 2,
+   "state_end": 7859791706.5,
+   "runs": [
+    238.1,
+    221.7
+   ],
+   "cluster": "m1"
+  },
+  "plain": {
+   "cpu": 3246.3,
+   "state": 17068749542.5,
+   "n": 2,
+   "state_end": 22285059475.0,
+   "runs": [
+    3223.6,
+    3269.0
+   ],
+   "cluster": "m1"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 696.6,
+    "state": 10070658339,
+    "n": 1,
+    "state_end": 11824943094,
+    "runs": [
+     696.6
+    ],
+    "cluster": "m1"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 696.6,
+    "state": 10070658339,
+    "n": 1,
+    "state_end": 11824943094,
+    "runs": [
+     696.6
+    ],
+    "cluster": "m1"
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": 790.0,
+    "state": 6081764752,
+    "n": 1,
+    "state_end": 5451619284,
+    "runs": [
+     790.0
+    ],
+    "cluster": "m1"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q20",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 2053.85,
+   "state": 19385120048.5,
+   "n": 2,
+   "state_end": 25134869342.5,
+   "runs": [
+    1975.5,
+    2132.2
+   ],
+   "cluster": "m1"
+  },
+  "slim1": {
+   "cpu": 62.85,
+   "state": 1064477210.5,
+   "n": 2,
+   "state_end": 1066545705.0,
+   "runs": [
+    66.4,
+    59.3
+   ],
+   "cluster": "runF-rc4"
+  },
+  "slim2": {
+   "cpu": 73.15,
+   "state": 1035520697.0,
+   "n": 2,
+   "state_end": 1036251232.5,
+   "runs": [
+    71.1,
+    75.2
+   ],
+   "cluster": "runF-rc4"
+  },
+  "one": {
+   "cpu": 33.25,
+   "state": 1042305990.0,
+   "n": 2,
+   "state_end": 1043123323,
+   "runs": [
+    33.4,
+    33.1
+   ],
+   "cluster": "m1"
+  },
+  "plain": {
+   "cpu": 980.8499999999999,
+   "state": 22965119304.5,
+   "n": 2,
+   "state_end": 26934321557.0,
+   "runs": [
+    1003.4,
+    958.3
+   ],
+   "cluster": "m1"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 1983.0,
+    "state": 19389777610,
+    "n": 1,
+    "state_end": 25104898296,
+    "runs": [
+     1983.0
+    ],
+    "cluster": "m1"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 1983.0,
+    "state": 19389777610,
+    "n": 1,
+    "state_end": 25104898296,
+    "runs": [
+     1983.0
+    ],
+    "cluster": "m1"
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": 1448.8,
+    "state": 4322530569,
+    "n": 1,
+    "state_end": 4873893511,
+    "runs": [
+     1448.8
+    ],
+    "cluster": "m1"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [
+    "U"
+   ],
+   "2": [
+    "U"
+   ]
+  }
+ },
+ {
+  "q": "q23",
+  "plan": "F",
+  "done": true,
+  "stock": {
+   "cpu": 4246.35,
+   "state": 47231384484.0,
+   "n": 4,
+   "state_end": 60803753747.0,
+   "runs": [
+    4254.5,
+    4238.0,
+    4238.2,
+    4350.0
+   ],
+   "cluster": "m2"
+  },
+  "slim1": {
+   "cpu": 334.4,
+   "state": 13269409908.0,
+   "n": 2,
+   "state_end": 13287644072.0,
+   "runs": [
+    360.3,
+    308.5
+   ],
+   "cluster": "runF-rc5"
+  },
+  "slim2": {
+   "cpu": 391.45,
+   "state": 14910226973.0,
+   "n": 2,
+   "state_end": null,
+   "runs": [
+    396.9,
+    386.0
+   ],
+   "cluster": "runF-rc5"
+  },
+  "one": {
+   "cpu": 698.2,
+   "state": 22410064312.0,
+   "n": 2,
+   "state_end": 27687429072.5,
+   "runs": [
+    721.4,
+    675.0
+   ],
+   "cluster": "m2"
+  },
+  "plain": {
+   "cpu": 1316.75,
+   "state": 22945269796.0,
+   "n": 2,
+   "state_end": 28391060118.5,
+   "runs": [
+    1316.7,
+    1316.8
+   ],
+   "cluster": "m2"
+  },
+  "best": [
+   "tuned",
+   {
+    "cpu": 4087.5,
+    "state": 47242174967,
+    "n": 1,
+    "state_end": 61104371246,
+    "runs": [
+     4087.5
+    ],
+    "cluster": "m2"
+   }
+  ],
+  "tuned": {
+   "tuned": {
+    "cpu": 4087.5,
+    "state": 47242174967,
+    "n": 1,
+    "state_end": 61104371246,
+    "runs": [
+     4087.5
+    ],
+    "cluster": "m2"
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": 2424.5,
+    "state": 4341158512,
+    "n": 1,
+    "state_end": 5678631226,
+    "runs": [
+     2424.5
+    ],
+    "cluster": "m2"
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [
+    "U"
+   ],
+   "2": [
+    "U"
+   ]
+  }
+ },
+ {
+  "q": "q0",
+  "plan": "S",
+  "done": true,
+  "stock": {
+   "cpu": 79.4,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    78.4,
+    80.4
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 13.5,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    12.6,
+    14.4
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 14.85,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    15.2,
+    14.5
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 14.2,
+   "state": 16488.0,
+   "n": 4,
+   "state_end": 16488.0,
+   "runs": [
+    14.6,
+    14.1,
+    13.2,
+    14.3
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 47.75,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    48.3,
+    47.2
+   ],
+   "cluster": "m3"
+  },
+  "best": null,
+  "tuned": {
+   "tuned": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q1",
+  "plan": "S",
+  "done": true,
+  "stock": {
+   "cpu": 79.0,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    78.3,
+    79.7
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 14.55,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    14.1,
+    15.0
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 16.15,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    16.4,
+    15.9
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 14.85,
+   "state": 16488.0,
+   "n": 4,
+   "state_end": 16488.0,
+   "runs": [
+    15.1,
+    14.6,
+    15.2,
+    13.6
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 49.75,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    49.7,
+    49.8
+   ],
+   "cluster": "m3"
+  },
+  "best": null,
+  "tuned": {
+   "tuned": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q2",
+  "plan": "S",
+  "done": true,
+  "stock": {
+   "cpu": 72.9,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    73.9,
+    71.9
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 7.35,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    7.3,
+    7.4
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 7.95,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    7.9,
+    8.0
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 6.449999999999999,
+   "state": 16488.0,
+   "n": 4,
+   "state_end": 16488.0,
+   "runs": [
+    7.1,
+    5.8,
+    7.2,
+    5.2
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 22.5,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    22.8,
+    22.2
+   ],
+   "cluster": "m3"
+  },
+  "best": null,
+  "tuned": {
+   "tuned": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q10",
+  "plan": "S",
+  "done": true,
+  "stock": {
+   "cpu": 181.6,
+   "state": 23744.5,
+   "n": 2,
+   "state_end": 28162.0,
+   "runs": [
+    183.6,
+    179.6
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 15.6,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    15.2,
+    16.0
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 16.3,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    16.1,
+    16.5
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 14.85,
+   "state": 16488.0,
+   "n": 4,
+   "state_end": 16488.0,
+   "runs": [
+    13.6,
+    15.0,
+    14.7,
+    15.2
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 69.4,
+   "state": 16488,
+   "n": 1,
+   "state_end": 16488,
+   "runs": [
+    69.4
+   ],
+   "cluster": "m3"
+  },
+  "best": null,
+  "tuned": {
+   "tuned": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q14",
+  "plan": "S",
+  "done": true,
+  "stock": {
+   "cpu": 76.1,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    76.6,
+    75.6
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 10.65,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    10.3,
+    11.0
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 9.5,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    9.4,
+    9.6
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 10.399999999999999,
+   "state": 16488.0,
+   "n": 4,
+   "state_end": 16488.0,
+   "runs": [
+    11.1,
+    10.6,
+    10.2,
+    9.1
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 41.8,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    41.4,
+    42.2
+   ],
+   "cluster": "m3"
+  },
+  "best": null,
+  "tuned": {
+   "tuned": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q21",
+  "plan": "S",
+  "done": true,
+  "stock": {
+   "cpu": 172.9,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    174.0,
+    171.8
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 14.7,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    14.5,
+    14.9
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 15.1,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    14.7,
+    15.5
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 14.649999999999999,
+   "state": 16488.0,
+   "n": 4,
+   "state_end": 16488.0,
+   "runs": [
+    15.1,
+    13.4,
+    14.2,
+    15.2
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 81.7,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    82.0,
+    81.4
+   ],
+   "cluster": "m3"
+  },
+  "best": null,
+  "tuned": {
+   "tuned": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ },
+ {
+  "q": "q22",
+  "plan": "S",
+  "done": true,
+  "stock": {
+   "cpu": 119.3,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    119.6,
+    119.0
+   ],
+   "cluster": "m3"
+  },
+  "slim1": {
+   "cpu": 18.9,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    18.2,
+    19.6
+   ],
+   "cluster": "runF-rc2"
+  },
+  "slim2": {
+   "cpu": 20.0,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    19.1,
+    20.9
+   ],
+   "cluster": "runF-rc2"
+  },
+  "one": {
+   "cpu": 21.4,
+   "state": 16488.0,
+   "n": 4,
+   "state_end": 16488.0,
+   "runs": [
+    22.2,
+    20.6,
+    21.0,
+    21.8
+   ],
+   "cluster": "m3"
+  },
+  "plain": {
+   "cpu": 74.8,
+   "state": 16488.0,
+   "n": 2,
+   "state_end": 16488.0,
+   "runs": [
+    75.1,
+    74.5
+   ],
+   "cluster": "m3"
+  },
+  "best": null,
+  "tuned": {
+   "tuned": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "heap": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "ttl": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   },
+   "rewrite": {
+    "cpu": null,
+    "state": null,
+    "n": 0,
+    "state_end": null,
+    "runs": [],
+    "cluster": ""
+   }
+  },
+  "inv": {
+   "1": [],
+   "2": []
+  }
+ }
+]

@@ -1,0 +1,18 @@
+== Optimized Physical Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q23], fields=[bidder, price, channel, url, extra, id, name, emailAddress, creditCard, city, state, extra0, itemName, description, initialBid, reser
++- Join(joinType=[InnerJoin], where=[=(seller, bidder)], select=[bidder, price, channel, url, extra, id, name, emailAddress, creditCard, city, state, extra0, itemName, description, initialBid, reserve
+   :- Exchange(distribution=[hash[bidder]])
+   :  +- Join(joinType=[InnerJoin], where=[=(id, bidder)], select=[bidder, price, channel, url, extra, id, name, emailAddress, creditCard, city, state, extra0], leftInputSpec=[NoUniqueKey], rightInput
+   :     :- Exchange(distribution=[hash[bidder]])
+   :     :  +- Calc(select=[bid.bidder AS bidder, bid.price AS price, bid.channel AS channel, bid.url AS url, bid.extra AS extra], where=[=(event_type, 2)])
+   :     :     +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+   :     :        +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTE
+   :     +- Exchange(distribution=[hash[id]])
+   :        +- Calc(select=[person.id AS id, person.name AS name, person.emailAddress AS emailAddress, person.creditCard AS creditCard, person.city AS city, person.state AS state, person.extra AS extr
+   :           +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+   :              +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTE
+   +- Exchange(distribution=[hash[seller]])
+      +- Calc(select=[auction.itemName AS itemName, auction.description AS description, auction.initialBid AS initialBid, auction.reserve AS reserve, CAST(Reinterpret(CASE(=(event_type, 0), person.dat
+         +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+            +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTERVAL S
+== Optimized Execution Plan ==

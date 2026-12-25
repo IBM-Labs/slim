@@ -1,0 +1,48 @@
+{
+ "trips": 25183429,
+ "replay": {
+  "events": 50366858,
+  "pairs_bad": 0,
+  "order_bad": 0,
+  "labels_bad": 0,
+  "trips_missing": 0,
+  "examples": []
+ },
+ "disorder": {
+  "pickup_delay_s_quantiles (1/16 sample)": {
+   "0.5": 619.0,
+   "0.9": 1472.0,
+   "0.99": 2912.0,
+   "0.999": 5869.0,
+   "0.9999": 86291.0
+  },
+  "pickups_ahead_of_dropoff (negative trips)": 500,
+  "max_ahead_s": 160568.0,
+  "share_delay_over_s": {
+   "0": 0.9976816496438292,
+   "60": 0.9916986665514587,
+   "600": 0.51351365088401,
+   "3600": 0.00433555024130158,
+   "86400": 5.718046918480982e-06
+  }
+ },
+ "same_events": {
+  "dropoff": [
+   50366858,
+   "b4e3c11e39d456306ee0f4ffe369b2d3"
+  ],
+  "event": [
+   50366858,
+   "b4e3c11e39d456306ee0f4ffe369b2d3"
+  ]
+ },
+ "derived": {
+  "check.jsonl": "ok",
+  "gate.jsonl": "ok",
+  "dev.jsonl": "ok",
+  "faultbase-4m.jsonl": "ok",
+  "gate-p24.jsonl": "ok",
+  "sample-stream.jsonl": "n/a"
+ },
+ "failed": []
+}

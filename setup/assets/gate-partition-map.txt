@@ -1,0 +1,28 @@
+# Which generator split each of the gate stream's 24 Kafka partitions carried in the runs (PARTITION SPLIT), recorded
+# from the runs' gate stream (gate-nexmark-dev2-p24): the generator job wrote split SPLIT through subtask PARTITION,
+# an assignment Flink made at run time. With it, setup/generate-data.sh's gate stream equals the runs' partition by
+# partition (content and order); without it the same events sit in other partitions.
+0 6
+1 4
+2 1
+3 22
+4 19
+5 5
+6 23
+7 17
+8 10
+9 16
+10 20
+11 2
+12 14
+13 11
+14 18
+15 8
+16 9
+17 12
+18 3
+19 7
+20 0
+21 15
+22 13
+23 21

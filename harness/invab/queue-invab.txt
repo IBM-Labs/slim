@@ -1,0 +1,50 @@
+# 2026-11-28 invariant ablation: calibration, then one block per query; jars: build/invab-jars/
+# block: Flink restart, warm-up (agent-w = a copy of agent-v7a), then stock, restricted jobs, reported job, reversed
+tmconf ref
+stock q0
+tmconf ref
+stock q20
+# q4: stock agent-inv-none agent-inv-D agent-inv-U agent-v7a
+tmconf ref
+agent-w q4
+stock q4
+agent-inv-none q4
+agent-inv-D q4
+agent-inv-U q4
+agent-v7a q4
+agent-v7a q4
+agent-inv-U q4
+agent-inv-D q4
+agent-inv-none q4
+stock q4
+# q9: stock agent-inv-none agent-inv-D agent-inv-U agent-v7a
+tmconf ref
+agent-w q9
+stock q9
+agent-inv-none q9
+agent-inv-D q9
+agent-inv-U q9
+agent-v7a q9
+agent-v7a q9
+agent-inv-U q9
+agent-inv-D q9
+agent-inv-none q9
+stock q9
+# q20: stock agent-inv-none agent-v7a
+tmconf ref
+agent-w q20
+stock q20
+agent-inv-none q20
+agent-v7a q20
+agent-v7a q20
+agent-inv-none q20
+stock q20
+# q18: stock agent-inv-none agent-v7a
+tmconf ref
+agent-w q18
+stock q18
+agent-inv-none q18
+agent-v7a q18
+agent-v7a q18
+agent-inv-none q18
+stock q18

@@ -1,0 +1,340 @@
+{
+ "q20": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 2.5
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.4
+  },
+  {
+   "group": "summary",
+   "step": "store only the summary",
+   "factor": 4.5
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.9
+  },
+  {
+   "group": "summary",
+   "step": "other state layout (managed state)",
+   "factor": 1.15
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 1.7
+  }
+ ],
+ "q7": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 5.0
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 3.5
+  },
+  {
+   "group": "summary",
+   "step": "store only the summary",
+   "factor": 2.6
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 7.3
+  }
+ ],
+ "q11": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 2.8
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 2.1
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 5.3
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 2.5
+  }
+ ],
+ "q18": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 1.2
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.1
+  },
+  {
+   "group": "summary",
+   "step": "store only the summary",
+   "factor": 2.2
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.6
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 4.6
+  }
+ ],
+ "q15": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 1.0
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.2
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 4.9
+  },
+  {
+   "group": "summary",
+   "step": "other state layout (managed state)",
+   "factor": 1.6
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 3.8
+  }
+ ],
+ "q5": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 0.87
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.07
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 3.4
+  },
+  {
+   "group": "summary",
+   "step": "other state layout (managed state)",
+   "factor": 1.1
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 15.0
+  }
+ ],
+ "q4": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 4.7
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.1
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.9
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 4.7
+  }
+ ],
+ "q9": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 8.0
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.1
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.6
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 3.2
+  }
+ ],
+ "q8": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 3.4
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.6
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.06
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 3.6
+  }
+ ],
+ "q12": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 0.29
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.02
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 0.93
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 72.0
+  }
+ ],
+ "q16": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 0.5
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.02
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.3
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 26.0
+  }
+ ],
+ "q17": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 0.52
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.2
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 2.8
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 3.7
+  }
+ ],
+ "q3": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 2.3
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 2.8
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.4
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 0.63
+  }
+ ],
+ "q19": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 0.24
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 0.86
+  },
+  {
+   "group": "summary",
+   "step": "store only the summary",
+   "factor": 4.9
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before shuffle",
+   "factor": 1.3
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 2.5
+  }
+ ]
+}

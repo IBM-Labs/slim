@@ -1,0 +1,159 @@
+{
+ "q20": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 2.406
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.06
+  },
+  {
+   "group": "summary",
+   "step": "SLIM's summary, in Flink-managed state",
+   "factor": 5.959
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 2.214
+  }
+ ],
+ "q3": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 2.178
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.909
+  },
+  {
+   "group": "summary",
+   "step": "SLIM's summary, in Flink-managed state",
+   "factor": 1.203
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before the shuffle",
+   "factor": 1.695
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 1.342
+  }
+ ],
+ "q4": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 4.663
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.056
+  },
+  {
+   "group": "summary",
+   "step": "SLIM's summary, in Flink-managed state",
+   "factor": 1.457
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before the shuffle",
+   "factor": 1.076
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 6.074
+  }
+ ],
+ "q18": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 1.127
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.07
+  },
+  {
+   "group": "summary",
+   "step": "SLIM's summary, in Flink-managed state",
+   "factor": 2.271
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before the shuffle",
+   "factor": 1.806
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 2.739
+  }
+ ],
+ "q16": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 0.495
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.019
+  },
+  {
+   "group": "summary",
+   "step": "SLIM's summary, in Flink-managed state",
+   "factor": 3.365
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before the shuffle",
+   "factor": 1.084
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 26.182
+  }
+ ],
+ "q19": [
+  {
+   "group": "operators",
+   "step": "leave the SQL plan (plain DataStream)",
+   "factor": 0.243
+  },
+  {
+   "group": "operators",
+   "step": "object reuse",
+   "factor": 1.003
+  },
+  {
+   "group": "summary",
+   "step": "SLIM's summary, in Flink-managed state",
+   "factor": 6.572
+  },
+  {
+   "group": "summary",
+   "step": "pre-filter / pre-aggregate before the shuffle",
+   "factor": 0.982
+  },
+  {
+   "group": "heap",
+   "step": "operator-owned state",
+   "factor": 1.662
+  }
+ ]
+}

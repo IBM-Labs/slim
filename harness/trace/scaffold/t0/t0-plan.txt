@@ -1,0 +1,1 @@
+The plan stock Flink compiles t0.sql to is not recorded for the trace; t0.sql is the query.

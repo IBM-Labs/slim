@@ -1,0 +1,30 @@
+{
+ "date": "2026-11-26 (rerun with the two campaigns tables)",
+ "where": "agent-vm pod, Flink 2.3.0 (opt/flink-2.3.0 with harness/ysb/jars.txt added to lib/, as build/flink-ysb), run.py's Cluster (TM launched plainly), PostgreSQL 16.16 (zonky embedded binaries, port 54329) with two databases loaded by tests/PgLoad.java: ysb_dev (table A, role ysb) and ysb_gate (table B, role ysb_gate), selected through BS_CAMPAIGNS_CONF; no Kafka: the source is ddl_kafka.sql's table with a filesystem directory (one file per partition) instead of the Kafka options (tests/local_flink_check.py)",
+ "explain_y1": "y1.sql plans with the Kafka source DDL and the JDBC table: LookupJoin(campaigns) -> LocalWindowAggregate -> Exchange(hash campaign_id) -> GlobalWindowAggregate (y1-plan-local.txt); the source scan decodes all 7 fields (no projection push-down). Syntax fix against QUERY.md: TUMBLE((SELECT ...), ...) instead of TUMBLE(TABLE (SELECT ...), ...), which Flink's parser rejects; outer column campaign_id instead of c.campaign_id",
+ "y1_streaming_gate_on_4_partitions": "gate events 0..5M-1 of table B, ysb_gate database: 500 rows, equal as multisets to the pure-Python answer with table B",
+ "y1_batch_reference_gate_p24": "sql_reference.batch_sql('y1') on gate-p24.jsonl (table B), ysb_gate: 500 rows, equal to the pure-Python answer; needs openlineage-sql-java in lib/",
+ "y0_streaming_dev": "dev stream (table A): 66,881 rows, equal to the pure-Python answer (event_time: YSB's JSON string read as BIGINT); run before the two tables (y0 has no lookup; dev.jsonl unchanged)",
+ "pure_python_ref_gate": {
+  "y0": {
+   "rows": 1668049,
+   "hash": "2efbe692ecef7efe03789f4ac99e26e8"
+  },
+  "y1": {
+   "rows": 500,
+   "hash": "782816018da81032805870bcb1cf9c6a"
+  }
+ },
+ "two_tables": [
+  "y1: 500 rows -> build/ysb-scaffold/ref-y1.json",
+  "LOCAL-Y1 (map read at run time) 500 rows -> build/ysb-scaffold/local-y1-runtime.jsonl",
+  "LOCAL-Y1 runtime vs pure Python: 500 / 500 rows, EQUAL",
+  "LOCAL-Y1 (table A compiled in) 0 rows -> build/ysb-scaffold/local-y1-compiled.jsonl",
+  "LOCAL-Y1 compiled vs pure Python: 0 / 500 rows, DIFFER",
+  "LOCAL-Y1 (map read at run time) 100 rows -> build/ysb-scaffold-dev/local-y1-runtime.jsonl",
+  "LOCAL-Y1 runtime vs pure Python: 100 / 100 rows, EQUAL",
+  "LOCAL-Y1 (table A compiled in) 100 rows -> build/ysb-scaffold-dev/local-y1-compiled.jsonl",
+  "LOCAL-Y1 compiled vs pure Python: 100 / 100 rows, EQUAL"
+ ],
+ "two_tables_note": "tests/build_scaffold.sh: the plain y1 reading the map at run time (Plumbing.campaigns(a), --campaigns-conf) is exact on table B's gate events with ysb_gate; the same job with table A compiled in (CompiledA) gives 0 rows there (DIFFER, the gate's oracle fails it) and is exact on table A's dev stream"
+}

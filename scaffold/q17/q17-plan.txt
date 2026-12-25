@@ -1,0 +1,9 @@
+== Optimized Physical Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q17], fields=[auction, day, total_bids, rank1_bids, rank2_bids, rank3_bids, min_price, max_price, avg_price, sum_price])
++- GlobalGroupAggregate(groupBy=[auction, day], select=[auction, day, COUNT(count1$0) AS total_bids, COUNT(count1$1) AS rank1_bids, COUNT(count1$2) AS rank2_bids, COUNT(count1$3) AS rank3_bids, MIN(min$4) AS min_price, MAX(max$5) AS max_price, AVG((sum$6, count$7)) AS avg_price, SUM(sum$8) AS sum_price])
+   +- Exchange(distribution=[hash[auction, day]])
+      +- LocalGroupAggregate(groupBy=[auction, day], select=[auction, day, COUNT(*) AS count1$0, COUNT(*) FILTER $f2 AS count1$1, COUNT(*) FILTER $f3 AS count1$2, COUNT(*) FILTER $f4 AS count1$3, MIN(price) AS min$4, MAX(price) AS max$5, AVG(price) AS (sum$6, count$7), SUM(price) AS sum$8])
+         +- Calc(select=[bid.auction AS auction, DATE_FORMAT(CAST(Reinterpret(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime)) AS TIMESTAMP(3)), _UTF-16LE'yyyy-MM-dd') AS day, IS TRUE(<(bid.price, 10000)) AS $f2, IS TRUE(SEARCH(bid.price, Sarg[[10000..1000000)])) AS $f3, IS TRUE(>=(bid.price, 1000000)) AS $f4, bid.price AS price], where=[=(event_type, 2)])
+            +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+               +- TableSourceScan(table=[[default_catalog, default_database, kafka, watermark=[-(CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime), 4000:INTERVAL SECOND)], watermarkEmitStrategy=[on-periodic]]], fields=[event_type, person, auction, bid])
+== Optimized Execution Plan ==

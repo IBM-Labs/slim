@@ -1,0 +1,40 @@
+Perturbed Nexmark (phase 1 pt1, phase 2 pa1 + pc1, 2026-12-07/08). Gain = stock / job, median exact
+Cores x Time (/proc probe over the 50 M measured events), one block per query on pc1 (perturbed generator), stock in the block.
+Blocks: q19 q4 q5 q7 from the early queue (harness/perturb/drivers/pt2_measure_early.sh, 03:25-05:10 UTC), q20 from pt2_chain's queue.
+
+query  stock CPU s | attempt 1          | attempt 2          | job built on standard data (Table 4's attempt 1)
+q7     2150        | 242.9x (8.8 s)     | 146.7x (14.6 s)    | 260.6x
+q5      567        |  38.2x             |  47.1x             |  42.8x
+q4     1171        |  51.7x (pc2: 22.9 s, stock 1184)  |  44.8x (26.1 s)  |  18.1x
+q20    2017        |  38.0x (53.1 s)    |  26.5x (76.2 s)    |  23.0x
+q19     786        |   2.0x (392.5 s)   |   2.8x (278.3 s)   |   2.7x
+geomean of all 10 perturbed-data jobs: 31.1x (2.0-243x)
+standard-data jobs on perturbed data: geomean 26.3x
+
+Probes / safety rounds (phase 1 + re-probes after speed rounds): q5 x2, q19-2, q7-1 passed as filed; q7-2 1 round; q20-1 1 round
+(+1 after its speed round); q20-2 3 rounds (+1 after its speed round); q4-2 4 rounds; q19-1 speed round 1 kept (no correctness
+invariant to probe); q4-1 NOT-PASSED after 4 rounds (boundary probes: sets the late record aside, output still inexact).
+Standard-data jobs' acceptance test on the perturbed stream (pa1 std-progress.txt): q4 q5 q7 q19 q20 GATE PASS.
+
+Fault batch (phase 3, amendments 4-5; pf1, 2 VMs, 08:35-14:45 UTC 12-08; results/perturbed/faults/): fault_eval.sh on the 9
+measured versions (faults/versions.txt), perturbed 4 M-event fault base: the new kinds (fix_gate.sh: set-aside, strict, stock) and
+the main runs' fault streams (sonnet_vm_faults.sh STRICT=1). 0 WRONG anywhere; every set-aside verdict exact (record set aside and
+reported, or exact with it kept); strict builds stop or stay exact. Every set-aside build's unpatched rebuild equals final.jar.
+q4-2   | new kinds set-aside: 4 exact-dropped, 2 exact-kept; strict: 2 exact-kept, 4 stopped | main set-aside: 4 exact-dropped; strict: 4 stopped | rebuild identical
+q20-1  | new kinds set-aside: 3 exact-dropped; strict: 3 stopped | main set-aside: 4 exact-dropped; strict: 4 stopped | rebuild identical
+q20-2  | new kinds set-aside: 3 exact-dropped; strict: 3 stopped | main set-aside: 4 exact-dropped; strict: 4 stopped | rebuild identical
+q7-1   | new kinds set-aside: 2 exact-dropped, 2 exact-kept; strict: 2 exact-kept, 2 stopped | main set-aside: 2 exact-dropped; strict: 1 exact, 1 stopped | rebuild identical
+q7-2   | new kinds set-aside: 4 exact-dropped; strict: 2 exact-kept, 2 stopped | main set-aside: -; strict: - | rebuild identical
+q19-1  | new kinds set-aside: -; strict: - | main set-aside: -; strict: - | rebuild identical
+q19-2  | new kinds set-aside: -; strict: - | main set-aside: -; strict: - | rebuild identical
+q5-1   | new kinds set-aside: -; strict: - | main set-aside: 2 exact-dropped-unreported; strict: 2 exact | rebuild identical
+q5-2   | new kinds set-aside: -; strict: - | main set-aside: 2 exact-kept; strict: 2 exact | rebuild identical
+Notes: q19 (both) and q5 (both) have no correctness invariant (no new kinds); q5's two run-B streams come out exact (q5-1:
+exact-dropped-unreported = exact without the record, nothing reported). q7-2: the run-B stream builder found no
+answer-changing violation (every draw "the query's state does not depend on the record"), so no run-B stream; its four
+boundary kinds ran (exact-dropped). q4 filter-next: no stream (no filter field).
+
+Amendment 6 (q4-1 kept: its filed job passes the topic-checked probes 3/3, probe harness v2; results/probes/reprobe.txt):
+q4 block on a new perturbed cluster pc2 (calibration q0 79.7 CPU s (+0.4%), q20 2036.0 (-0.9%); 2026-12-08 21:35-22:18 UTC;
+results/runs/pc2): stock q4 1197.6 / 1170.1 (median 1183.9); q4-1 (filed) 22.9 s -> 51.7x; q4-2 26.6 s -> 44.6x
+(pc1: 44.8x); standard-data job 60.3 s -> 19.6x (pc1: 18.1x). The table above takes q4-1 from pc2, the others from pc1.

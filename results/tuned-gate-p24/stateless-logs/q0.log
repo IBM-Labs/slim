@@ -1,0 +1,8 @@
+[run 20:15:33] 1126-201533-gate-q0-tuned-rocksdb: starting cluster (REST 59353)
+[run 20:16:32] replay: PASS (51 s) []
+[run 20:16:57]   savepoint at 50% (parallelism 4) -> resume at parallelism 2
+[run 20:17:57] rescale: PASS (76 s) [] barrier: BARRIER OK: no non-keyed state outside the fixed source and sink
+[run 20:18:23]   savepoint at 50% (parallelism 8) -> resume at parallelism 3
+[run 20:19:24] rescale-8-3: PASS (78 s) [] barrier: BARRIER OK: no non-keyed state outside the fixed source and sink
+[run 20:19:33] result: {"status": "FINISHED", "gate": "PASS", "run_dir": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/runs/1126-201533-gate-q0-tuned-rocksdb"}
+[run 20:19:33] GATE PASS

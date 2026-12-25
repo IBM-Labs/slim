@@ -1,0 +1,10 @@
+W=/home/ec2-user/agent-vm/workspace
+export BS_FLINK_HOME=$W/opt/flink-2.3.0
+export BS_KAFKA_HOME=$W/opt/kafka_2.13-4.4.0
+export BS_KAFKA=localhost:9092
+export BS_ASPROF=$W/opt/async-profiler-4.6-linux-x64/bin/asprof
+export BS_SCRATCH=$W/data/bs-scratch
+export BS_TM_LAUNCH=systemd
+export BS_GATE_SUFFIX=${BS_GATE_SUFFIX--p24}
+export BS_GATE_INORDER=${BS_GATE_INORDER-1}
+export BS_GATE_DAY=${BS_GATE_DAY-nexmark-dev2-p24-day}

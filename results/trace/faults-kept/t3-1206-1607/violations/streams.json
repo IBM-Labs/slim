@@ -1,0 +1,94 @@
+[
+ {
+  "invariant": "unique_pickup",
+  "type": "unique",
+  "tag": "next",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/unique_pickup--next.jsonl",
+  "violates": [
+   "unique_pickup"
+  ]
+ },
+ {
+  "invariant": "unique_pickup",
+  "type": "unique",
+  "tag": "end",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/unique_pickup--end.jsonl",
+  "violates": [
+   "unique_pickup"
+  ]
+ },
+ {
+  "invariant": "unique_dropoff",
+  "type": "unique",
+  "tag": "next",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/unique_dropoff--next.jsonl",
+  "violates": [
+   "unique_dropoff"
+  ]
+ },
+ {
+  "invariant": "unique_dropoff",
+  "type": "unique",
+  "tag": "end",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/unique_dropoff--end.jsonl",
+  "violates": [
+   "unique_dropoff"
+  ]
+ },
+ {
+  "invariant": "bounded_disorder",
+  "type": "bounded_disorder",
+  "tag": "slight",
+  "discarded": [],
+  "admitted_by": "the state of join depends on it",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/bounded_disorder--slight.jsonl",
+  "violates": [
+   "bounded_disorder"
+  ]
+ },
+ {
+  "invariant": "bounded_disorder",
+  "type": "bounded_disorder",
+  "tag": "gross",
+  "discarded": [],
+  "admitted_by": "the state of join depends on it",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/bounded_disorder--gross.jsonl",
+  "violates": [
+   "bounded_disorder"
+  ]
+ },
+ {
+  "invariant": "dense_pickup",
+  "type": "dense_increasing",
+  "tag": "broken",
+  "discarded": [],
+  "admitted_by": null,
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/dense_pickup--broken.jsonl",
+  "violates": []
+ },
+ {
+  "invariant": "dense_dropoff",
+  "type": "dense_increasing",
+  "tag": "broken",
+  "discarded": [],
+  "admitted_by": null,
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607/violations/streams/dense_dropoff--broken.jsonl",
+  "violates": []
+ }
+]

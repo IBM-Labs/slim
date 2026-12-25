@@ -1,0 +1,32 @@
+== nexmark-dev: 5,000,000 events (persons 100,000, auctions 300,000, bids 4,600,000)
+
+== Uniqueness and density of ids
+  person.id:  repeated 0; 100,000 distinct in [1,001, 101,000], 100.0% of the range filled
+  auction.id: repeated 0; 300,000 distinct in [1,001, 301,000], 100.0% of the range filled
+
+== Join fan-out
+  auctions with bids 299,863; bids per auction p50 8, p99 702, max 856
+  auctions per bid (bid.auction = auction.id): at most 1
+  bids whose auction never appears: 779 (0.02%)
+  bids whose bidder never appears as a person: 40,441 (0.88%)
+  auctions per seller: p50 1, max 247
+
+== Skew (share of records held by the most frequent keys)
+  bid.auction    top1 0.0%, top10 0.2%, top100 1.8%
+  bid.bidder     top1 0.1%, top10 0.8%, top100 7.6%
+  auction.seller top1 0.1%, top10 0.8%, top100 8.0%
+  bid.channel    top1 12.5%, top10 50.0%, top100 50.6%; distinct 10,004
+
+== Event-time relations (dateTime fields)
+  event-time span of the topic: 50.0 s
+  auction window (expires - dateTime) ms: p50 67, p99 131, max 132
+  bids dated before their auction opens: 210,541 (4.58%); lead ms p50 4, p99 49954, max 50000
+  bids dated after their auction expires: 1,040,931 (22.63%); lag ms p50 20, p99 60, max 49974; over 1 s: 12
+  auction open -> its last bid, ms: p50 60, p99 67, max 49998
+  bids dated before their bidder's person event: 4,437,892 (96.48%); lead ms p50 1872, max 2019
+
+== Value ranges
+  bid.price: min 100, p50 100,397, p99 87,054,547, max 99,999,984
+  auction.category: [(10, 59740), (11, 59900), (12, 59983), (13, 59964), (14, 60413)]
+
+These facts hold for this sample. Before relying on one, decide what the job does if it stops holding (see CONTEXT.md, 'Opportunities').

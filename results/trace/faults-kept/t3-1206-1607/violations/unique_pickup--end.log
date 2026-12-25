@@ -1,0 +1,4 @@
+[run 15:06:06] 1209-150606-gate-t3-orch-viol-rocksdb: starting cluster (REST 33425)
+[run 15:08:53] replay: FAIL (158 s) ['job ended in state FAILED', 'job restarted during replay']
+[run 15:09:02] result: {"status": "FINISHED", "gate": "FAIL", "run_dir": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/runs/1209-150606-gate-t3-orch-viol-rocksdb"}
+[run 15:09:02] GATE FAIL

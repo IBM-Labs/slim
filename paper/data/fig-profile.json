@@ -1,0 +1,350 @@
+{
+ "q11/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.21570319240724764,
+   "generator": 0.5629853321829164,
+   "operator logic": 0.13244176013805004,
+   "network and runtime": 0.040983606557377046,
+   "serialization": 0.04659188955996549,
+   "state backend": 0.0012942191544434857
+  },
+  "cpu_s": 10.6
+ },
+ "q12/SLIM": {
+  "fractions": {
+   "state backend": 0.003942181340341655,
+   "generator": 0.1392904073587385,
+   "GC and JVM": 0.21901007446342532,
+   "network and runtime": 0.04467805519053877,
+   "serialization": 0.4844502847130968,
+   "operator logic": 0.10862899693385895
+  },
+  "cpu_s": 8.1
+ },
+ "q15/SLIM": {
+  "fractions": {
+   "generator": 0.12056555269922879,
+   "GC and JVM": 0.3647814910025707,
+   "serialization": 0.28380462724935734,
+   "operator logic": 0.17172236503856042,
+   "network and runtime": 0.05861182519280206,
+   "state backend": 0.0005141388174807198
+  },
+  "cpu_s": 11.3
+ },
+ "q16/SLIM": {
+  "fractions": {
+   "network and runtime": 0.10098422542807065,
+   "GC and JVM": 0.283268167722799,
+   "serialization": 0.19280032358096266,
+   "operator logic": 0.275448294458676,
+   "restore": 0.06539031953620061,
+   "state backend": 0.009977079681812053,
+   "generator": 0.07213158959147903
+  },
+  "cpu_s": 45.6
+ },
+ "q17/SLIM": {
+  "fractions": {
+   "operator logic": 0.09469328140214216,
+   "serialization": 0.2925998052580331,
+   "network and runtime": 0.06402142161635832,
+   "GC and JVM": 0.4050632911392405,
+   "generator": 0.11660175267770205,
+   "restore": 0.02263875365141188,
+   "state backend": 0.004381694255111977
+  },
+  "cpu_s": 11.8
+ },
+ "q18/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.22957792561893337,
+   "operator logic": 0.21321845348456755,
+   "restore": 0.14821681753735413,
+   "serialization": 0.2559712073290435,
+   "generator": 0.0437343221725379,
+   "state backend": 0.009052241247682408,
+   "network and runtime": 0.10022903260988113
+  },
+  "cpu_s": 59.1
+ },
+ "q19/SLIM": {
+  "fractions": {
+   "restore": 0.20497947102071995,
+   "generator": 0.017592857824883033,
+   "operator logic": 0.13601642318342405,
+   "network and runtime": 0.03473216843311372,
+   "GC and JVM": 0.5250644514465769,
+   "serialization": 0.06712498806454693,
+   "state backend": 0.014489640026735414
+  },
+  "cpu_s": 311.4
+ },
+ "q20/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.22512234910277323,
+   "operator logic": 0.30505709624796085,
+   "generator": 0.09543230016313213,
+   "serialization": 0.053833605220228384,
+   "state backend": 0.11011419249592169,
+   "network and runtime": 0.20880913539967375,
+   "restore": 0.0016313213703099511
+  },
+  "cpu_s": 66.1
+ },
+ "q23/SLIM": {
+  "fractions": {
+   "state backend": 0.26872192226847463,
+   "GC and JVM": 0.29060709722622924,
+   "serialization": 0.07799942298973746,
+   "operator logic": 0.2770267485471706,
+   "network and runtime": 0.05349709434117793,
+   "generator": 0.015661707126076743,
+   "restore": 0.016486007501133413
+  },
+  "cpu_s": 341.6
+ },
+ "q3/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.43682491836222054,
+   "network and runtime": 0.04395880432052248,
+   "generator": 0.3888470233609646,
+   "operator logic": 0.07133885958301935,
+   "serialization": 0.050489826676714394,
+   "state backend": 0.003265511178095956,
+   "restore": 0.0052750565184626974
+  },
+  "cpu_s": 10.4
+ },
+ "q4/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.35324675324675325,
+   "operator logic": 0.14285714285714285,
+   "generator": 0.10519480519480519,
+   "serialization": 0.24935064935064935,
+   "network and runtime": 0.14025974025974025,
+   "restore": 0.007792207792207792,
+   "state backend": 0.0012987012987012987
+  },
+  "cpu_s": 28.0
+ },
+ "q5/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.3915234143449911,
+   "network and runtime": 0.04090100770598696,
+   "serialization": 0.2874925903971547,
+   "generator": 0.16982809721398934,
+   "operator logic": 0.10699466508595139,
+   "state backend": 0.003260225251926497
+  },
+  "cpu_s": 14.4
+ },
+ "q7/SLIM": {
+  "fractions": {
+   "serialization": 0.47004856988667026,
+   "GC and JVM": 0.21208850512682137,
+   "operator logic": 0.06961683756071235,
+   "generator": 0.20291419320021586,
+   "network and runtime": 0.04479222881813276,
+   "state backend": 0.0005396654074473826
+  },
+  "cpu_s": 7.8
+ },
+ "q8/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.4553941908713693,
+   "generator": 0.3887448132780083,
+   "operator logic": 0.07572614107883817,
+   "network and runtime": 0.03760373443983402,
+   "serialization": 0.03993775933609958,
+   "state backend": 0.0025933609958506223
+  },
+  "cpu_s": 10.5
+ },
+ "q9/SLIM": {
+  "fractions": {
+   "GC and JVM": 0.34181078331637843,
+   "network and runtime": 0.19328585961342828,
+   "operator logic": 0.22482197355035605,
+   "generator": 0.08036622583926754,
+   "serialization": 0.150559511698881,
+   "state backend": 0.008138351983723296,
+   "restore": 0.001017293997965412
+  },
+  "cpu_s": 46.6
+ },
+ "q11/stock": {
+  "fractions": {
+   "network and runtime": 0.024019178461112903,
+   "serialization": 0.12872850490987045,
+   "state backend": 0.7323429071965332,
+   "generator": 0.02109169701719607,
+   "operator logic": 0.06468120418606796,
+   "GC and JVM": 0.028940574431791988,
+   "restore": 0.0001959337974275045
+  },
+  "cpu_s": 661.6
+ },
+ "q12/stock": {
+  "fractions": {
+   "operator logic": 0.08,
+   "network and runtime": 0.054857142857142854,
+   "serialization": 0.4914742857142857,
+   "GC and JVM": 0.06998857142857143,
+   "state backend": 0.23483428571428572,
+   "generator": 0.06884571428571429
+  },
+  "cpu_s": 160.1
+ },
+ "q15/stock": {
+  "fractions": {
+   "operator logic": 0.22906623409262264,
+   "serialization": 0.5161644085996938,
+   "network and runtime": 0.02695972035001942,
+   "GC and JVM": 0.12147867211953665,
+   "state backend": 0.060750759670086134,
+   "generator": 0.04420937192990473,
+   "restore": 0.0013708332381365807
+  },
+  "cpu_s": 295.6
+ },
+ "q16/stock": {
+  "fractions": {
+   "GC and JVM": 0.05453949430289232,
+   "state backend": 0.46530041751171664,
+   "serialization": 0.2701181929199523,
+   "operator logic": 0.1595370266969744,
+   "network and runtime": 0.0469025241627251,
+   "generator": 0.003602344405739255
+  },
+  "cpu_s": 2072.8
+ },
+ "q17/stock": {
+  "fractions": {
+   "operator logic": 0.1343384418447534,
+   "serialization": 0.44856523130533726,
+   "generator": 0.0598086975073783,
+   "state backend": 0.19094691178039327,
+   "GC and JVM": 0.1485261174127938,
+   "network and runtime": 0.01614337019521388,
+   "restore": 0.0016712299541300714
+  },
+  "cpu_s": 180.0
+ },
+ "q18/stock": {
+  "fractions": {
+   "GC and JVM": 0.03542694730717155,
+   "state backend": 0.6476327951033379,
+   "operator logic": 0.06069354459699889,
+   "network and runtime": 0.03819083106739624,
+   "serialization": 0.19426633992413306,
+   "generator": 0.023688833685812438,
+   "restore": 0.00010070831514988755
+  },
+  "cpu_s": 711.1
+ },
+ "q19/stock": {
+  "fractions": {
+   "state backend": 0.5263580205141095,
+   "operator logic": 0.08165040941212866,
+   "network and runtime": 0.04912945543836583,
+   "serialization": 0.27827457197822913,
+   "GC and JVM": 0.03861138233389082,
+   "generator": 0.02597616032327607
+  },
+  "cpu_s": 776.1
+ },
+ "q20/stock": {
+  "fractions": {
+   "network and runtime": 0.020261845386533667,
+   "state backend": 0.8246913204792896,
+   "GC and JVM": 0.022972294872574663,
+   "operator logic": 0.048525789185572654,
+   "serialization": 0.07535657806702756,
+   "generator": 0.008135149930052916,
+   "restore": 5.702207894896904e-05
+  },
+  "cpu_s": 2068.7
+ },
+ "q23/stock": {
+  "fractions": {
+   "serialization": 0.06848201688919786,
+   "network and runtime": 0.01618718520184568,
+   "state backend": 0.8416722895836315,
+   "GC and JVM": 0.022880160304250927,
+   "operator logic": 0.04608236039830699,
+   "restore": 5.6229169648516575e-05,
+   "generator": 0.0046397584531185036
+  },
+  "cpu_s": 4489.2
+ },
+ "q3/stock": {
+  "fractions": {
+   "generator": 0.1404522794595766,
+   "GC and JVM": 0.09587457553644968,
+   "serialization": 0.5748862076439564,
+   "operator logic": 0.07448883751174049,
+   "network and runtime": 0.024781446427281265,
+   "state backend": 0.08951665342099559
+  },
+  "cpu_s": 106.3
+ },
+ "q4/stock": {
+  "fractions": {
+   "operator logic": 0.05196540563769926,
+   "serialization": 0.1239407490968669,
+   "state backend": 0.7605253615889771,
+   "GC and JVM": 0.03149886520822422,
+   "generator": 0.015047741831513637,
+   "network and runtime": 0.01702187663671891
+  },
+  "cpu_s": 1197.7
+ },
+ "q5/stock": {
+  "fractions": {
+   "operator logic": 0.04230062104607901,
+   "state backend": 0.7148689143998727,
+   "generator": 0.027983265052043373,
+   "serialization": 0.1738494723279818,
+   "GC and JVM": 0.026521128595625172,
+   "network and runtime": 0.014476598578398019
+  },
+  "cpu_s": 550.5
+ },
+ "q7/stock": {
+  "fractions": {
+   "serialization": 0.0677041803318472,
+   "state backend": 0.8479264749727852,
+   "GC and JVM": 0.02335619145351296,
+   "operator logic": 0.03818045665393176,
+   "generator": 0.008129771257011711,
+   "network and runtime": 0.014321571455315726,
+   "restore": 0.00038135387559543206
+  },
+  "cpu_s": 2369.2
+ },
+ "q8/stock": {
+  "fractions": {
+   "GC and JVM": 0.09825592788555751,
+   "operator logic": 0.05306682343719381,
+   "serialization": 0.3918087399568881,
+   "network and runtime": 0.024142661179698217,
+   "state backend": 0.35720164609053495,
+   "generator": 0.06878306878306878,
+   "restore": 0.006741132667058593
+  },
+  "cpu_s": 179.4
+ },
+ "q9/stock": {
+  "fractions": {
+   "serialization": 0.07344344159110516,
+   "generator": 0.007016208693113846,
+   "GC and JVM": 0.025106663573835692,
+   "operator logic": 0.04362455464537131,
+   "state backend": 0.8271437619076164,
+   "network and runtime": 0.02344122622060399,
+   "restore": 0.0002241433683535627
+  },
+  "cpu_s": 2885.6
+ }
+}

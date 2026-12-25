@@ -1,0 +1,5 @@
+t1:2 start 14:20 /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156
+t1:2 done 14:41 2 exact, 4 stopped, 0 WRONG, 0 skipped
+t3:2 start 14:41 /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607
+t3:2 done 15:12 4 exact, 4 stopped, 0 WRONG, 0 skipped
+FAULTS-ALLDONE 15:12

@@ -1,0 +1,7 @@
+stock: set aside 0; GATE PASS; verdict: exact; run 1209-031925-gate-t5-lat-check-stock-rocksdb 03:20
+L0: set aside 1514505; GATE FAIL; verdict: exact-admitted; run 1209-032035-gate-t5-lat-check-L0-rocksdb 03:21
+L60: set aside 1290011; GATE FAIL; verdict: exact-admitted; run 1209-032134-gate-t5-lat-check-L60-rocksdb 03:22
+L600: set aside 491618; GATE FAIL; verdict: exact-admitted; run 1209-032235-gate-t5-lat-check-L600-rocksdb 03:23
+L3600: set aside 21822; GATE FAIL; verdict: exact-admitted; run 1209-032337-gate-t5-lat-check-L3600-rocksdb 03:24
+L86400: set aside 54; GATE FAIL; verdict: exact-admitted; run 1209-032436-gate-t5-lat-check-L86400-rocksdb 03:25
+L0p: set aside 436583; GATE FAIL; verdict: exact-admitted; run 1209-032541-gate-t5-lat-check-L0p-rocksdb 03:26

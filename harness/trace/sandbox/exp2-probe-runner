@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+X=/home/ec2-user/agent-vm/workspace/bespoke-streaming; P=$X/harness/trace
+q=$1; t=$2; shift 2
+case "$q" in t1|t2|t3) ;; *) echo "no probes for this query" >&2; exit 2 ;; esac
+[[ -f "$t" && "$t" == /var/tmp/exp1-drop/src.* && ! -L "$t" ]] || { echo "source must be staged by exp2-probe" >&2; exit 2; }
+kinds=""; reps=1
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --kind) [[ "${2:-}" =~ ^(shift-next|far-use|boundary-slight|boundary-gross|boundary-wm-slight|boundary-wm-gross|day-late-[012])$ ]] || { echo "unknown kind" >&2; exit 2; }; kinds="$kinds $2"; shift 2 ;;
+    --reps) [[ "${2:-}" =~ ^[123]$ ]] || { echo "--reps takes 1-3" >&2; exit 2; }; reps=$2; shift 2 ;;
+    *) echo "argument not allowed: $1" >&2; exit 2 ;;
+  esac
+done
+FZ=/home/ec2-user/probe-frozen/$q; [[ -d $FZ/stage2 ]] || { echo "no frozen stages for $q on this VM" >&2; exit 2; }
+w=$(mktemp -d /var/tmp/exp2-probe.XXXXXX); chmod 755 "$w"; tar xzf "$t" -C "$w"
+for r in $(seq 1 $reps); do
+  echo "=== repetition $r of $reps"
+  PROBE_KINDS="${kinds# }" flock /var/tmp/exp2-run.lock bash $P/probe_trace.sh $q "$w/src" $FZ "$w/out-$r" > "$w/out-$r.log" 2>&1 || true
+  cat "$w/out-$r/summary.txt" 2>/dev/null
+  [[ -f "$w/out-$r/feedback.md" ]] && cat "$w/out-$r/feedback.md"
+done

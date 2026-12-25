@@ -1,0 +1,51 @@
+{
+ "ids": 1300,
+ "tables": {
+  "A": [
+   100,
+   1000
+  ],
+  "B": [
+   100,
+   1000
+  ],
+  "common_ids": 0
+ },
+ "pure_python_equals_numpy": true,
+ "user_id": {
+  "values": 100,
+  "chi2": 88.2,
+  "dof": 99,
+  "z": -0.77
+ },
+ "page_id": {
+  "values": 100,
+  "chi2": 92.2,
+  "dof": 99,
+  "z": -0.49
+ },
+ "ad_id": {
+  "values": 1000,
+  "chi2": 925.3,
+  "dof": 999,
+  "z": -1.65
+ },
+ "ad_type": {
+  "values": 5,
+  "chi2": 5.3,
+  "dof": 4,
+  "z": 0.45
+ },
+ "event_type": {
+  "values": 3,
+  "chi2": 0.1,
+  "dof": 2,
+  "z": -0.95
+ },
+ "views_share": 0.3334,
+ "views_per_ad": {
+  "views": 200105,
+  "z": 0.6
+ },
+ "fails": []
+}

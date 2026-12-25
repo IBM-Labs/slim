@@ -1,0 +1,9 @@
+Filed versions of q15-1, q16-2, q17-1:
+probes (probe harness v2, topic-checked): q15-1f 3/3 PASSED, q16-2f 3/3 PASSED, q17-1f 3/3 PASSED (results/probes/reprobe/rpf).
+Block fv1 (results/runs/fv1; calibration q0 81.0 (+2.0%), q20 2156.7 (+5.0%: just over the
+5% limit, so only within-block ratios are used), median exact CPU s:
+  q15: stock 298.4  filed 11.3  kept 11.75   filed/kept 0.962
+  q16: stock 2109.3 filed 43.1  kept 43.75   filed/kept 0.985
+  q17: stock 178.5  filed 11.5  kept 17.7    filed/kept 0.650
+Reported (paper data/main.json): the kept versions' Table 4 CPU x filed/kept: q15-1 12.84 (25.3x), q16-2 45.32 (44.5x),
+q17-1 11.37 (16.3x); stateful geomean 24.93x -> 25.34x.

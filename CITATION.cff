@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper."
+title: "SLIM: Synthesizing Bespoke Streaming Jobs under Guarded Invariants (artifact)"
+authors:
+  - family-names: Perlitz
+    given-names: Yotam
+  - family-names: Lammie
+    given-names: Corey
+  - family-names: Giovannini
+    given-names: Andrea
+license: Apache-2.0
+repository-code: "https://github.com/IBM-Labs/slim"
+version: "1.0.0"
+preferred-citation:
+  type: article
+  title: "SLIM: Synthesizing Bespoke Streaming Jobs under Guarded Invariants"
+  authors:
+    - family-names: Perlitz
+      given-names: Yotam
+    - family-names: Lammie
+      given-names: Corey
+    - family-names: Giovannini
+      given-names: Andrea
+  year: 2026
+  notes: "Extended version. arXiv:2612.09179"

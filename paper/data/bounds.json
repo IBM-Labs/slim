@@ -1,0 +1,86 @@
+[
+ {
+  "q": "q20",
+  "cls": "join, unique side",
+  "bound_mb": 914.0,
+  "approx": false
+ },
+ {
+  "q": "q3",
+  "cls": "join, unique side",
+  "bound_mb": 29.0,
+  "approx": false
+ },
+ {
+  "q": "q23",
+  "cls": "many-to-many join",
+  "bound_mb": 16900.0,
+  "approx": false
+ },
+ {
+  "q": "q4",
+  "cls": "time-closable",
+  "bound_mb": 0.11,
+  "approx": false
+ },
+ {
+  "q": "q9",
+  "cls": "time-closable",
+  "bound_mb": 15.0,
+  "approx": false
+ },
+ {
+  "q": "q18",
+  "cls": "time-closable (keep-last)",
+  "bound_mb": 1.9,
+  "approx": false
+ },
+ {
+  "q": "q5",
+  "cls": "time-closable (window)",
+  "bound_mb": 0.15,
+  "approx": false
+ },
+ {
+  "q": "q7",
+  "cls": "time-closable (window)",
+  "bound_mb": 0.001,
+  "approx": false
+ },
+ {
+  "q": "q8",
+  "cls": "time-closable (window)",
+  "bound_mb": 0.25,
+  "approx": false
+ },
+ {
+  "q": "q11",
+  "cls": "time-closable (session)",
+  "bound_mb": 0.17,
+  "approx": false
+ },
+ {
+  "q": "q15",
+  "cls": "distinct members",
+  "bound_mb": 1.5,
+  "approx": false
+ },
+ {
+  "q": "q16",
+  "cls": "distinct members",
+  "bound_mb": 311.0,
+  "approx": true
+ },
+ {
+  "q": "q17",
+  "cls": "per-key aggregate",
+  "bound_mb": 74.0,
+  "approx": true
+ },
+ {
+  "q": "q19",
+  "cls": "top-$k$ per key",
+  "bound_mb": 5900.0,
+  "approx": false
+ }
+]

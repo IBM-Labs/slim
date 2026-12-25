@@ -1,0 +1,8 @@
+Sonnet vs Opus (sm1, one block per query, 1 2 2 1 interleaved; calibration q0 +0.5%, q20 -0.8%); gain = Table 4 stock / median CPU s
+q4   stock  1201.8 | Sonnet 1:   24.3 s  49.5x (n2) | Sonnet 2:   24.2 s  49.6x (n2) | Opus 1:   27.0 s  44.5x (n2) | Opus 2:   26.8 s  44.8x (n2)
+q16  stock  2018.9 | Sonnet 1:   74.7 s  27.0x (n2) | Sonnet 2:   55.2 s  36.6x (n2) | Opus 1:   44.3 s  45.6x (n2) | Opus 2:   42.2 s  47.8x (n2)
+q18  stock   748.7 | Sonnet 1:   30.8 s  24.3x (n2) | Sonnet 2:   59.4 s  12.6x (n2) | Opus 1:   56.7 s  13.2x (n2) | Opus 2:  197.9 s   3.8x (n2)
+q19  stock   933.8 | Sonnet 1:  218.5 s   4.3x (n2) | Sonnet 2:  507.1 s   1.8x (n2) | Opus 1:  301.4 s   3.1x (n2) | Opus 2:  118.2 s   7.9x (n2)
+q20  stock  2053.8 | Sonnet 1:   84.7 s  24.3x (n2) | Sonnet 2:   61.5 s  33.4x (n2) | Opus 1:   60.0 s  34.2x (n2) | Opus 2:   74.0 s  27.7x (n2)
+Sonnet: geomean 18.5x over 10 attempts, range 1.8-49.6x
+Opus: geomean 18.6x over 10 attempts, range 3.1-47.8x

@@ -1,0 +1,70 @@
+[
+ {
+  "invariant": "unique_pickup",
+  "type": "unique",
+  "tag": "next",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156/violations/streams/unique_pickup--next.jsonl",
+  "violates": [
+   "unique_pickup"
+  ]
+ },
+ {
+  "invariant": "unique_pickup",
+  "type": "unique",
+  "tag": "end",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156/violations/streams/unique_pickup--end.jsonl",
+  "violates": [
+   "unique_pickup"
+  ]
+ },
+ {
+  "invariant": "unique_dropoff",
+  "type": "unique",
+  "tag": "next",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156/violations/streams/unique_dropoff--next.jsonl",
+  "violates": [
+   "unique_dropoff"
+  ]
+ },
+ {
+  "invariant": "unique_dropoff",
+  "type": "unique",
+  "tag": "end",
+  "discarded": [],
+  "admitted_by": "key in the clean answer",
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156/violations/streams/unique_dropoff--end.jsonl",
+  "violates": [
+   "unique_dropoff"
+  ]
+ },
+ {
+  "invariant": "dense_pickup",
+  "type": "dense_increasing",
+  "tag": "broken",
+  "discarded": [],
+  "admitted_by": null,
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156/violations/streams/dense_pickup--broken.jsonl",
+  "violates": []
+ },
+ {
+  "invariant": "dense_dropoff",
+  "type": "dense_increasing",
+  "tag": "broken",
+  "discarded": [],
+  "admitted_by": null,
+  "status": "ok",
+  "file": "/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156/violations/streams/dense_dropoff--broken.jsonl",
+  "violates": []
+ }
+]

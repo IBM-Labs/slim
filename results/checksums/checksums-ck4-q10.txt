@@ -1,0 +1,1 @@
+stock q10 (CSV): rows 184000000 hash 8d364ef00e425325 full_hash a09ef99f8dc33b13; SLIM q10 (ck1, both attempts): rows 184000000 hash 8d364ef00e425325; verdict equal

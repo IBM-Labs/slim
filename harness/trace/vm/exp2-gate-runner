@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+X=/home/ec2-user/agent-vm/workspace/bespoke-streaming
+source $X/harness/runner/vm/env.sh
+source $X/harness/trace/vm/trace-env.sh
+q=$1; mode=$2; src=$3; shift 3
+case "$q" in q0|q1|q2|q3|q4|q5|q7|q8|q9|q10|q11|q12|q13|q14|q15|q16|q17|q18|q19|q20|q21|q22|q23|t0|t1|t2|t3) ;; *) echo "unknown query" >&2; exit 2 ;; esac
+case "$mode" in gate|bench) ;; *) echo "mode must be gate or bench" >&2; exit 2 ;; esac
+[[ -f "$src" && "$src" == /var/tmp/exp1-drop/cand.* && ! -L "$src" ]] || { echo "JAR must be staged by exp2-gate or exp2-bench" >&2; exit 2; }
+args=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --quick) args+=(--quick); shift ;;
+    --nexmark) args+=(--events 220000000 --minutes 45); nexmark=1; shift ;;
+    --profile) [[ "${2:-}" =~ ^[0-9]+$ ]] && (( $2 <= 120 )) || { echo "--profile takes seconds (<= 120)" >&2; exit 2; }; args+=(--profile "$2"); shift 2 ;;
+    --minutes) [[ "${2:-}" =~ ^[0-9]+(\.[0-9])?$ ]] && (( ${2%.*} <= 10 )) || { echo "--minutes must be <= 10" >&2; exit 2; }; args+=(--minutes "$2"); shift 2 ;;
+    *) echo "argument not allowed: $1" >&2; exit 2 ;;
+  esac
+done
+dir=$(mktemp -d /var/tmp/exp2-cand.XXXXXX); chmod 755 "$dir"
+cp "$src" "$dir/candidate.jar"; chmod 644 "$dir/candidate.jar"
+if ! out=$(python3 $X/harness/runner/fixedclasses.py check "$dir/candidate.jar" 2>&1); then
+  echo "REJECTED: fixed scaffold classes were modified: ${out#PLUMBING MODIFIED: }"
+  echo "Keep src/main/java/exp2/candidate/Plumbing.java and OwnedState.java exactly as shipped (both are part of every jar,"
+  echo "used or not; a copy of OwnedState.java is in ~/work/examples/src/main/java/exp2/candidate/) and rebuild."
+  exit 1
+fi
+cd $X/harness/runner
+set +e
+flock /var/tmp/exp2-run.lock ./run.py "$mode" "$q" "$dir/candidate.jar" --label agent "${args[@]}"
+rc=$?
+set -e
+if [[ "${nexmark:-}" == 1 ]]; then
+  d=$(ls -td ${BS_RUNS:-$X/build/runs}/*-agent-* 2>/dev/null | head -1 || true)
+  [[ -n "$d" ]] && echo "NEXMARK METRIC: $(./nexmark_metric.py "$d")"
+fi
+last=$(ls -td ${BS_RUNS:-$X/build/runs}/*-agent-* 2>/dev/null | head -1 || true)
+if [[ -n "$last" && -f "$last/profile.txt" ]]; then
+  mkdir -p /var/tmp/exp2-profiles && chmod 755 /var/tmp/exp2-profiles
+  out=/var/tmp/exp2-profiles/$(basename "$src").profile.txt
+  cp "$last/profile.txt" "$out"; chmod 644 "$out"; echo "PROFILE: $out"
+fi
+exit $rc

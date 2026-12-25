@@ -1,0 +1,19 @@
+tuned q11 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+tuned q12 GATE FAIL replay: FAIL rescale: PASS rescale-8-3: PASS 
+tuned q15 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q16 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q17 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q18 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q19 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q20 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q23 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q3 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q4 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+tuned q5 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+tuned q7 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+tuned q8 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+tuned q9 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+heap q11 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+heap q12 GATE FAIL replay: FAIL rescale: PASS rescale-8-3: PASS 
+heap q15 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+ALLDONE

@@ -1,0 +1,321 @@
+{
+ "t5": {
+  "stage1": {
+   "reference": "t5: 728 rows -> /tmp/lateness-vp5/data-t5/ref.json",
+   "check_pass": true,
+   "errors": [],
+   "report": {
+    "rows": 728,
+    "stateful": [
+     "count"
+    ]
+   },
+   "seconds": 2
+  },
+  "stage2": {
+   "accept: unique pickup+dropoff, disorder (correctness), dense hint": {
+    "pass": true,
+    "errors": [],
+    "profile (records, violations)": {
+     "unique_pickup": {
+      "dev": [
+       102819,
+       0
+      ],
+      "bench": [
+       202003,
+       0
+      ]
+     },
+     "unique_dropoff": {
+      "dev": [
+       97181,
+       0
+      ],
+      "bench": [
+       197997,
+       0
+      ]
+     },
+     "disorder": {
+      "dev": [
+       200000,
+       0
+      ],
+      "bench": [
+       400000,
+       0
+      ]
+     },
+     "dense_pickup": {
+      "dev": [
+       102819,
+       40365
+      ],
+      "bench": [
+       202003,
+       34445
+      ]
+     }
+    }
+   },
+   "accept: disorder as performance": {
+    "pass": true,
+    "errors": [],
+    "profile (records, violations)": {
+     "unique_pickup": {
+      "dev": [
+       102819,
+       0
+      ],
+      "bench": [
+       202003,
+       0
+      ]
+     },
+     "disorder": {
+      "dev": [
+       200000,
+       0
+      ],
+      "bench": [
+       400000,
+       0
+      ]
+     }
+    }
+   },
+   "reject (grammar): entity auction": {
+    "pass": false,
+    "errors": [
+     "unique_pickup: 'entity' must be one of pickup, dropoff"
+    ],
+    "profile (records, violations)": {}
+   },
+   "reject (grammar): lifetime template": {
+    "pass": false,
+    "errors": [
+     "life: template 'lifetime' is not in the grammar (unique, bounded_disorder, dense_increasing)"
+    ],
+    "profile (records, violations)": {}
+   },
+   "reject (grammar): delta_ms 5000": {
+    "pass": false,
+    "errors": [
+     "disorder: the pipeline fixes delta_ms = 4000 (delta_guard = the source's watermark delay)"
+    ],
+    "profile (records, violations)": {}
+   },
+   "reject (grammar): dense_increasing for correctness": {
+    "pass": false,
+    "errors": [
+     "dense_pickup: dense_increasing is a performance hint only; the job must stay exact without it"
+    ],
+    "profile (records, violations)": {}
+   },
+   "reject (violated): dev with pickup repeated": {
+    "pass": false,
+    "errors": [
+     "rejected (violated): {'name': 'unique_pickup', 'type': 'unique', 'entity': 'pickup', 'use': 'correctness'}"
+    ],
+    "profile (records, violations)": {
+     "unique_pickup": {
+      "dev": [
+       102820,
+       1
+      ],
+      "bench": [
+       202003,
+       0
+      ]
+     },
+     "disorder": {
+      "dev": [
+       200001,
+       0
+      ],
+      "bench": [
+       400000,
+       0
+      ]
+     }
+    }
+   },
+   "reject (violated): dev with record 5 s late": {
+    "pass": false,
+    "errors": [
+     "rejected (violated): {'name': 'disorder', 'type': 'bounded_disorder', 'delta_ms': 4000, 'use': 'correctness'}"
+    ],
+    "profile (records, violations)": {
+     "unique_pickup": {
+      "dev": [
+       102819,
+       0
+      ],
+      "bench": [
+       202003,
+       0
+      ]
+     },
+     "disorder": {
+      "dev": [
+       200000,
+       1
+      ],
+      "bench": [
+       400000,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "faults": {
+   "base_events": 1000000,
+   "build_seconds": 119,
+   "uses": {
+    "pickup": true,
+    "dropoff": false
+   },
+   "streams": [
+    {
+     "invariant": "unique_pickup",
+     "type": "unique",
+     "tag": "next",
+     "status": "ok",
+     "admitted_by": "key in the clean answer",
+     "discarded": [],
+     "violations_of_invariant": 1,
+     "answer_changes": true,
+     "state_changes": [
+      "count"
+     ],
+     "record": "next to its original",
+     "make_ref": "5246 rows -> /tmp/lateness-vp5/streams-t5/unique_pickup--next-ref.json",
+     "reaches": true
+    },
+    {
+     "invariant": "unique_pickup",
+     "type": "unique",
+     "tag": "end",
+     "status": "ok",
+     "admitted_by": "key in the clean answer",
+     "discarded": [],
+     "violations_of_invariant": 1,
+     "answer_changes": true,
+     "state_changes": [
+      "count"
+     ],
+     "record": [
+      {
+       "trip": 17237,
+       "pu_zone": 162,
+       "passengers": 5,
+       "dateTime": "2015-01-02 13:06:45"
+      }
+     ],
+     "make_ref": "5246 rows -> /tmp/lateness-vp5/streams-t5/unique_pickup--end-ref.json",
+     "reaches": true
+    },
+    {
+     "invariant": "unique_dropoff",
+     "type": "unique",
+     "tag": "next",
+     "status": "no answer-changing violation found",
+     "admitted_by": null,
+     "discarded": [
+      "draw 0: reaches neither the answer nor the query's state",
+      "draw 1: reaches neither the answer nor the query's state",
+      "draw 2: reaches neither the answer nor the query's state",
+      "draw 3: reaches neither the answer nor the query's state",
+      "draw 4: reaches neither the answer nor the query's state"
+     ]
+    },
+    {
+     "invariant": "unique_dropoff",
+     "type": "unique",
+     "tag": "end",
+     "status": "no answer-changing violation found",
+     "admitted_by": null,
+     "discarded": [
+      "draw 0: reaches neither the answer nor the query's state",
+      "draw 1: reaches neither the answer nor the query's state",
+      "draw 2: reaches neither the answer nor the query's state",
+      "draw 3: reaches neither the answer nor the query's state",
+      "draw 4: reaches neither the answer nor the query's state"
+     ]
+    },
+    {
+     "invariant": "disorder",
+     "type": "bounded_disorder",
+     "tag": "slight",
+     "status": "ok",
+     "admitted_by": "the state of count depends on it",
+     "discarded": [],
+     "violations_of_invariant": 1,
+     "answer_changes": false,
+     "state_changes": [],
+     "state_depends_on_record": [
+      "count"
+     ],
+     "late_record": {
+      "event_type": 0,
+      "pickup": {
+       "trip": 180677,
+       "pu_zone": 263,
+       "passengers": 1,
+       "dateTime": "2015-01-01 11:10:21"
+      },
+      "dropoff": null
+     },
+     "split_late": 1,
+     "ambiguous": 1,
+     "make_ref": "5246 rows -> /tmp/lateness-vp5/streams-t5/disorder--slight-ref.json",
+     "reaches": true
+    },
+    {
+     "invariant": "disorder",
+     "type": "bounded_disorder",
+     "tag": "gross",
+     "status": "ok",
+     "admitted_by": "the state of count depends on it",
+     "discarded": [],
+     "violations_of_invariant": 1,
+     "answer_changes": false,
+     "state_changes": [],
+     "state_depends_on_record": [
+      "count"
+     ],
+     "late_record": {
+      "event_type": 0,
+      "pickup": {
+       "trip": 180677,
+       "pu_zone": 263,
+       "passengers": 1,
+       "dateTime": "2015-01-01 11:10:21"
+      },
+      "dropoff": null
+     },
+     "split_late": 1,
+     "ambiguous": 0,
+     "make_ref": "5246 rows -> /tmp/lateness-vp5/streams-t5/disorder--gross-ref.json",
+     "reaches": true
+    },
+    {
+     "invariant": "dense_pickup",
+     "type": "dense_increasing",
+     "tag": "broken",
+     "status": "ok",
+     "admitted_by": null,
+     "discarded": [],
+     "violations_of_invariant": "n/a",
+     "answer_changes": false,
+     "state_changes": [],
+     "make_ref": "5246 rows -> /tmp/lateness-vp5/streams-t5/dense_pickup--broken-ref.json",
+     "reaches": false
+    }
+   ],
+   "seconds": 240
+  }
+ }
+}

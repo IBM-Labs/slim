@@ -1,0 +1,176 @@
+{
+ "stage1": {
+  "reference": "y1: 100 rows -> SCRATCH/data-y1/ref.json",
+  "check_pass": true,
+  "errors": [],
+  "report": {
+   "rows": 100,
+   "stateful": [
+    "count"
+   ]
+  },
+  "wrong_fixture_rejected": true
+ },
+ "stage2": {
+  "accept: no invariant": {
+   "pass": true,
+   "errors": [],
+   "profile (records, violations)": {}
+  },
+  "accept: bounded_disorder as performance": {
+   "pass": true,
+   "errors": [],
+   "profile (records, violations)": {
+    "disorder": {
+     "dev": [
+      200000,
+      0
+     ],
+     "bench": [
+      400000,
+      0
+     ]
+    }
+   }
+  },
+  "reject (purely windowed): bounded_disorder for correctness": {
+   "pass": false,
+   "errors": [
+    "disorder: y1's state is all in event-time windows, which drop late records as Flink's do; a late record must not stop the job, so bounded_disorder can only be a performance invariant here"
+   ],
+   "profile (records, violations)": {}
+  },
+  "reject (grammar, no id): unique ad_event": {
+   "pass": false,
+   "errors": [
+    "u: 'unique' needs an entity with an id; the ad events have none (user_id, page_id and ad_id repeat by design), so on this stream only bounded_disorder applies"
+   ],
+   "profile (records, violations)": {}
+  },
+  "reject (grammar, no id): unique auction": {
+   "pass": false,
+   "errors": [
+    "u: 'unique' needs an entity with an id; the ad events have none (user_id, page_id and ad_id repeat by design), so on this stream only bounded_disorder applies"
+   ],
+   "profile (records, violations)": {}
+  },
+  "reject (grammar, no id): dense_increasing": {
+   "pass": false,
+   "errors": [
+    "d: 'dense_increasing' needs an entity with an id; the ad events have none (user_id, page_id and ad_id repeat by design), so on this stream only bounded_disorder applies"
+   ],
+   "profile (records, violations)": {}
+  },
+  "reject (grammar): lifetime template": {
+   "pass": false,
+   "errors": [
+    "life: template 'lifetime' is not in the grammar (unique, bounded_disorder, dense_increasing, referential_bound, clustered_arrival, punctuation)"
+   ],
+   "profile (records, violations)": {}
+  },
+  "reject (grammar): delta_ms 5000": {
+   "pass": false,
+   "errors": [
+    "disorder: the pipeline fixes delta_ms = 4000 (delta_guard = the source's watermark delay)"
+   ],
+   "profile (records, violations)": {}
+  },
+  "report (violated, performance): dev with one record 5 s late": {
+   "pass": true,
+   "errors": [],
+   "profile (records, violations)": {
+    "disorder": {
+     "dev": [
+      1000000,
+      1
+     ],
+     "bench": [
+      400000,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "stage2_late_record": {
+  "user_id": "95e22c34-751c-4970-98d5-0068d5ac63c8",
+  "page_id": "c27e648b-eea4-433e-8ecd-841610977d0b",
+  "ad_id": "ec2adec8-5632-41a2-97b9-fec215fbae41",
+  "ad_type": "sponsored-search",
+  "event_type": "view",
+  "event_time": "1767225603499",
+  "ip_address": "1.2.3.4"
+ },
+ "stage3": {
+  "pass": true,
+  "errors": [],
+  "report": {
+   "count": {
+    "keys": 100,
+    "records": 66881,
+    "commutativity_keys": 100,
+    "sufficiency_failures": 0,
+    "mutations": 100
+   }
+  },
+  "wrong_summary_rejected": {
+   "pass": false,
+   "errors": [
+    "count: commutativity across partitions fails for key ('d1add0e7-1a0c-4319-8749-7deb60fbdedd', 1767225600000)",
+    "count: sufficiency fails for key ('cd82705e-7a5b-4ef6-b837-881a77f2ac76', 1767225600000)",
+    "count: sufficiency fails for key ('37920674-e1b4-4b8e-9248-2b8f2888e92b', 1767225600000)",
+    "count: sufficiency fails for key ('dc9c3224-469a-4981-a5aa-d15860231720', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('e00b9891-9f70-421f-a93c-69c00c71aacb', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('b8681da8-3826-414f-85ef-56209ef27a29', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('bcbe86d9-e3f2-4ae6-b36b-cc1a8ae1b568', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('8a74088d-a22e-482e-bb3b-1fdf7ce1e39b', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('403647e2-055d-4b5b-a3d3-a46b1bb25ae2', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('2dfeabde-5977-4b8c-bb6d-f9f877fe92f3', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('86c98bc1-e631-4f4d-b450-d93052fe9684', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('7d7844bf-6ff9-4188-8e9a-6483c251dd6b', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('7256cfc4-12c9-4d2a-abbb-684fdcc52fe4', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('af071f46-4e20-4904-9250-31fae16e3de6', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('f13b5ffc-9bbf-4908-9c95-41c36585fb0d', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('f297e01c-1da1-478d-96a9-664b22e1193c', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('b9db720e-a3e6-415c-a592-14929c9f22c1', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('f57337f9-dfe9-487c-b7c6-517b130aa528', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('580abea4-b0e8-4f2e-940e-1e5b69c747a2', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('df8b929c-8f29-4e0d-903a-fa6ab16c6c7b', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('c0914cb6-e4d2-485d-8989-63a0bbf71529', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('c9b2fb41-8552-4a57-8e9c-e6d1f93c63f5', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('6952c65e-f0d3-4f7e-ba48-6febab051f1e', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('be11d1ec-ca0d-4016-9d51-756dc330c428', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('55c9404c-8b1d-4590-89da-dbe097d35153', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('67c92dd0-444a-41f1-986b-6b58fbd4a7eb', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('d58f922b-5675-420d-8904-4a4b18174a96', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('27bb9555-3840-4a11-8686-1c5e95c6d7b4', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('8a7a3910-2af9-49d2-bf3a-775878708a0c', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('d4d74d09-5832-4934-a5da-d55bf2652315', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('e7f491e6-9717-4169-8e58-332743a98988', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('18b4b68f-fac4-4402-885f-f75af756d24e', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('fb98c430-8ca8-4dc0-b4db-1616228ba3ad', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('7c652489-9d05-4423-b3e0-cd3b9ca5b8a3', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('e95f948e-4e11-463a-bd2c-4592c99c78bc', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('6a480764-f54e-4328-b6f9-e030a77a41eb', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('37920674-e1b4-4b8e-9248-2b8f2888e92b', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('912f2d62-6f0c-42e9-b0ae-9b28ee886299', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('2cf325d6-4ee6-4a75-953f-1c77d5c48820', 1767225600000)",
+    "count: sufficiency fails on a prefix of key ('465228ec-6021-4d1d-b650-a98df8249878', 1767225600000)"
+   ]
+  }
+ },
+ "stage4": {
+  "pass": true,
+  "errors": [],
+  "report": {
+   "predicted_bytes_150M": 8960.0,
+   "count_bits_per_key": 1.0
+  }
+ },
+ "stage5": {
+  "source": {
+   "pass": true,
+   "errors": []
+  }
+ }
+}

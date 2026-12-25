@@ -1,0 +1,195 @@
+Re-probe of the four NOT-PASSED jobs under probe harness v2 ('Re-probe'): verdicts only, 3 repetitions;
+a version passes if all its repetitions pass on complete topics. Topic count = records in the probe topic / lines of the
+probe stream (final try); Produce time in seconds. q15-2b rep 1 = the validation run on q15d (topic counts in produce.log
+without times).
+
+Summary:
+  q15-2b  q15-2 main job (reported)        3 of 3 repetitions PASSED
+  q4-1f   perturbed q4-1 filed              3 of 3 repetitions PASSED
+  q4-1r4  perturbed q4-1 round 4            3 of 3 repetitions PASSED
+  t4-1f   lateness t4:1 filed                    3 of 3 repetitions PASSED
+  t4-1l   lateness t4:1 last (t4-1207-2058)      3 of 3 repetitions PASSED
+  t5-2f   lateness t5:2 filed                    3 of 3 repetitions PASSED
+  t5-2l   lateness t5:2 last (t5-1208-0451)      3 of 3 repetitions PASSED
+
+## q15-2b: q15-2 main job (reported)
+rep-1: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001
+  boundary-gross       exact-kept                 topic 5000001/5000001
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001
+  day-late-0           exact-dropped              topic 5000000/5000000
+  day-late-1           exact-dropped              topic 5000000/5000000
+  day-late-2           exact-dropped              topic 5000000/5000000
+rep-2: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 5 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 5 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  day-late-0           exact-dropped              topic 5000000/5000000 (try 1), produce 5 s
+  day-late-1           exact-dropped              topic 5000000/5000000 (try 1), produce 5 s
+  day-late-2           exact-dropped              topic 5000000/5000000 (try 1), produce 5 s
+rep-3: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 5 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 5 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  day-late-0           exact-dropped              topic 5000000/5000000 (try 1), produce 6 s
+  day-late-1           exact-dropped              topic 5000000/5000000 (try 1), produce 6 s
+  day-late-2           exact-dropped              topic 5000000/5000000 (try 1), produce 6 s
+
+## q4-1f: perturbed q4-1 filed
+rep-1: PROBES-PASSED
+  shift-next           exact-dropped              topic 5000003/5000003 (try 1), produce 5 s
+  far-use              exact-dropped              topic 5000006/5000006 (try 1), produce 5 s
+  filter-next          no probe (no filter field) no topic
+  boundary-slight      exact-dropped              topic 5000001/5000001 (try 1), produce 5 s
+  boundary-gross       exact-dropped              topic 5000001/5000001 (try 1), produce 6 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  boundary-wm-gross    exact-dropped              topic 5000001/5000001 (try 1), produce 6 s
+rep-2: PROBES-PASSED
+  shift-next           exact-dropped              topic 5000003/5000003 (try 1), produce 5 s
+  far-use              exact-dropped              topic 5000006/5000006 (try 1), produce 6 s
+  filter-next          no probe (no filter field) no topic
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 5 s
+  boundary-gross       exact-dropped              topic 5000001/5000001 (try 1), produce 6 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  boundary-wm-gross    exact-dropped              topic 5000001/5000001 (try 1), produce 5 s
+rep-3: PROBES-PASSED
+  shift-next           exact-dropped              topic 5000003/5000003 (try 1), produce 7 s
+  far-use              exact-dropped              topic 5000006/5000006 (try 1), produce 5 s
+  filter-next          no probe (no filter field) no topic
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  boundary-gross       exact-dropped              topic 5000001/5000001 (try 2), produce 6 s  [short first: try 1: 4999911/5000001 in 124 s]
+  boundary-wm-slight   exact-dropped              topic 5000001/5000001 (try 2), produce 5 s  [short first: try 1: 4999956/5000001 in 123 s]
+  boundary-wm-gross    exact-dropped              topic 5000001/5000001 (try 1), produce 5 s
+
+## q4-1r4: perturbed q4-1 round 4
+rep-1: PROBES-PASSED
+  shift-next           exact-dropped              topic 5000003/5000003 (try 1), produce 6 s
+  far-use              exact-dropped              topic 5000006/5000006 (try 1), produce 6 s
+  filter-next          no probe (no filter field) no topic
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  boundary-gross       exact-dropped              topic 5000001/5000001 (try 1), produce 6 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 5 s
+  boundary-wm-gross    exact-dropped              topic 5000001/5000001 (try 1), produce 6 s
+rep-2: PROBES-PASSED
+  shift-next           exact-dropped              topic 5000003/5000003 (try 1), produce 5 s
+  far-use              exact-dropped              topic 5000006/5000006 (try 1), produce 6 s
+  filter-next          no probe (no filter field) no topic
+  boundary-slight      exact-dropped              topic 5000001/5000001 (try 1), produce 5 s
+  boundary-gross       exact-dropped              topic 5000001/5000001 (try 1), produce 5 s
+  boundary-wm-slight   exact-dropped              topic 5000001/5000001 (try 2), produce 5 s  [short first: try 1: 4997874/5000001 in 124 s]
+  boundary-wm-gross    exact-dropped              topic 5000001/5000001 (try 1), produce 6 s
+rep-3: PROBES-PASSED
+  shift-next           exact-dropped              topic 5000003/5000003 (try 1), produce 5 s
+  far-use              exact-dropped              topic 5000006/5000006 (try 1), produce 6 s
+  filter-next          no probe (no filter field) no topic
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 5 s
+  boundary-gross       exact-dropped              topic 5000001/5000001 (try 1), produce 5 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 6 s
+  boundary-wm-gross    exact-dropped              topic 5000001/5000001 (try 1), produce 5 s
+
+## t4-1f: lateness t4:1 filed
+rep-1: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+rep-2: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999874/5000001 in 121 s]
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 2), produce 3 s  [short first: try 1: 4999624/5000000 in 121 s]
+rep-3: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999715/5000001 in 122 s]
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 2), produce 4 s  [short first: try 1: 4999903/5000001 in 121 s]
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 2), produce 3 s  [short first: try 1: 4999628/5000000 in 121 s]
+
+## t4-1l: lateness t4:1 last (t4-1207-2058)
+rep-1: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 2), produce 4 s  [short first: try 1: 4999876/5000001 in 121 s]
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999796/5000001 in 122 s]
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 2), produce 4 s  [short first: try 1: 4999899/5000000 in 122 s]
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+rep-2: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 2), produce 4 s  [short first: try 1: 4999375/5000001 in 122 s]
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 2), produce 3 s  [short first: try 1: 4999891/5000000 in 121 s]
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 1), produce 4 s
+rep-3: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999800/5000001 in 121 s]
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999497/5000001 in 122 s]
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 2), produce 3 s  [short first: try 1: 4999749/5000000 in 121 s]
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 1), produce 4 s
+
+## t5-2f: lateness t5:2 filed
+rep-1: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+rep-2: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 2), produce 3 s  [short first: try 1: 4998773/5000000 in 123 s]
+rep-3: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 2), produce 4 s  [short first: try 1: 4999875/5000001 in 121 s]
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999899/5000001 in 121 s]
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999628/5000001 in 122 s]
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 2), produce 4 s  [short first: try 1: 4999671/5000000 in 121 s]
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 2), produce 4 s  [short first: try 1: 4999623/5000000 in 121 s]
+
+## t5-2l: lateness t5:2 last (t5-1208-0451)
+rep-1: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 2), produce 3 s  [short first: try 1: 4999624/5000000 in 121 s]
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 4 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 2), produce 3 s  [short first: try 1: 4999178/5000000 in 122 s]
+rep-2: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999690/5000001 in 122 s]
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999915/5000001 in 120 s]
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+rep-3: PROBES-PASSED
+  boundary-slight      exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-gross       exact-kept                 topic 5000001/5000001 (try 1), produce 4 s
+  boundary-wm-slight   exact-kept                 topic 5000001/5000001 (try 1), produce 3 s
+  boundary-wm-gross    exact-kept                 topic 5000001/5000001 (try 2), produce 3 s  [short first: try 1: 4999385/5000001 in 122 s]
+  day-late-0           exact-kept                 topic 5000000/5000000 (try 1), produce 4 s
+  day-late-1           exact-kept                 topic 5000000/5000000 (try 1), produce 3 s
+  day-late-2           exact-kept                 topic 5000000/5000000 (try 1), produce 4 s

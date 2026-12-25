@@ -1,0 +1,1 @@
+[{"select": "bounded_disorder", "day": "minute", "zone": "(zone == NULL_ZONE ? null : (Object) zone)", "count": "t.f2"}]

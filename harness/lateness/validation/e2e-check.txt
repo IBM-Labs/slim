@@ -1,0 +1,7 @@
+stock: set aside 0; GATE PASS; verdict: exact; run 1126-112902-gate-t4-e2e-stock-rocksdb; per day {}
+L0: set aside 10396; GATE FAIL; verdict: exact-admitted; run 1126-112942-gate-t4-e2e-L0-rocksdb; per day {'2015-01-01': 1169, '2015-01-02': 2889, '2015-01-03': 2566, '2015-01-04': 1205, '2015-01-05': 1293, '2015-01-06': 1274}
+L0p: set aside 1187; GATE FAIL; verdict: exact-admitted; run 1126-113101-gate-t4-e2e-L0p-rocksdb; per day {'2015-01-01': 268, '2015-01-02': 239, '2015-01-03': 287, '2015-01-04': 160, '2015-01-05': 143, '2015-01-06': 90}
+L60: set aside 9540; GATE FAIL; verdict: exact-admitted; run 1126-113220-gate-t4-e2e-L60-rocksdb; per day {'2015-01-01': 1101, '2015-01-02': 2444, '2015-01-03': 2503, '2015-01-04': 978, '2015-01-05': 1283, '2015-01-06': 1231}
+L600: set aside 3777; GATE FAIL; verdict: exact-admitted; run 1126-113340-gate-t4-e2e-L600-rocksdb; per day {'2015-01-01': 653, '2015-01-02': 815, '2015-01-03': 849, '2015-01-04': 504, '2015-01-05': 504, '2015-01-06': 452}
+L3600: set aside 1362; GATE FAIL; verdict: exact-admitted; run 1126-113459-gate-t4-e2e-L3600-rocksdb; per day {'2015-01-01': 350, '2015-01-02': 279, '2015-01-03': 276, '2015-01-04': 194, '2015-01-05': 145, '2015-01-06': 118}
+L86400: set aside 0; GATE PASS; verdict: exact; run 1126-113618-gate-t4-e2e-L86400-rocksdb; per day {}

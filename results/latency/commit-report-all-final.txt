@@ -1,0 +1,28 @@
+== q9 (rate 99000 ev/s; exactly-once Kafka sink, read_committed visibility)
+  stock          latency at commit @30 s: per-row p50 22912.0 ms, p99 42752.0 ms, mean 22786.0 ms (7654983 rows; sustainable True); 42.7247 us/ev, ckpt p50/max 6344.0/16616 ms
+                 shortest sustainable interval: 15.00 s (10.00 s failed); probes 10 s FAIL (stopped early: checkpoint 37 took 12319 ms > 10000 ms; lag criterion: probe ended at 376 s of 600), 20 s ok, 15 s ok
+                 latency at commit there: per-row p50 12736.0 ms, p99 30336.0 ms, mean 13230.2 ms (7652934 rows; sustainable False; ckpt p50/max 3747.0/18336 ms)
+  agent-slim1s   latency at commit @30 s: per-row p50 15680.0 ms, p99 30336.0 ms, mean 15656.1 ms (3329636 rows; sustainable True); 5.6428 us/ev, ckpt p50/max 489.0/512 ms
+                 shortest sustainable interval: 1.50 s (1.00 s failed); probes 10 s ok, 5 s ok, 2 s ok, 1 s FAIL (stopped early: checkpoint 102 waited for checkpoint 101; lag criterion: probe ended at 103 s of 600), 1.5 s ok
+                 latency at commit there: per-row p50 1832.0 ms, p99 2768.0 ms, mean 1836.1 ms (3348083 rows; sustainable True; ckpt p50/max 876.0/898 ms)
+  agent-slim2s   latency at commit @30 s: per-row p50 15680.0 ms, p99 30336.0 ms, mean 15661.1 ms (3329371 rows; sustainable True); 5.495 us/ev, ckpt p50/max 492.5/504 ms
+                 shortest sustainable interval: 1.50 s (1.00 s failed); probes 10 s ok, 5 s ok, 2 s ok, 1 s FAIL (stopped early: checkpoint 102 waited for checkpoint 101; lag criterion: probe ended at 102 s of 600), 1.5 s ok
+                 latency at commit there: per-row p50 1816.0 ms, p99 2768.0 ms, mean 1813.2 ms (3346145 rows; sustainable True; ckpt p50/max 874.0/1005 ms)
+== q16 (rate 141000 ev/s; exactly-once Kafka sink, read_committed visibility)
+  stock          latency at commit @30 s: per-bid p50 16765.5 ms, p99 31529.2 ms, mean 16766.3 ms (90036 rows; sustainable True); 39.7053 us/ev, ckpt p50/max 1564.5/3008 ms
+                 shortest sustainable interval: 3.50 s (2.75 s failed); probes 30 s ok, 30 s ok, 10 s ok, 10 s ok, 10 s ok, 10 s ok, 10 s ok, 10 s ok, 5 s ok, 2 s FAIL (stopped early: checkpoint 45 waited for checkpoint 44; lag criterion: probe ended at 90 s of 600), 3.5 s ok, 2.75 s FAIL (stopped early: checkpoint 222 waited for checkpoint 221)
+                 latency at commit there: per-bid p50 3837.1 ms, p99 6030.6 ms, mean 3841.5 ms (100040 rows; sustainable True; ckpt p50/max 1815/3046 ms)
+== q20 (rate 134000 ev/s; exactly-once Kafka sink, read_committed visibility)
+  stock          latency at commit @30 s: per-row p50 22912.0 ms, p99 40192.0 ms, mean 22859.0 ms (14142025 rows; sustainable True); 34.6861 us/ev, ckpt p50/max 7647.0/11555 ms
+                 shortest sustainable interval: 15.00 s (10.00 s failed); probes 10 s FAIL (stopped early: checkpoint 53 waited for checkpoint 52; lag criterion: probe ended at 519 s of 600), 20 s ok, 15 s ok
+                 latency at commit there: per-row p50 13376.0 ms, p99 24960.0 ms, mean 13347.2 ms (14025912 rows; sustainable True; ckpt p50/max 5086.5/12713 ms)
+  agent-slim1s   latency at commit @30 s: per-row p50 15680.0 ms, p99 30336.0 ms, mean 15677.9 ms (14783133 rows; sustainable True); 6.9333 us/ev, ckpt p50/max 486.5/1217 ms
+                 shortest sustainable interval: 7.50 s (5.00 s failed); probes 10 s ok, 5 s FAIL (stopped early: checkpoint 74 waited for checkpoint 73; lag criterion: probe ended at 376 s of 600), 7.5 s ok
+                 latency at commit there: per-row p50 4832.0 ms, p99 9024.0 ms, mean 4848.4 ms (14587240 rows; sustainable True; ckpt p50/max 863.5/3878 ms)
+  agent-slim2s   latency at commit @30 s: per-row p50 15808.0 ms, p99 30336.0 ms, mean 15807.3 ms (14105791 rows; sustainable True); 7.2335 us/ev, ckpt p50/max 482.5/1699 ms
+                 shortest sustainable interval: 5.00 s (3.50 s failed); probes 10 s ok, 5 s ok, 2 s FAIL (stopped early: checkpoint 178 waited for checkpoint 177; lag criterion: probe ended at 365 s of 600), 3.5 s FAIL (stopped early: checkpoint 105 took 4547 ms > 3500 ms; lag criterion: probe ended at 373 s of 600)
+                 latency at commit there: per-row p50 3664.0 ms, p99 7072.0 ms, mean 3661.5 ms (14464038 rows; sustainable False; ckpt p50/max 857.0/4377 ms)
+== across queries (geometric mean [min, max], n)
+  stock          lat30_p50_ms 20646.6 [16765.5, 22912.0] n=3; lat30_p99_ms 37838.7 [31529.2, 42752.0] n=3; shortest_interval_ms 9234.6 [3500, 15000] n=3; final_p50_ms 8678.7 [3837.1, 13376.0] n=3; final_p99_ms 16590.3 [6030.6, 30336.0] n=3
+  agent-slim1s   lat30_p50_ms 15680.0 [15680.0, 15680.0] n=2; lat30_p99_ms 30336.0 [30336.0, 30336.0] n=2; shortest_interval_ms 3354.1 [1500, 7500] n=2; final_p50_ms 2975.3 [1832.0, 4832.0] n=2; final_p99_ms 4997.8 [2768.0, 9024.0] n=2
+  agent-slim2s   lat30_p50_ms 15743.9 [15680.0, 15808.0] n=2; lat30_p99_ms 30336.0 [30336.0, 30336.0] n=2; shortest_interval_ms 2738.6 [1500, 5000] n=2; final_p50_ms 2579.5 [1816.0, 3664.0] n=2; final_p99_ms 4424.4 [2768.0, 7072.0] n=2

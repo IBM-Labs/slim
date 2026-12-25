@@ -1,0 +1,328 @@
+{
+ "gain": {
+  "q23": {
+   "plain\nDataStream": 3.224871843554206,
+   "best\ntuning": 1.038862385321101,
+   "one-prompt\nagent": 6.081853337152679,
+   "SLIM\nattempt 1": 12.698415071770336,
+   "SLIM\nattempt 2": 10.847745561374378
+  },
+  "q9": {
+   "plain\nDataStream": 6.714394807178312,
+   "best\ntuning": 1.0177682602153029,
+   "one-prompt\nagent": 43.81644518272425,
+   "SLIM\nattempt 1": 59.54288939051919,
+   "SLIM\nattempt 2": 60.01706484641638
+  },
+  "q7": {
+   "plain\nDataStream": 4.755126926061413,
+   "best\ntuning": 3.166691274176879,
+   "one-prompt\nagent": 345.93548387096774,
+   "SLIM\nattempt 1": 282.21052631578954,
+   "SLIM\nattempt 2": 250.85380116959064
+  },
+  "q20": {
+   "plain\nDataStream": 2.093949125758271,
+   "best\ntuning": 1.035728693898134,
+   "one-prompt\nagent": 61.76992481203007,
+   "SLIM\nattempt 1": 32.67859984089101,
+   "SLIM\nattempt 2": 28.077238550922758
+  },
+  "q16": {
+   "plain\nDataStream": 0.5210467907192815,
+   "best\ntuning": 1.1829261147243217,
+   "one-prompt\nagent": 16.845223195661244,
+   "SLIM\nattempt 1": 45.936291240045506,
+   "SLIM\nattempt 2": 44.54766107678729
+  },
+  "q4": {
+   "plain\nDataStream": 4.7205420267085625,
+   "best\ntuning": 1.1355347694633406,
+   "one-prompt\nagent": 39.79635761589403,
+   "SLIM\nattempt 1": 44.34870848708486,
+   "SLIM\nattempt 2": 41.01877133105802
+  },
+  "q19": {
+   "plain\nDataStream": 0.28765055601762,
+   "best\ntuning": 1.340511053689348,
+   "one-prompt\nagent": 4.061765985210961,
+   "SLIM\nattempt 1": 3.172413793103448,
+   "SLIM\nattempt 2": 7.2896174863387975
+  },
+  "q18": {
+   "plain\nDataStream": 1.1801844407661386,
+   "best\ntuning": 1.2385822468576781,
+   "one-prompt\nagent": 19.52151238591917,
+   "SLIM\nattempt 1": 12.699745547073793,
+   "SLIM\nattempt 2": 3.8343149807938546
+  },
+  "q11": {
+   "plain\nDataStream": 2.864852504001829,
+   "best\ntuning": 6.183613030602172,
+   "one-prompt\nagent": 76.85889570552146,
+   "SLIM\nattempt 1": 61.11219512195122,
+   "SLIM\nattempt 2": 53.31063829787234
+  },
+  "q5": {
+   "plain\nDataStream": 0.8830255057167986,
+   "best\ntuning": 5.954922894424674,
+   "one-prompt\nagent": 61.97530864197531,
+   "SLIM\nattempt 1": 35.98566308243728,
+   "SLIM\nattempt 2": 44.82142857142858
+  },
+  "q15": {
+   "plain\nDataStream": 0.9780252859723056,
+   "best\ntuning": 2.016759776536313,
+   "one-prompt\nagent": 37.13142857142857,
+   "SLIM\nattempt 1": 25.30373831775701,
+   "SLIM\nattempt 2": 30.796208530805682
+  },
+  "q17": {
+   "plain\nDataStream": 0.503593220338983,
+   "best\ntuning": 1.722634508348794,
+   "one-prompt\nagent": 5.584962406015038,
+   "SLIM\nattempt 1": 16.33245382585752,
+   "SLIM\nattempt 2": 14.679841897233203
+  },
+  "q10": {
+   "plain\nDataStream": 2.6167146974063398,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 12.228956228956228,
+   "SLIM\nattempt 1": 11.64102564102564,
+   "SLIM\nattempt 2": 11.141104294478527
+  },
+  "q21": {
+   "plain\nDataStream": 2.116279069767442,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 11.802047781569968,
+   "SLIM\nattempt 1": 11.761904761904763,
+   "SLIM\nattempt 2": 11.450331125827816
+  },
+  "q8": {
+   "plain\nDataStream": 3.3441955193482684,
+   "best\ntuning": 3.2774451097804387,
+   "one-prompt\nagent": 24.87878787878788,
+   "SLIM\nattempt 1": 15.203703703703702,
+   "SLIM\nattempt 2": 16.755102040816325
+  },
+  "q12": {
+   "plain\nDataStream": 0.6140317700453859,
+   "best\ntuning": 2.540688575899844,
+   "one-prompt\nagent": 23.35971223021583,
+   "SLIM\nattempt 1": 19.213017751479295,
+   "SLIM\nattempt 2": 16.154228855721396
+  },
+  "q22": {
+   "plain\nDataStream": 1.5949197860962567,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 5.574766355140187,
+   "SLIM\nattempt 1": 6.3121693121693125,
+   "SLIM\nattempt 2": 5.965
+  },
+  "q3": {
+   "plain\nDataStream": 2.2821075740944017,
+   "best\ntuning": 2.3951612903225805,
+   "one-prompt\nagent": 6.008670520231213,
+   "SLIM\nattempt 1": 11.679775280898875,
+   "SLIM\nattempt 2": 10.661538461538461
+  },
+  "q0": {
+   "plain\nDataStream": 1.6628272251308902,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 5.591549295774649,
+   "SLIM\nattempt 1": 5.881481481481482,
+   "SLIM\nattempt 2": 5.346801346801347
+  },
+  "q1": {
+   "plain\nDataStream": 1.5879396984924623,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 5.31986531986532,
+   "SLIM\nattempt 1": 5.42955326460481,
+   "SLIM\nattempt 2": 4.8916408668730655
+  },
+  "q14": {
+   "plain\nDataStream": 1.8205741626794258,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 7.3173076923076925,
+   "SLIM\nattempt 1": 7.145539906103286,
+   "SLIM\nattempt 2": 8.010526315789473
+  },
+  "q2": {
+   "plain\nDataStream": 3.24,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 11.302325581395351,
+   "SLIM\nattempt 1": 9.918367346938776,
+   "SLIM\nattempt 2": 9.169811320754718
+  },
+  "stateful\ngeomean": {
+   "plain\nDataStream": 1.5901704935213774,
+   "best\ntuning": 1.9335108940410624,
+   "one-prompt\nagent": 25.191241491624233,
+   "SLIM\nattempt 1": 25.29265767026651,
+   "SLIM\nattempt 2": 24.573076022402795
+  }
+ },
+ "keep_of_stock_log10": {
+  "q23": {
+   "plain\nDataStream": -0.31353750754975057,
+   "best\ntuning": 9.920759356550721e-05,
+   "one-prompt\nagent": -0.3237875732820533,
+   "SLIM\nattempt 1": -0.5513790659750673,
+   "SLIM\nattempt 2": -0.5007464215380499
+  },
+  "q9": {
+   "plain\nDataStream": -0.6649402834383245,
+   "best\ntuning": 0.0011183726732174619,
+   "one-prompt\nagent": -0.7756024757187385,
+   "SLIM\nattempt 1": -2.8925835111098657,
+   "SLIM\nattempt 2": -3.1476363328491312
+  },
+  "q7": {
+   "plain\nDataStream": -0.5953713431321102,
+   "best\ntuning": -1.139393751474951,
+   "one-prompt\nagent": -4.512771981109521,
+   "SLIM\nattempt 1": -5.030990987355248,
+   "SLIM\nattempt 2": -4.599921281487957
+  },
+  "q20": {
+   "plain\nDataStream": 0.07360021107518733,
+   "best\ntuning": 0.00010433313253939327,
+   "one-prompt\nagent": -1.2694732612490116,
+   "SLIM\nattempt 1": -1.260332126838297,
+   "SLIM\nattempt 2": -1.272309711277697
+  },
+  "q16": {
+   "plain\nDataStream": 0.12739843180258328,
+   "best\ntuning": 0.006857212918966565,
+   "one-prompt\nagent": -0.05064513905022415,
+   "SLIM\nattempt 1": -0.5764008299622294,
+   "SLIM\nattempt 2": -0.4321605221033771
+  },
+  "q4": {
+   "plain\nDataStream": -0.7219197542437983,
+   "best\ntuning": -0.001306492538371456,
+   "one-prompt\nagent": -0.9693121143383908,
+   "SLIM\nattempt 1": -2.0050066927312082,
+   "SLIM\nattempt 2": -2.0214566115908887
+  },
+  "q19": {
+   "plain\nDataStream": 0.23133105164224926,
+   "best\ntuning": 0.0021872079761857204,
+   "one-prompt\nagent": -0.10610843027395486,
+   "SLIM\nattempt 1": -0.3185858228627215,
+   "SLIM\nattempt 2": -0.19971408853310285
+  },
+  "q18": {
+   "plain\nDataStream": -0.009921849982652808,
+   "best\ntuning": 0.19444201778362935,
+   "one-prompt\nagent": -0.9881259496460958,
+   "SLIM\nattempt 1": -1.229562317908202,
+   "SLIM\nattempt 2": -0.2188126539215186
+  },
+  "q11": {
+   "plain\nDataStream": 0.38921557094051207,
+   "best\ntuning": -1.0548820629182434,
+   "one-prompt\nagent": -3.5664935215465943,
+   "SLIM\nattempt 1": -0.9733738986258699,
+   "SLIM\nattempt 2": -0.972465929238554
+  },
+  "q5": {
+   "plain\nDataStream": -0.45458429668476397,
+   "best\ntuning": -1.3889033972265001,
+   "one-prompt\nagent": -2.1949531707249355,
+   "SLIM\nattempt 1": -2.0082586510964062,
+   "SLIM\nattempt 2": -2.0096502987907727
+  },
+  "q15": {
+   "plain\nDataStream": 0.02508394643220158,
+   "best\ntuning": 0.1719656357500308,
+   "one-prompt\nagent": -0.7447606219211037,
+   "SLIM\nattempt 1": -1.3274631842603042,
+   "SLIM\nattempt 2": -1.3075925102431556
+  },
+  "q17": {
+   "plain\nDataStream": 0.18910957530809758,
+   "best\ntuning": -0.0023509841941762154,
+   "one-prompt\nagent": 0.0031514616930005826,
+   "SLIM\nattempt 1": -0.49016000571597024,
+   "SLIM\nattempt 2": -0.4121315701699204
+  },
+  "q10": {
+   "plain\nDataStream": -0.15839505008361573,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": -0.15839505008361573,
+   "SLIM\nattempt 1": -0.15839505008361573,
+   "SLIM\nattempt 2": -0.15839505008361573
+  },
+  "q21": {
+   "plain\nDataStream": 0.0,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 0.0,
+   "SLIM\nattempt 1": 0.0,
+   "SLIM\nattempt 2": 0.0
+  },
+  "q8": {
+   "plain\nDataStream": -0.4404134031451432,
+   "best\ntuning": -1.7972499339981356,
+   "one-prompt\nagent": -2.46456236903457,
+   "SLIM\nattempt 1": -1.6435115168597163,
+   "SLIM\nattempt 2": -1.6384414083781405
+  },
+  "q12": {
+   "plain\nDataStream": 0.15987083141997652,
+   "best\ntuning": -3.093730157576833,
+   "one-prompt\nagent": -3.039640584186523,
+   "SLIM\nattempt 1": -2.563268221702147,
+   "SLIM\nattempt 2": -2.5040618483836683
+  },
+  "q22": {
+   "plain\nDataStream": 0.0,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 0.0,
+   "SLIM\nattempt 1": 0.0,
+   "SLIM\nattempt 2": 0.0
+  },
+  "q3": {
+   "plain\nDataStream": 1.2271436833619298,
+   "best\ntuning": 0.0024709492793271396,
+   "one-prompt\nagent": -0.08812650237093007,
+   "SLIM\nattempt 1": -0.7006102412659957,
+   "SLIM\nattempt 2": -0.5992237055675429
+  },
+  "q0": {
+   "plain\nDataStream": 0.0,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 0.0,
+   "SLIM\nattempt 1": 0.0,
+   "SLIM\nattempt 2": 0.0
+  },
+  "q1": {
+   "plain\nDataStream": 0.0,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 0.0,
+   "SLIM\nattempt 1": 0.0,
+   "SLIM\nattempt 2": 0.0
+  },
+  "q14": {
+   "plain\nDataStream": 0.0,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 0.0,
+   "SLIM\nattempt 1": 0.0,
+   "SLIM\nattempt 2": 0.0
+  },
+  "q2": {
+   "plain\nDataStream": 0.0,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": 0.0,
+   "SLIM\nattempt 1": 0.0,
+   "SLIM\nattempt 2": 0.0
+  },
+  "stateful\ngeomean": {
+   "plain\nDataStream": NaN,
+   "best\ntuning": NaN,
+   "one-prompt\nagent": NaN,
+   "SLIM\nattempt 1": NaN,
+   "SLIM\nattempt 2": NaN
+  }
+ }
+}

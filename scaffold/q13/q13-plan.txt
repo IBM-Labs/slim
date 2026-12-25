@@ -1,0 +1,47 @@
+== Abstract Syntax Tree ==
+LogicalSink(table=[default_catalog.default_database.nexmark_q13], fields=[auction, bidder, price, dateTime, value])
++- LogicalProject(auction=[$0], bidder=[$1], price=[$2], dateTime=[$5], value=[$8])
+   +- LogicalProject(auction=[$0], bidder=[$1], price=[$2], channel=[$3], url=[$4], dateTime=[$5], extra=[$6], key=[$8], value=[$9])
+      +- LogicalJoin(condition=[=($7, $8)], joinType=[inner])
+         :- LogicalProject(auction=[$0], bidder=[$1], price=[$2], channel=[$3], url=[$4], dateTime=[$5], extra=[$6], $f7=[CAST(MOD($0, 10000)):BIGINT])
+         :  +- LogicalProject(auction=[$3.auction], bidder=[$3.bidder], price=[$3.price], channel=[$3.channel], url=[$3.url], dateTime=[$4], extra=[$3.extra])
+         :     +- LogicalFilter(condition=[=($0, 2)])
+         :        +- LogicalWatermarkAssigner(rowtime=[dateTime], watermark=[-($4, 4000:INTERVAL SECOND)])
+         :           +- LogicalProject(event_type=[$0], person=[$1], auction=[$2], bid=[$3], dateTime=[CASE(=($0, 0), $1.dateTime, =($0, 1), $2.dateTime, $3.dateTime)])
+         :              +- LogicalTableScan(table=[[default_catalog, default_database, kafka]])
+         +- LogicalTableScan(table=[[default_catalog, default_database, side_input]])
+
+== Optimized Physical Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q13], fields=[auction, bidder, price, dateTime, value])
++- Calc(select=[auction, bidder, price, dateTime, value])
+   +- Join(joinType=[InnerJoin], where=[=($f7, key)], select=[auction, bidder, price, dateTime, $f7, key, value], leftInputSpec=[NoUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey], miniBatch=[true])
+      :- Exchange(distribution=[hash[$f7]])
+      :  +- Calc(select=[bid.auction AS auction, bid.bidder AS bidder, bid.price AS price, CAST(dateTime AS TIMESTAMP(3)) AS dateTime, CAST(MOD(bid.auction, 10000) AS BIGINT) AS $f7], where=[=(event_type, 2)])
+      :     +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+      :        +- WatermarkAssigner(rowtime=[dateTime], watermark=[-(dateTime, 4000:INTERVAL SECOND)])
+      :           +- Calc(select=[event_type, bid, CASE(=(event_type, 0), person.dateTime, =(event_type, 1), auction.dateTime, bid.dateTime) AS dateTime])
+      :              +- TableSourceScan(table=[[default_catalog, default_database, kafka]], fields=[event_type, person, auction, bid])
+      +- Exchange(distribution=[hash[key]])
+         +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+            +- TableSourceScan(table=[[default_catalog, default_database, side_input]], fields=[key, value])
+
+== Optimized Execution Plan ==
+Sink(table=[default_catalog.default_database.nexmark_q13], fields=[auction, bidder, price, dateTime, value])
++- Calc(select=[auction, bidder, price, dateTime, value])
+   +- Join(joinType=[InnerJoin], where=[($f7 = key)], select=[auction, bidder, price, dateTime, $f7, key, value], leftInputSpec=[NoUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey], miniBatch=[true])
+      :- Exchange(distribution=[hash[$f7]])
+      :  +- Calc(select=[bid.auction AS auction, bid.bidder AS bidder, bid.price AS price, CAST(dateTime AS TIMESTAMP(3)) AS dateTime, CAST(MOD(bid.auction, 10000) AS BIGINT) AS $f7], where=[(event_type = 2)])
+      :     +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+      :        +- WatermarkAssigner(rowtime=[dateTime], watermark=[(dateTime - 4000:INTERVAL SECOND)])
+      :           +- Calc(select=[event_type, bid, CASE((event_type = 0), person.dateTime, (event_type = 1), auction.dateTime, bid.dateTime) AS dateTime])
+      :              +- TableSourceScan(table=[[default_catalog, default_database, kafka]], fields=[event_type, person, auction, bid])
+      +- Exchange(distribution=[hash[key]])
+         +- MiniBatchAssigner(interval=[2000ms], mode=[ProcTime])
+            +- TableSourceScan(table=[[default_catalog, default_database, side_input]], fields=[key, value])
+ |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+Flink SQL> 
+Shutting down the session...
+done.

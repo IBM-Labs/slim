@@ -1,0 +1,24 @@
+t4:1 round 0: probes FAILED
+t4:1 round 1: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t4-1207-1815)
+t4:1 round 2: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t4-1207-1913)
+t4:1 round 3: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t4-1207-2004)
+t4:1 round 4: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t4-1207-2058)
+t4:1 NOT-PASSED after 4 rounds (FAILED; current /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t4-1207-2058)
+t4:2 round 0: probes PASSED
+t4:2 KEPT /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t4-1207-1657 (round 0)
+t5:1 round 0: probes FAILED
+t5:1 round 1: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0225)
+t5:1 round 2: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0330)
+t5:1 round 3: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0434)
+t5:1 round 4: gate PASS, probes PASSED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0533)
+t5:1 KEPT /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0533 (round 4)
+t5:2 round 0: probes FAILED
+t5:2 round 1: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0215)
+t5:2 round 2: Stage 5 or gate failed
+t5:2 round 3: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0347)
+t5:2 round 4: gate PASS, probes FAILED (/home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0451)
+t5:2 NOT-PASSED after 4 rounds (FAILED; current /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t5-1208-0451)
+t6:1 round 0: probes PASSED
+t6:1 KEPT /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t6-1208-0814 (round 0)
+t6:2 round 0: probes PASSED
+t6:2 KEPT /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t6-1208-0814 (round 0)

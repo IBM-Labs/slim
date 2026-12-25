@@ -1,0 +1,7 @@
+tuned q0 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS  20:19
+tuned q1 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS  20:24
+tuned q2 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS  20:27
+tuned q10 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS  20:32
+tuned q14 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS  20:35
+tuned q21 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS  20:40
+tuned q22 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS  20:45

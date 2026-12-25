@@ -1,0 +1,20 @@
+13:52 chain start
+Requested 1 x m7i.4xlarge for group tf1; waiting for SSH.
+tf1[0] 20261209-135255-5060d601 3.147.13.247 us-east-2a
+[tf1[0] 3.147.13.247] i-05b7b5d653ae3822b m7i.4xlarge us-east-2a 6.18.65-130.183.amzn2023.x86_64
+tf1[0] 3.147.13.247: model reachable at 127.0.0.1:18766; settings in ~/.config/agent-vm/model.env
+[tf1[0] 3.147.13.247] ok
+[tf1[0] 3.147.13.247] KAFKA_UP
+[tf1[0] 3.147.13.247] code unpacked
+[tf1[0] 3.147.13.247] setup started
+14:20 copied t1-1206-1156 (9a321a00917a)
+14:20 copied t3-1206-1607 (b3b45da96b2d)
+started
+t1:2 start 14:20 /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t1-1206-1156
+t1:2 done 14:41 2 exact, 4 stopped, 0 WRONG, 0 skipped
+t3:2 start 14:41 /home/ec2-user/agent-vm/workspace/bespoke-streaming/build/structured-runs/t3-1206-1607
+t3:2 done 15:12 4 exact, 4 stopped, 0 WRONG, 0 skipped
+FAULTS-ALLDONE 15:12
+15:13 TF1-DONE
+Stopped the model relay for tf1.
+Terminated 1 VM(s): 20261209-135255-5060d601

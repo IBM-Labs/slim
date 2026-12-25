@@ -1,0 +1,7 @@
+# Flink lib/ additions for the YSB probe (harness/ysb/vm_ysb_setup.sh installs them into the VM's Flink 2.3.0 lib/).
+# sha256  file  Maven Central path (sha1 checked against Maven Central's .sha1 on download)
+f8357ab799095e6486315db4019edf63ced762bc8c2eaa63614c7b962755564b  flink-connector-jdbc-core-4.1.0-2.2.jar  org/apache/flink/flink-connector-jdbc-core/4.1.0-2.2/flink-connector-jdbc-core-4.1.0-2.2.jar
+ae6da5769d932123606f1b9e03d90d57cde9c1d0144df6ffa64a9701afb86d6b  flink-connector-jdbc-postgres-4.1.0-2.2.jar  org/apache/flink/flink-connector-jdbc-postgres/4.1.0-2.2/flink-connector-jdbc-postgres-4.1.0-2.2.jar
+2a32a9dcbc42d67a50ad3a0de5efd102c8d2be46720045f2cbd6689f160ab7c7  postgresql-42.7.8.jar  org/postgresql/postgresql/42.7.8/postgresql-42.7.8.jar
+39e9be8f94c64d975eeb2c407937897e9654b69c0f7de3ba4cd47c946e7cf37c  openlineage-sql-java-1.32.0.jar  io/openlineage/openlineage-sql-java/1.32.0/openlineage-sql-java-1.32.0.jar
+d575b68bf72996e34d59013c9e877c19c0eea876fcccd49e246287048d09a54b  openlineage-java-1.32.0.jar  io/openlineage/openlineage-java/1.32.0/openlineage-java-1.32.0.jar

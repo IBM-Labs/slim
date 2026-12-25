@@ -1,0 +1,1 @@
+[{"select": "bd", "day": "hour", "zone": "(zone == NULL_ZONE ? null : (Object) zone)"}]

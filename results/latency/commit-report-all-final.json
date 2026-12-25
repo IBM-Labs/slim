@@ -1,0 +1,957 @@
+{
+ "queries": {
+  "q9": {
+   "stock": {
+    "lat30": {
+     "p50_ms": 22912.0,
+     "p99_ms": 42752.0,
+     "mean_ms": 22786.0,
+     "definition": "per-row",
+     "rows": 7654983,
+     "negative": 0,
+     "interval_ms": 30000,
+     "rate": 99000,
+     "run": "commit-lat-stock-q9-r99000-i30000-1129-204611",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 42.7247,
+     "cores": 4.23,
+     "ckpt_ms_p50": 6344.0,
+     "ckpt_ms_max": 16616,
+     "ckpt_bytes_p50": 2569029617.0,
+     "consumer_lag_p99_ms": 1856,
+     "kafka_host_busy": 0.0903
+    },
+    "bisection": {
+     "probes": [
+      [
+       30000,
+       true
+      ],
+      [
+       10000,
+       false
+      ],
+      [
+       20000,
+       true
+      ],
+      [
+       15000,
+       true
+      ]
+     ],
+     "shortest_ms": 15000,
+     "failed_below_ms": 10000,
+     "done": true,
+     "at_floor": false,
+     "not_at_top": false
+    },
+    "probes": [
+     {
+      "interval_ms": 10000,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 37 took 12319 ms > 10000 ms",
+       "lag criterion: probe ended at 376 s of 600",
+       "1 checkpoint(s) took longer than the interval (max 12319 ms > 10000 ms)",
+       "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 38"
+      ],
+      "early_stop": "checkpoint 37 took 12319 ms > 10000 ms",
+      "run": "commit-probe-stock-q9-r99000-i10000-1129-215444"
+     },
+     {
+      "interval_ms": 20000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q9-r99000-i20000-1129-220230"
+     },
+     {
+      "interval_ms": 15000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q9-r99000-i15000-1129-225637"
+     }
+    ],
+    "final": {
+     "p50_ms": 12736.0,
+     "p99_ms": 30336.0,
+     "mean_ms": 13230.2,
+     "definition": "per-row",
+     "rows": 7652934,
+     "negative": 0,
+     "interval_ms": 15000,
+     "rate": 99000,
+     "run": "commit-final-stock-q9-r99000-i15000-1130-001019",
+     "sustainable": false,
+     "reasons": [
+      "2 checkpoint(s) took longer than the interval (max 18336 ms > 15000 ms)",
+      "3 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 38"
+     ],
+     "failed": null,
+     "cpu_us_per_event": 46.9488,
+     "cores": 4.648,
+     "ckpt_ms_p50": 3747.0,
+     "ckpt_ms_max": 18336,
+     "ckpt_bytes_p50": 351309194.5,
+     "consumer_lag_p99_ms": 1056,
+     "kafka_host_busy": 0.1017
+    },
+    "invalid_runs": []
+   },
+   "agent-slim1s": {
+    "lat30": {
+     "p50_ms": 15680.0,
+     "p99_ms": 30336.0,
+     "mean_ms": 15656.1,
+     "definition": "per-row",
+     "rows": 3329636,
+     "negative": 0,
+     "interval_ms": 30000,
+     "rate": 99000,
+     "run": "commit-lat-agent-slim1s-q9-r99000-i30000-1204-232846",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 5.6428,
+     "cores": 0.559,
+     "ckpt_ms_p50": 489.0,
+     "ckpt_ms_max": 512,
+     "ckpt_bytes_p50": 20004679.0,
+     "consumer_lag_p99_ms": 772,
+     "kafka_host_busy": 0.0242
+    },
+    "bisection": {
+     "probes": [
+      [
+       30000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       5000,
+       true
+      ],
+      [
+       2000,
+       true
+      ],
+      [
+       1000,
+       false
+      ],
+      [
+       1500,
+       true
+      ]
+     ],
+     "shortest_ms": 1500,
+     "failed_below_ms": 1000,
+     "done": true,
+     "at_floor": false,
+     "not_at_top": false
+    },
+    "probes": [
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim1s-q9-r99000-i10000-1205-001027"
+     },
+     {
+      "interval_ms": 5000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim1s-q9-r99000-i5000-1205-002220"
+     },
+     {
+      "interval_ms": 2000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim1s-q9-r99000-i2000-1205-005756"
+     },
+     {
+      "interval_ms": 1000,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 102 waited for checkpoint 101",
+       "lag criterion: probe ended at 103 s of 600",
+       "lag criterion: too few samples (5)",
+       "2 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 102"
+      ],
+      "early_stop": "checkpoint 102 waited for checkpoint 101",
+      "run": "commit-probe-agent-slim1s-q9-r99000-i1000-1205-010953"
+     },
+     {
+      "interval_ms": 1500,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim1s-q9-r99000-i1500-1205-012805"
+     }
+    ],
+    "final": {
+     "p50_ms": 1832.0,
+     "p99_ms": 2768.0,
+     "mean_ms": 1836.1,
+     "definition": "per-row",
+     "rows": 3348083,
+     "negative": 0,
+     "interval_ms": 1500,
+     "rate": 99000,
+     "run": "commit-final-agent-slim1s-q9-r99000-i1500-1205-014000",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 7.005,
+     "cores": 0.693,
+     "ckpt_ms_p50": 876.0,
+     "ckpt_ms_max": 898,
+     "ckpt_bytes_p50": 9985067.0,
+     "consumer_lag_p99_ms": 61,
+     "kafka_host_busy": 0.0241
+    },
+    "invalid_runs": []
+   },
+   "agent-slim2s": {
+    "lat30": {
+     "p50_ms": 15680.0,
+     "p99_ms": 30336.0,
+     "mean_ms": 15661.1,
+     "definition": "per-row",
+     "rows": 3329371,
+     "negative": 0,
+     "interval_ms": 30000,
+     "rate": 99000,
+     "run": "commit-lat-agent-slim2s-q9-r99000-i30000-1204-234340",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 5.495,
+     "cores": 0.544,
+     "ckpt_ms_p50": 492.5,
+     "ckpt_ms_max": 504,
+     "ckpt_bytes_p50": 16284142.0,
+     "consumer_lag_p99_ms": 1002,
+     "kafka_host_busy": 0.0245
+    },
+    "bisection": {
+     "probes": [
+      [
+       30000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       5000,
+       true
+      ],
+      [
+       2000,
+       true
+      ],
+      [
+       1000,
+       false
+      ],
+      [
+       1500,
+       true
+      ]
+     ],
+     "shortest_ms": 1500,
+     "failed_below_ms": 1000,
+     "done": true,
+     "at_floor": false,
+     "not_at_top": false
+    },
+    "probes": [
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim2s-q9-r99000-i10000-1204-235834"
+     },
+     {
+      "interval_ms": 5000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim2s-q9-r99000-i5000-1205-003411"
+     },
+     {
+      "interval_ms": 2000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim2s-q9-r99000-i2000-1205-004604"
+     },
+     {
+      "interval_ms": 1000,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 102 waited for checkpoint 101",
+       "lag criterion: probe ended at 102 s of 600",
+       "lag criterion: too few samples (5)",
+       "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 102"
+      ],
+      "early_stop": "checkpoint 102 waited for checkpoint 101",
+      "run": "commit-probe-agent-slim2s-q9-r99000-i1000-1205-011302"
+     },
+     {
+      "interval_ms": 1500,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim2s-q9-r99000-i1500-1205-011610"
+     }
+    ],
+    "final": {
+     "p50_ms": 1816.0,
+     "p99_ms": 2768.0,
+     "mean_ms": 1813.2,
+     "definition": "per-row",
+     "rows": 3346145,
+     "negative": 0,
+     "interval_ms": 1500,
+     "rate": 99000,
+     "run": "commit-final-agent-slim2s-q9-r99000-i1500-1205-015454",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 6.7781,
+     "cores": 0.671,
+     "ckpt_ms_p50": 874.0,
+     "ckpt_ms_max": 1005,
+     "ckpt_bytes_p50": 8174868.5,
+     "consumer_lag_p99_ms": 18,
+     "kafka_host_busy": 0.0243
+    },
+    "invalid_runs": []
+   }
+  },
+  "q16": {
+   "stock": {
+    "lat30": {
+     "p50_ms": 16765.5,
+     "p99_ms": 31529.2,
+     "mean_ms": 16766.3,
+     "definition": "per-bid",
+     "rows": 90036,
+     "negative": 0,
+     "interval_ms": 30000,
+     "rate": 141000,
+     "run": "commit-lat-stock-q16-r141000-i30000-1130-003049",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 39.7053,
+     "cores": 5.594,
+     "ckpt_ms_p50": 1564.5,
+     "ckpt_ms_max": 3008,
+     "ckpt_bytes_p50": 92493625.5,
+     "consumer_lag_p99_ms": 322,
+     "kafka_host_busy": 0.104
+    },
+    "bisection": {
+     "probes": [
+      [
+       30000,
+       true
+      ],
+      [
+       30000,
+       true
+      ],
+      [
+       30000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       5000,
+       true
+      ],
+      [
+       2000,
+       false
+      ],
+      [
+       3500,
+       true
+      ],
+      [
+       2750,
+       false
+      ]
+     ],
+     "shortest_ms": 3500,
+     "failed_below_ms": 2750,
+     "done": true,
+     "at_floor": false,
+     "not_at_top": false
+    },
+    "probes": [
+     {
+      "interval_ms": 30000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i30000-1130-013940"
+     },
+     {
+      "interval_ms": 30000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i30000-1130-015134"
+     },
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i10000-1130-024823"
+     },
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i10000-1130-030017"
+     },
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i10000-1130-034132"
+     },
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i10000-1130-035325"
+     },
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i10000-1130-040520"
+     },
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i10000-1130-041713"
+     },
+     {
+      "interval_ms": 5000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i5000-1130-052937"
+     },
+     {
+      "interval_ms": 2000,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 45 waited for checkpoint 44",
+       "lag criterion: probe ended at 90 s of 600",
+       "lag criterion: too few samples (4)",
+       "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 45"
+      ],
+      "early_stop": "checkpoint 45 waited for checkpoint 44",
+      "run": "commit-probe-stock-q16-r141000-i2000-1130-054131"
+     },
+     {
+      "interval_ms": 3500,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q16-r141000-i3500-1130-054435"
+     },
+     {
+      "interval_ms": 2750,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 222 waited for checkpoint 221"
+      ],
+      "early_stop": "checkpoint 222 waited for checkpoint 221",
+      "run": "commit-probe-stock-q16-r141000-i2750-1130-055628"
+     }
+    ],
+    "final": {
+     "p50_ms": 3837.1,
+     "p99_ms": 6030.6,
+     "mean_ms": 3841.5,
+     "definition": "per-bid",
+     "rows": 100040,
+     "negative": 0,
+     "interval_ms": 3500,
+     "rate": 141000,
+     "run": "commit-final-stock-q16-r141000-i3500-1130-060814",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 60.2159,
+     "cores": 8.49,
+     "ckpt_ms_p50": 1815,
+     "ckpt_ms_max": 3046,
+     "ckpt_bytes_p50": 90626422,
+     "consumer_lag_p99_ms": 63,
+     "kafka_host_busy": 0.164
+    },
+    "invalid_runs": []
+   }
+  },
+  "q20": {
+   "stock": {
+    "lat30": {
+     "p50_ms": 22912.0,
+     "p99_ms": 40192.0,
+     "mean_ms": 22859.0,
+     "definition": "per-row",
+     "rows": 14142025,
+     "negative": 0,
+     "interval_ms": 30000,
+     "rate": 134000,
+     "run": "commit-lat-stock-q20-r134000-i30000-1130-041138",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 34.6861,
+     "cores": 4.647,
+     "ckpt_ms_p50": 7647.0,
+     "ckpt_ms_max": 11555,
+     "ckpt_bytes_p50": 2544858177.0,
+     "consumer_lag_p99_ms": 3584,
+     "kafka_host_busy": 0.093
+    },
+    "bisection": {
+     "probes": [
+      [
+       30000,
+       true
+      ],
+      [
+       10000,
+       false
+      ],
+      [
+       20000,
+       true
+      ],
+      [
+       15000,
+       true
+      ]
+     ],
+     "shortest_ms": 15000,
+     "failed_below_ms": 10000,
+     "done": true,
+     "at_floor": false,
+     "not_at_top": false
+    },
+    "probes": [
+     {
+      "interval_ms": 10000,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 53 waited for checkpoint 52",
+       "lag criterion: probe ended at 519 s of 600",
+       "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 53"
+      ],
+      "early_stop": "checkpoint 53 waited for checkpoint 52",
+      "run": "commit-probe-stock-q20-r134000-i10000-1130-052003"
+     },
+     {
+      "interval_ms": 20000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q20-r134000-i20000-1130-053019"
+     },
+     {
+      "interval_ms": 15000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-stock-q20-r134000-i15000-1130-062045"
+     }
+    ],
+    "final": {
+     "p50_ms": 13376.0,
+     "p99_ms": 24960.0,
+     "mean_ms": 13347.2,
+     "definition": "per-row",
+     "rows": 14025912,
+     "negative": 0,
+     "interval_ms": 15000,
+     "rate": 134000,
+     "run": "commit-final-stock-q20-r134000-i15000-1130-072908",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 33.7068,
+     "cores": 4.517,
+     "ckpt_ms_p50": 5086.5,
+     "ckpt_ms_max": 12713,
+     "ckpt_bytes_p50": 1129035650.0,
+     "consumer_lag_p99_ms": 2048,
+     "kafka_host_busy": 0.0939
+    },
+    "invalid_runs": []
+   },
+   "agent-slim1s": {
+    "lat30": {
+     "p50_ms": 15680.0,
+     "p99_ms": 30336.0,
+     "mean_ms": 15677.9,
+     "definition": "per-row",
+     "rows": 14783133,
+     "negative": 0,
+     "interval_ms": 30000,
+     "rate": 134000,
+     "run": "commit-lat-agent-slim1s-q20-r134000-i30000-1205-024556",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 6.9333,
+     "cores": 0.929,
+     "ckpt_ms_p50": 486.5,
+     "ckpt_ms_max": 1217,
+     "ckpt_bytes_p50": 36378979.5,
+     "consumer_lag_p99_ms": 3456,
+     "kafka_host_busy": 0.0435
+    },
+    "bisection": {
+     "probes": [
+      [
+       30000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       5000,
+       false
+      ],
+      [
+       7500,
+       true
+      ]
+     ],
+     "shortest_ms": 7500,
+     "failed_below_ms": 5000,
+     "done": true,
+     "at_floor": false,
+     "not_at_top": false
+    },
+    "probes": [
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim1s-q20-r134000-i10000-1205-032737"
+     },
+     {
+      "interval_ms": 5000,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 74 waited for checkpoint 73",
+       "lag criterion: probe ended at 376 s of 600",
+       "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 74"
+      ],
+      "early_stop": "checkpoint 74 waited for checkpoint 73",
+      "run": "commit-probe-agent-slim1s-q20-r134000-i5000-1205-033931"
+     },
+     {
+      "interval_ms": 7500,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim1s-q20-r134000-i7500-1205-040626"
+     }
+    ],
+    "final": {
+     "p50_ms": 4832.0,
+     "p99_ms": 9024.0,
+     "mean_ms": 4848.4,
+     "definition": "per-row",
+     "rows": 14587240,
+     "negative": 0,
+     "interval_ms": 7500,
+     "rate": 134000,
+     "run": "commit-final-agent-slim1s-q20-r134000-i7500-1205-042559",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 7.4542,
+     "cores": 0.999,
+     "ckpt_ms_p50": 863.5,
+     "ckpt_ms_max": 3878,
+     "ckpt_bytes_p50": 11039170.0,
+     "consumer_lag_p99_ms": 1104,
+     "kafka_host_busy": 0.0442
+    },
+    "invalid_runs": []
+   },
+   "agent-slim2s": {
+    "lat30": {
+     "p50_ms": 15808.0,
+     "p99_ms": 30336.0,
+     "mean_ms": 15807.3,
+     "definition": "per-row",
+     "rows": 14105791,
+     "negative": 0,
+     "interval_ms": 30000,
+     "rate": 134000,
+     "run": "commit-lat-agent-slim2s-q20-r134000-i30000-1205-030049",
+     "sustainable": true,
+     "reasons": [],
+     "failed": null,
+     "cpu_us_per_event": 7.2335,
+     "cores": 0.969,
+     "ckpt_ms_p50": 482.5,
+     "ckpt_ms_max": 1699,
+     "ckpt_bytes_p50": 28119919.0,
+     "consumer_lag_p99_ms": 3552,
+     "kafka_host_busy": 0.045
+    },
+    "bisection": {
+     "probes": [
+      [
+       30000,
+       true
+      ],
+      [
+       10000,
+       true
+      ],
+      [
+       5000,
+       true
+      ],
+      [
+       2000,
+       false
+      ],
+      [
+       3500,
+       false
+      ]
+     ],
+     "shortest_ms": 5000,
+     "failed_below_ms": 3500,
+     "done": true,
+     "at_floor": false,
+     "not_at_top": false
+    },
+    "probes": [
+     {
+      "interval_ms": 10000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim2s-q20-r134000-i10000-1205-031543"
+     },
+     {
+      "interval_ms": 5000,
+      "sustainable": true,
+      "reasons": [],
+      "early_stop": null,
+      "run": "commit-probe-agent-slim2s-q20-r134000-i5000-1205-034707"
+     },
+     {
+      "interval_ms": 2000,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 178 waited for checkpoint 177",
+       "lag criterion: probe ended at 365 s of 600",
+       "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 178"
+      ],
+      "early_stop": "checkpoint 178 waited for checkpoint 177",
+      "run": "commit-probe-agent-slim2s-q20-r134000-i2000-1205-035900"
+     },
+     {
+      "interval_ms": 3500,
+      "sustainable": false,
+      "reasons": [
+       "stopped early: checkpoint 105 took 4547 ms > 3500 ms",
+       "lag criterion: probe ended at 373 s of 600",
+       "1 checkpoint(s) took longer than the interval (max 4547 ms > 3500 ms)",
+       "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 106"
+      ],
+      "early_stop": "checkpoint 105 took 4547 ms > 3500 ms",
+      "run": "commit-probe-agent-slim2s-q20-r134000-i3500-1205-041818"
+     }
+    ],
+    "final": {
+     "p50_ms": 3664.0,
+     "p99_ms": 7072.0,
+     "mean_ms": 3661.5,
+     "definition": "per-row",
+     "rows": 14464038,
+     "negative": 0,
+     "interval_ms": 5000,
+     "rate": 134000,
+     "run": "commit-final-agent-slim2s-q20-r134000-i5000-1205-044051",
+     "sustainable": false,
+     "reasons": [
+      "1 trigger(s) waited for the previous checkpoint (back-to-back), first: checkpoint 74"
+     ],
+     "failed": null,
+     "cpu_us_per_event": 8.422,
+     "cores": 1.129,
+     "ckpt_ms_p50": 857.0,
+     "ckpt_ms_max": 4377,
+     "ckpt_bytes_p50": 5248278.5,
+     "consumer_lag_p99_ms": 1376,
+     "kafka_host_busy": 0.0528
+    },
+    "invalid_runs": []
+   }
+  }
+ },
+ "across": {
+  "stock": {
+   "lat30_p50_ms": {
+    "gmean": 20646.6,
+    "min": 16765.5,
+    "max": 22912.0,
+    "n": 3
+   },
+   "lat30_p99_ms": {
+    "gmean": 37838.7,
+    "min": 31529.2,
+    "max": 42752.0,
+    "n": 3
+   },
+   "shortest_interval_ms": {
+    "gmean": 9234.6,
+    "min": 3500,
+    "max": 15000,
+    "n": 3
+   },
+   "final_p50_ms": {
+    "gmean": 8678.7,
+    "min": 3837.1,
+    "max": 13376.0,
+    "n": 3
+   },
+   "final_p99_ms": {
+    "gmean": 16590.3,
+    "min": 6030.6,
+    "max": 30336.0,
+    "n": 3
+   }
+  },
+  "agent-slim1s": {
+   "lat30_p50_ms": {
+    "gmean": 15680.0,
+    "min": 15680.0,
+    "max": 15680.0,
+    "n": 2
+   },
+   "lat30_p99_ms": {
+    "gmean": 30336.0,
+    "min": 30336.0,
+    "max": 30336.0,
+    "n": 2
+   },
+   "shortest_interval_ms": {
+    "gmean": 3354.1,
+    "min": 1500,
+    "max": 7500,
+    "n": 2
+   },
+   "final_p50_ms": {
+    "gmean": 2975.3,
+    "min": 1832.0,
+    "max": 4832.0,
+    "n": 2
+   },
+   "final_p99_ms": {
+    "gmean": 4997.8,
+    "min": 2768.0,
+    "max": 9024.0,
+    "n": 2
+   }
+  },
+  "agent-slim2s": {
+   "lat30_p50_ms": {
+    "gmean": 15743.9,
+    "min": 15680.0,
+    "max": 15808.0,
+    "n": 2
+   },
+   "lat30_p99_ms": {
+    "gmean": 30336.0,
+    "min": 30336.0,
+    "max": 30336.0,
+    "n": 2
+   },
+   "shortest_interval_ms": {
+    "gmean": 2738.6,
+    "min": 1500,
+    "max": 5000,
+    "n": 2
+   },
+   "final_p50_ms": {
+    "gmean": 2579.5,
+    "min": 1816.0,
+    "max": 3664.0,
+    "n": 2
+   },
+   "final_p99_ms": {
+    "gmean": 4424.4,
+    "min": 2768.0,
+    "max": 7072.0,
+    "n": 2
+   }
+  }
+ }
+}

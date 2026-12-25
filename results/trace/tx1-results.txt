@@ -1,0 +1,19 @@
+Taxi t1-t3, group tx1 (3 VMs, 2026-12-06): pipelines, fault batch, measurement (stock-job-job-stock per attempt
+on the job's own VM; CPU s = cores x time over the whole run, as data/trace.json).
+gates: all six PASS. faults: 0 WRONG on every job (t1:1 0 exact/4 stopped, t1:2 2/4, t2:x 2/0, t3:1 0/4, t3:2 4/4).
+measurement (filed jobs):
+  t1:1 stock 6321 job 129.7 CPU s  48.7x   (probes PASSED round 0: kept)
+  t1:2 stock 6298 job 115.0 CPU s  54.8x   (probes FAILED round 0; round-1 job kept, re-measured on tx2: these numbers are superseded)
+  t2:1 stock  118 job  95.3 CPU s   1.2x   (no correctness invariant with a probe: kept)
+  t2:2 stock  117 job  83.0 CPU s   1.4x   (same)
+  t3:1 stock 7411 job 151.8 CPU s  48.8x   (probes PASSED round 0: kept)
+  t3:2 stock 7386 job 142.6 CPU s  51.8x   (probes FAILED round 0; safety round on tx2)
+  t1:2 round-1 job (tx2 VM 3.144.46.105, same-VM block): stock 6035 job 108.1 CPU s  55.9x   (kept)
+  t3:2 round-2 job (kept after 2 safety rounds; amendment 4, tx2 VM 18.224.58.21): job 142.8 / 157.4 CPU s (mean 150.1);
+       both stock runs of that block hit the 5400 s budget (BUDGET: 192.6 M and 219.1 M of 221.9 M events; stock on this VM
+       26.7k ev/s vs 29k on tx1), so the block has no complete stock run. Against the second (98.7% of events, 8043.6 CPU s):
+       53.6x; against tx1's same-query stock (7386, other VM): 49.2x. Not clean by the protocol: rerun stock-job-job-stock.
+  t3:2 round-2 job, clean block (amendment 5, tx3, 1 fresh VM): stock 6710.3 / 6991.4, job 134.5 / 132.6 CPU s, all FINISHED:
+       stock 6851 job 133.6  51.3x   (replaces the tx2 block)
+final kept jobs: t1:1 48.7x, t1:2 55.9x, t2:1 1.2x, t2:2 1.4x, t3:1 48.8x, t3:2 51.3x
+probes (tx2, PLAN amendments 1-4): t1:1 t3:1 PASSED round 0; t1:2 KEPT round 1; t3:2 KEPT round 2; t2 none to probe.

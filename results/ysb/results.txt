@@ -1,0 +1,10 @@
+YSB (y1) (group yb1, 2 x m7i.4xlarge, 2026-12-07 09:19-11:52 UTC; code bb120d7b)
+setup (both VMs): event files = SHA256SUMS; Flink batch = pure Python on the gate (500 rows); stock y1 on the gate PASS;
+  the plain validation job (with OwnedState compiled in) PASS on the full gate; the same job with table A compiled in FAIL (as required).
+attempt  VM              stages (stage.attempt:pass)        LLM $  gate  Stage 2 (accepted)                   faults                    probes
+y1:1     18.221.83.191   1.1 2.1 3.1 4.1 5.1:F 5.2:P        4.87   PASS  bounded_disorder, performance only   2 exact, 0 WRONG          none to run (no correctness invariant)
+y1:2     3.15.221.48     1.1 2.1 3.1 4.1 5.1:P              4.22   PASS  bounded_disorder, performance only   2 exact, 0 WRONG          none to run (no correctness invariant)
+  (y1:1's Stage 5 attempt 1 failed the code scan: a static mutable field; attempt 2 passed.)
+measurement (stock, job, job, stock on the attempt's VM; Cores x Time over events 150-200 M of 220 M; all FINISHED with a measured window):
+  y1:1  stock 262.3 / 264.2   job 51.8 / 50.2   median stock 263.2 job 51.0   gain 5.16x
+  y1:2  stock 281.6 / 277.2   job 55.6 / 53.2   median stock 279.4 job 54.4   gain 5.14x

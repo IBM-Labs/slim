@@ -1,0 +1,18 @@
+heap q17 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+heap q3 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+heap q5 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+heap q8 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+ttl q15 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+ttl q16 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: PASS 
+ttl q17 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+ttl q18 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+ttl q19 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+ttl q20 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: PASS 
+ttl q23 GATE FAIL replay: FAIL rescale: FAIL rescale-8-3: FAIL 
+ttl q3 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+ttl q4 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+ttl q9 GATE PASS replay: PASS rescale: PASS rescale-8-3: PASS 
+rewrite q4 GATE FAIL replay: FAIL rescale: FAIL rescale-8-3: FAIL 
+rewrite q7 GATE FAIL replay: PASS rescale: FAIL rescale-8-3: FAIL 
+rewrite q9 GATE FAIL replay: FAIL rescale: FAIL rescale-8-3: FAIL 
+ALLDONE

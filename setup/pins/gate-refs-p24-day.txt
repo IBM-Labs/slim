@@ -1,0 +1,25 @@
+# sha256 and size of the gate's exact answers on the day stream (build/refs/ref-Q-nexmark-dev2-p24-day.json, make_refs.sh),
+# made by the setups of groups c1/c2 on 2026-12-01 (stock Flink passed each but q12, as on the gate topic). q12, q18, q19:
+# rows written in no fixed order (compare as JSON when the sha256 differs). sha256  bytes  file
+6584b2730fd88caadd9e4f2a79eff4b7839efb2898be065e726ab32b288bbfab  141  ref-q0-nexmark-dev2-p24-day.json
+4ebbc9522befe2359bc90728b09c61d629eac15fa6201ce7994568e4bdd91f02  141  ref-q1-nexmark-dev2-p24-day.json
+f261beba9dfa1cfc731408f55a26a721f7777e95d0ad5341da33aca470e852d6  139  ref-q2-nexmark-dev2-p24-day.json
+0324a45337c419981f4ccbb251f36bfd270bad95a81ca2410ebb427aa5b489d7  139  ref-q3-nexmark-dev2-p24-day.json
+6b1b79481b01f178ddbc58c772bcc57946362ddd2b17cbf4aa8d05fd0286cd5e  178  ref-q4-nexmark-dev2-p24-day.json
+730ae8497c945c4843ad093e2eab5131b469487d6d9f483c446c96a99dfec8ef  136  ref-q5-nexmark-dev2-p24-day.json
+5fc0da5613d52bb968e411e15d4c6967d78994e2b23d4dce2b3587c326ed6c94  135  ref-q7-nexmark-dev2-p24-day.json
+52cc8524cadd617d066e210796a81656fbf936ce0b5699a10a768a7ccf017db6  139  ref-q8-nexmark-dev2-p24-day.json
+8fdb502168050530af562f07b7cc65fa0240c56639667a2f36326fe63d1da0eb  54489857  ref-q9-nexmark-dev2-p24-day.json
+7f760e1289ba010b11afe75684492c607769b92085c2305ae762767a66859cb4  142  ref-q10-nexmark-dev2-p24-day.json
+aa53e9fbb99113634d632d63b652080350d3580afe58c11c3a5e63287d971dd1  136  ref-q11-nexmark-dev2-p24-day.json
+550582486dc356b5a2de7010ce157a9371cd932d4d2daade503bce31839c5daa  5156738  ref-q12-nexmark-dev2-p24-day.json
+5724599a57bb33ec6ceba45e7446468e2768389b2655b317eebe2fe6473b990d  142  ref-q14-nexmark-dev2-p24-day.json
+5f7e97a06a7554582f0360d208724148b43a800ae7df0debdffe278a854859bf  794  ref-q15-nexmark-dev2-p24-day.json
+6ccaf56f64a1ea25d42385f5396e79e6066e83c06ac02275e87fbdbf8cfe31d3  8011439  ref-q16-nexmark-dev2-p24-day.json
+b9c7c1ad05491259c4d6ebfef3839821dda2cdd35f0f52ba8213177e9fa0de2a  24564093  ref-q17-nexmark-dev2-p24-day.json
+6f6d12d7c7ba5cf8bfe89c57ee58e43bf904d13fe347b99fc99020789effadd1  449947268  ref-q18-nexmark-dev2-p24-day.json
+83c6729f873f02379a46f9077108e1a9d68fe1a1587ba0258f21fb5686854603  707617935  ref-q19-nexmark-dev2-p24-day.json
+6aa14d4406cf8a8f3a5513c698dccc71b5caceedd4e9142f7facc6e838ee72dd  123  ref-q20-nexmark-dev2-p24-day.json
+f7b6f48a554d482898351d62305f5eba492e08c297d00f7a62ec0b01533966d4  142  ref-q21-nexmark-dev2-p24-day.json
+d74d4c98deebf6a28783b642391cadeaafb0d40501607a4e1dafbca6feb6f055  142  ref-q22-nexmark-dev2-p24-day.json
+e75ea94e3d0e4dd5702d9a6497e1566a55df1b8ecd1c5188f4bd86a0148c7a3b  124  ref-q23-nexmark-dev2-p24-day.json
